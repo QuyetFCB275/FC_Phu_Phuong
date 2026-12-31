@@ -4,6 +4,7 @@ import { dialog, toast } from '../lib/dialog.js';
 import { dateField, field } from '../lib/fields.js';
 import { day } from '../lib/format.js';
 import { $, h, render } from '../lib/html.js';
+import { openImage, shrink } from '../lib/images.js';
 import { can, data, reload, show } from '../lib/store.js';
 
 const photosOf = (eventId) => data.photos.filter((p) => p.event_id === eventId);
@@ -38,20 +39,8 @@ function albumView(e) {
   </section>`;
 }
 
-// Thu nhỏ ảnh ngay trên máy người dùng. Vẽ lại qua canvas cũng bỏ luôn vị trí GPS trong ảnh gốc.
-async function shrink(bitmap, maxSide, quality) {
-  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-  const context = canvas.getContext('2d');
-  context.fillStyle = '#fff';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve) => { canvas.toBlob(resolve, 'image/jpeg', quality); });
-}
 async function uploadPhoto(eventId, file) {
-  const bitmap = await createImageBitmap(file).catch(() => { throw new Error('trình duyệt không đọc được định dạng này'); });
+  const bitmap = await openImage(file);
   const form = new FormData();
   form.set('event_id', eventId);
   form.set('full', await shrink(bitmap, 1600, 0.8));

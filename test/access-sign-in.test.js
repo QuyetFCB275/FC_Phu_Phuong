@@ -56,7 +56,7 @@ test('người mới đăng nhập chưa có vai trò nào và chỉ có quyền
   assert.deepEqual(mine.permissions, ['players.view', 'lineup.view', 'matches.view', 'stats.view']);
   assert.deepEqual(mine.permissions, guest.permissions);
   assert.equal((await call('PUT', 'players/p9', player(), { Cookie })).status, 401);
-  assert.equal((await call('PUT', 'me/phone', { phone: '0911111111' }, { Cookie })).status, 401);
+  assert.equal((await call('PUT', 'me', { name: 'Nam', number: 10, position: 'FW', phone: '0911111111', bio: '' }, { Cookie })).status, 401);
 });
 
 test('nút đăng nhập Google chuyển tới đúng trang của Google', async () => {

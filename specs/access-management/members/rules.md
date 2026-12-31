@@ -1,6 +1,6 @@
 # Thành viên: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 15:10
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:28
 
 Tài khoản Google đã đăng nhập vào web, vai trò của từng người và cầu thủ được gắn. Vai trò nào có quyền gì thì xem phần Phân quyền.
 
@@ -9,7 +9,7 @@ Tài khoản Google đã đăng nhập vào web, vai trò của từng người 
 - **Xem danh sách:** quyền *Thành viên: Xem*.
 - **Duyệt, gán vai trò, gắn với cầu thủ:** quyền *Thành viên: Duyệt, gán vai trò*.
 - **Xoá tài khoản:** quyền *Thành viên: Xoá*.
-- **Tự sửa số điện thoại của mình:** người đã được duyệt và đã gắn với cầu thủ.
+- **Tự sửa hồ sơ của mình:** người đã được duyệt và đã gắn với cầu thủ, xem [quy tắc phần Cầu thủ](../../players/rules.md).
 - Vai trò Quản lý luôn có mọi quyền.
 
 ## Vai trò của tài khoản
@@ -45,5 +45,5 @@ Tài khoản Google đã đăng nhập vào web, vai trò của từng người 
 Đây là hệ quả của cách làm hiện tại, chưa chắc là điều đội muốn.
 
 - Web chưa chặn việc bỏ quản lý cuối cùng, kể cả quản lý tự bỏ vai trò của mình. Khi đó phải dùng mật khẩu quản lý để lấy lại.
-- Người được duyệt tài khoản có thể tự gắn mình với một cầu thủ chưa ai gắn, rồi xem và sửa số điện thoại của cầu thủ đó.
+- Người được duyệt tài khoản có thể tự gắn mình với một cầu thủ chưa ai gắn, rồi xem số điện thoại và sửa hồ sơ của cầu thủ đó.
 - Không có thông báo khi có người mới chờ duyệt, phải tự mở web để xem.

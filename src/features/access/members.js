@@ -4,7 +4,6 @@ import { permissionsOf, requireAll } from '../../lib/grants.js';
 import { nameList, record } from '../../lib/history.js';
 import { HttpError } from '../../lib/http.js';
 import { list, text } from '../../lib/validate.js';
-import { PLAYER_SNAPSHOT } from '../players.js';
 
 const ACCOUNT = {
   what: 'tài khoản',
@@ -50,19 +49,8 @@ async function deleteUser(ctx) {
   await db.batch(record(ctx, { ...ACCOUNT, id }, [db.prepare('DELETE FROM users WHERE id = ?').bind(id)]));
 }
 
-// Người đã gắn với cầu thủ tự sửa số điện thoại của mình.
-async function saveMyPhone(ctx) {
-  const { db, user, json } = ctx;
-  const phone = text((await json()).phone, 'số điện thoại', 20, false);
-  if (!user.player_id) throw new HttpError(400, 'Tài khoản của bạn chưa gắn với cầu thủ nào, hãy nhờ quản lý gắn giúp');
-  const update = db.prepare('UPDATE players SET phone = ? WHERE id = ?').bind(phone, user.player_id);
-  await db.batch(record(ctx, { what: 'cầu thủ', id: user.player_id, snapshot: PLAYER_SNAPSHOT }, [update]));
-}
-
 export default {
-  read: ({ db, user, can }) => ({
-    // Thông tin riêng của người đang xem: một dòng, hoặc rỗng nếu chưa gắn với cầu thủ.
-    me: Boolean(user?.roles.length && user.player_id) && db.prepare('SELECT phone FROM players WHERE id = ?').bind(user.player_id),
+  read: ({ db, can }) => ({
     // roles là JSON mảng id vai trò; rỗng nghĩa là đang chờ duyệt.
     users: can('members.view') && db.prepare(`SELECT u.*, (SELECT json_group_array(role_id) FROM user_roles WHERE user_id = u.id) AS roles
       FROM users u ORDER BY roles = '[]' DESC, u.name`),
@@ -70,6 +58,5 @@ export default {
   routes: [
     ['PUT', 'users/:id', 'members.edit', saveUser],
     ['DELETE', 'users/:id', 'members.delete', deleteUser],
-    ['PUT', 'me/phone', 'approved', saveMyPhone],
   ],
 };

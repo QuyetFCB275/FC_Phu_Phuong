@@ -77,9 +77,11 @@ test('migration 0009 chuyển đúng vai trò và không làm mất dữ liệu'
   const columns = (await all('PRAGMA table_info(users)')).map((c) => c.name);
   assert.deepEqual([columns.includes('role'), columns.includes('areas')], [false, false]);
 
+  // Code mới cần cả các migration sau này.
+  await migrate((n) => n > '0009');
   // Người đang đăng nhập không phải đăng nhập lại và vẫn thấy đúng phần của mình.
   const res = await worker.fetch(new Request('https://fc.test/api/data', { headers: { Cookie: `session=${TOKEN}` } }), { DB: db });
   const d = await res.json();
-  assert.deepEqual([d.user.id, d.user.player_id, d.dues.length, d.duePlayers.length, d.me], ['moi-viec', 'p1', 1, 2, [{ phone: '0900000000' }]]);
+  assert.deepEqual([d.user.id, d.user.player_id, d.dues.length, d.duePlayers.length, d.me], ['moi-viec', 'p1', 1, 2, [{ phone: '0900000000', bio: '', avatar: null }]]);
   assert.deepEqual(d.user.roles.map((r) => r.id).sort(), ['captain', 'member', 'photographer', 'treasurer']);
 });

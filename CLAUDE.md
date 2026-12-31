@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:17
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:28
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -30,7 +30,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 
 | STT | Module | Tính năng | Server | Giao diện | Test |
 |---|---|---|---|---|---|
-| 1 | `players` | Cầu thủ, đội hình | `src/features/players.js` | `public/js/pages/squad.js` | `test/players.test.js` |
+| 1 | `players` | Cầu thủ, hồ sơ cá nhân, đội hình (tab Thành viên đội bóng) | `src/features/players.js` | `public/js/pages/squad.js`, `public/js/profile.js` | `test/players.test.js` |
 | 2 | `matches` | Kết quả | `src/features/matches.js` | `public/js/pages/matches.js` | `test/matches.test.js` |
 | 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js`, `public/js/lib/stats.js` | `test/stats.test.js` |
 | 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
@@ -83,7 +83,7 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 - **Migration đã áp dụng online thì không sửa**, luôn tạo file mới.
 - **SQLite không sửa được `CHECK`:** phải tạo lại bảng, và `DROP TABLE` sẽ xoá dây chuyền bảng con. Tạo lại bảng `players` còn làm mất liên kết trong `users.player_id`. Làm theo mẫu `migrations/0003_position_unknown.sql` và thử với database đã có dữ liệu.
 - **Sửa `.dev.vars` không tự có hiệu lực:** khởi động lại `npm run dev`.
-- **Ảnh:** KV miễn phí cho 1.000 lượt ghi và 1.000 lượt xoá mỗi ngày, mỗi ảnh tốn 2 lượt.
+- **Ảnh:** KV miễn phí cho 1.000 lượt ghi và 1.000 lượt xoá mỗi ngày, mỗi ảnh Alumni tốn 2 lượt, ảnh đại diện tốn 1 lượt. Đổi ảnh thì phải dùng khoá mới, vì KV và trình duyệt còn giữ bản cũ của khoá đã dùng.
 - **Đăng nhập Google** không thử tự động được. Test giả lập câu trả lời của Google trong `test/helpers.js`.
 
 ## An toàn

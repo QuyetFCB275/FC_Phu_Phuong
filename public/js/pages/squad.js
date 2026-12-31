@@ -3,9 +3,10 @@ import { toast } from '../lib/dialog.js';
 import { field, option } from '../lib/fields.js';
 import { $, h } from '../lib/html.js';
 import { can, data, label, playerOf, reload, show } from '../lib/store.js';
+import { avatar, bioField, isMe, POSITIONS, profileFields, readBasics, saveAvatar } from '../profile.js';
 
-const POSITIONS = { '': 'Chưa rõ', GK: 'Thủ môn', DF: 'Hậu vệ', MF: 'Tiền vệ', FW: 'Tiền đạo' };
 const START_Y = { '': 47, GK: 91, DF: 71, MF: 47, FW: 20 };
+const changed = (input) => (input?.value === input?.defaultValue ? undefined : input.value);
 let draft = null; // đội hình đang sửa, chưa lưu
 
 function squadView() {
@@ -34,13 +35,14 @@ function squadView() {
         : can('lineup.edit') && active.length > 0 && h`<div><button data-act="edit-lineup">Xếp đội hình</button></div>`}
     </section>`}
     ${can('players.view') && h`<section>
-      <div class="head"><h2>Cầu thủ</h2>${can('players.edit') && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div>
+      <div class="head"><h2>Cầu thủ</h2><div class="actions">${data.me.length > 0 && h`<button data-act="my-profile">Sửa hồ sơ của tôi</button>`}${can('players.edit') && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div></div>
+      ${data.user?.id && data.user.roles.length > 0 && !data.user.player_id && h`<p class="muted">Muốn tự sửa hồ sơ, ảnh đại diện và mô tả của mình thì nhờ quản lý gắn tài khoản của bạn với tên trong danh sách.</p>`}
       ${data.players.length
         ? h`<div class="card scroll"><table>
           <tr><th class="r">STT</th><th class="r">Số áo</th><th>Tên</th><th>Vị trí</th>${can('players.phone') && h`<th>Điện thoại</th>`}${can('players.edit') && h`<th></th>`}</tr>
           ${[...active, ...resting].map((p, i) => h`<tr class="${!p.active && 'off'}">
             <td class="r">${i + 1}</td><td class="r"><span class="num">${p.number ?? '–'}</span></td>
-            <td>${p.name}${!p.active && ' (đã nghỉ)'}</td><td class="nowrap">${POSITIONS[p.position]}</td>
+            <td><button class="person" data-act="view-player" data-id="${p.id}">${avatar(p)}<span>${p.name}${isMe(p.id) && ' (bạn)'}${!p.active && ' (đã nghỉ)'}</span></button></td><td class="nowrap">${POSITIONS[p.position]}</td>
             ${can('players.phone') && h`<td>${p.phone && h`<a href="tel:${p.phone}">${p.phone}</a>`}</td>`}
             ${can('players.edit') && h`<td class="r"><button class="link" data-act="edit" data-form="player" data-id="${p.id}">Sửa</button></td>`}
           </tr>`)}</table></div>`
@@ -87,18 +89,18 @@ $('#view').addEventListener('keydown', (e) => {
 export default {
   hash: '#doi-hinh',
   needs: ['players.view', 'lineup.view'],
-  about: 'đội hình',
+  about: 'thành viên đội bóng',
   view: squadView,
   forms: {
     player: {
       module: 'players', path: 'players', noun: 'cầu thủ', find: (id) => playerOf(id),
-      body: (p) => h`${field('Tên', 'name', p?.name, h`required maxlength="60"`)}
-        <div class="two">${field('Số áo', 'number', p?.number, h`type="number" min="0" max="99"`)}
-          <label>Vị trí<select name="position">${Object.entries(POSITIONS).map(([k, v]) => option(k, v, p?.position))}</select></label></div>
+      body: (p) => h`${profileFields(p)}
         ${can('players.phone') && field('Điện thoại (chỉ người có quyền mới thấy)', 'phone', p?.phone, h`type="tel" maxlength="20"`)}
+        ${bioField(p)}
         ${p && h`<label>Trạng thái<select name="active">${option('1', 'Đang đá', String(p.active))}${option('0', 'Đã nghỉ', String(p.active))}</select></label>`}`,
-      // Chỉ gửi số điện thoại khi ô đó được sửa, để không ghi đè số mà cầu thủ vừa tự đổi.
-      read: (f) => ({ name: f.name.value, number: f.number.value === '' ? null : Number(f.number.value), position: f.position.value, phone: f.phone?.value === f.phone?.defaultValue ? undefined : f.phone.value, active: f.active?.value !== '0' }),
+      // Chỉ gửi số điện thoại và mô tả khi ô đó được sửa, để không ghi đè điều mà cầu thủ vừa tự đổi.
+      read: (f) => ({ ...readBasics(f), phone: changed(f.phone), bio: changed(f.bio), active: f.active?.value !== '0' }),
+      saved: saveAvatar,
     },
   },
   actions: {

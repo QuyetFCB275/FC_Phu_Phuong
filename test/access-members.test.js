@@ -108,21 +108,3 @@ test('xoá cầu thủ thì tài khoản chỉ mất liên kết', async (t) => 
   const u1 = await account('u1');
   assert.deepEqual([JSON.parse(u1.roles), u1.player_id], [['member'], null]);
 });
-
-test('tự sửa số điện thoại: chỉ của mình, chỉ khi đã duyệt và đã gắn cầu thủ', async (t) => {
-  const Cookie = await googleLogin(t, 'u1');
-  const savePhone = async (phone, headers = { Cookie }) => (await call('PUT', 'me/phone', { phone }, headers)).status;
-  assert.equal(await savePhone('0911', {}), 401);
-  await save('u1', [], 'p1');
-  assert.equal(await savePhone('0911'), 401, 'chưa duyệt');
-  assert.deepEqual((await data({ Cookie })).me, []);
-  await save('u1', ['member']);
-  assert.equal(await savePhone('0911'), 400, 'chưa gắn cầu thủ');
-  await save('u1', ['member'], 'p1');
-  assert.equal(await savePhone('0911'), 200);
-  assert.equal(await savePhone('0'.repeat(21)), 400);
-  const d = await data({ Cookie });
-  assert.deepEqual(d.me, [{ phone: '0911' }]);
-  assert.equal('phone' in d.players[0], false);
-  assert.deepEqual((await data()).players.map((p) => [p.id, p.phone]).sort(), [['p1', '0911'], ['p2', '0900000000']]);
-});

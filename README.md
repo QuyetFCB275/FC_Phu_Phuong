@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 15:17
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:28
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -11,15 +11,17 @@ Trang web chung của đội: xem đội hình, kết quả các trận, ai ghi 
 1. Bấm vào link ở trên. Bạn xem được ngay đội hình, kết quả và thống kê.
 2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn **Đăng nhập bằng Google**.
 3. Nhắn quản lý đội duyệt cho bạn và gắn tài khoản với tên của bạn trong đội. Chỉ cần làm một lần.
+4. Bấm **Sửa hồ sơ của tôi** để thêm ảnh đại diện và vài dòng giới thiệu về mình.
 
 Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari.
 
 ## Trên web có gì
 
-### Đội hình
+### Thành viên đội bóng
 
 - Xem đội hình ra sân được xếp trên hình sân bóng.
-- Xem danh sách cầu thủ: tên, số áo, vị trí, ai đang đá và ai đã nghỉ.
+- Xem danh sách cầu thủ: tên, số áo, vị trí, ai đang đá và ai đã nghỉ. Chạm vào tên để xem ảnh đại diện và mô tả.
+- Tự sửa hồ sơ của mình: tên, số áo, vị trí, số điện thoại, ảnh đại diện và mô tả.
 
 ### Kết quả
 
@@ -61,7 +63,7 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 | 8 | Quản lý truy cập: thành viên, phân quyền, nhật ký, lịch sử | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 
 - **Khách** là quyền chung của mọi người mở link, kể cả khi chưa đăng nhập hoặc đang chờ duyệt.
-- **Ai đã được duyệt và gắn với tên cầu thủ** thì xem được mình còn nợ quỹ bao nhiêu (nếu được xem quỹ) và tự sửa được số điện thoại của mình.
+- **Ai đã được duyệt và gắn với tên cầu thủ** thì xem được mình còn nợ quỹ bao nhiêu (nếu được xem quỹ) và tự sửa được toàn bộ hồ sơ của mình.
 - **Cần vai trò khác?** Quản lý tạo thêm được ở **Quản lý truy cập → Phân quyền** và chọn quyền cho từng phần của web.
 
 ## Dành cho người cập nhật web
@@ -88,8 +90,9 @@ Bạn chỉ trao được những quyền mà chính bạn đang có.
 
 ## Thông tin của bạn
 
-- **Số điện thoại** chỉ bạn và người có quyền xem số điện thoại thấy được. Ban đầu chỉ quản lý có quyền này. Bấm **Tài khoản** để tự sửa số của mình.
-- **Quỹ và ảnh** chỉ người có vai trò được xem mới thấy. Ban đầu, khách và người chờ duyệt không xem được.
+- **Số điện thoại** chỉ bạn và người có quyền xem số điện thoại thấy được. Ban đầu chỉ quản lý có quyền này. Bấm **Sửa hồ sơ của tôi** để đổi số.
+- **Ảnh đại diện và mô tả** của bạn hiện cho mọi người mở web, kể cả khi họ chưa đăng nhập. Đổi hoặc bỏ ảnh thì ảnh cũ bị xoá hẳn.
+- **Quỹ và ảnh Alumni** chỉ người có vai trò được xem mới thấy. Ban đầu, khách và người chờ duyệt không xem được.
 - **Ảnh tải lên** được tự xoá thông tin vị trí chụp.
 - **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email, thiết bị và địa chỉ mạng (IP). Chỉ người có quyền xem nhật ký thấy được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.
 - **Mỗi lần thêm, sửa, xoá** cũng được ghi lại tên, email người làm và giá trị cũ, mới, kể cả số điện thoại. Chỉ người có quyền xem lịch sử thấy được, và được giữ trong một năm. Số điện thoại trong lịch sử chỉ hiện với người có quyền xem số điện thoại.

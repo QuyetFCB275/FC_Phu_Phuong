@@ -1,6 +1,6 @@
 # Lịch sử thay đổi: quy tắc hiện tại
 
-> Created: 2026-12-31 14:58 · Updated: 2026-12-31 15:12
+> Created: 2026-12-31 14:58 · Updated: 2026-12-31 16:28
 
 Ai đã thêm, sửa, xoá gì trên web, lúc nào, từ giá trị nào sang giá trị nào.
 
@@ -17,7 +17,7 @@ Ai đã thêm, sửa, xoá gì trên web, lúc nào, từ giá trị nào sang g
 - **Trận đấu:** đối thủ, ngày, tỉ số, ghi chú, ai ra sân, ghi bàn, kiến tạo và nhận thẻ.
 - **Quỹ:** đợt thu, ai phải đóng, ai đã đóng, các khoản chi và thu khác.
 - **Sự kiện:** tên, ngày, mô tả và số ảnh. Xoá ảnh thì ghi là số ảnh giảm đi. Tải ảnh lên thì không ghi.
-- **Tài khoản:** các vai trò và cầu thủ được gắn. Người tự sửa số điện thoại của mình cũng được ghi, tính là sửa cầu thủ.
+- **Tài khoản:** các vai trò và cầu thủ được gắn. Người tự sửa hồ sơ của mình cũng được ghi, tính là sửa cầu thủ. Đổi ảnh đại diện thì chỉ ghi mã ảnh, không giữ ảnh cũ.
 - **Vai trò:** tên và các quyền.
 - Lưu lỗi hoặc bấm lưu mà không đổi gì thì không ghi.
 

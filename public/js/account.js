@@ -34,15 +34,10 @@ export default {
       dialog.innerHTML = render(h`<form method="dialog"><h2>${data.user.name}</h2>
         <p class="muted">${data.user.email || 'Đang dùng mật khẩu quản lý'}</p>
         <p>Vai trò: ${data.user.roles.map((r) => r.name).join(', ') || 'đang chờ duyệt'}</p>
-        ${data.me.length > 0 && h`${player && h`<p>Bạn là cầu thủ <b>${label(player)}</b>.</p>`}<div class="actions"><button type="button" data-act="my-phone">Sửa số điện thoại của tôi</button></div>`}
+        ${data.me.length > 0 && h`${player && h`<p>Bạn là cầu thủ <b>${label(player)}</b>.</p>`}<div class="actions"><button type="button" data-act="my-profile">Sửa hồ sơ của tôi</button></div>`}
         ${tab && h`<div class="actions"><button type="button" data-act="go" data-hash="${tab[1]}">Quản lý truy cập${waiting > 0 && ` (${waiting} chờ duyệt)`}</button></div>`}
         <div class="actions"><button type="button" class="danger-text" data-act="logout">Đăng xuất</button><button>Đóng</button></div></form>`);
       dialog.showModal();
-    },
-    'my-phone': () => {
-      dialog.close();
-      openDialog('Số điện thoại của tôi', h`${field('Số điện thoại', 'phone', data.me[0].phone, h`type="tel" maxlength="20"`)}<p class="muted">Chỉ bạn và người được phép xem số điện thoại mới thấy.</p>`, 'Lưu',
-        (f) => api('PUT', 'me/phone', { phone: f.phone.value }));
     },
     logout: async () => {
       await api('POST', 'logout', {});

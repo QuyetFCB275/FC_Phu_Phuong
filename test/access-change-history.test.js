@@ -31,8 +31,8 @@ test('lịch sử: thêm, sửa, xoá ghi đúng người và giá trị trướ
 test('lịch sử: chụp đủ thông tin của từng loại mục', async () => {
   await ok('PUT', 'players/p2', player({ name: 'Hùng', number: null, position: '', phone: '', active: false }));
   let [c] = await changes();
-  assert.deepEqual(c.before, { 'Tên': 'Nam', 'Số áo': 10, 'Vị trí': 'Tiền đạo', 'Điện thoại': '0900000000', 'Trạng thái': 'Đang đá' });
-  assert.deepEqual(c.after, { 'Tên': 'Hùng', 'Số áo': null, 'Vị trí': 'Chưa rõ', 'Điện thoại': '', 'Trạng thái': 'Đã nghỉ' });
+  assert.deepEqual(c.before, { 'Tên': 'Nam', 'Số áo': 10, 'Vị trí': 'Tiền đạo', 'Điện thoại': '0900000000', 'Mô tả': '', 'Ảnh đại diện': '', 'Trạng thái': 'Đang đá' });
+  assert.deepEqual(c.after, { 'Tên': 'Hùng', 'Số áo': null, 'Vị trí': 'Chưa rõ', 'Điện thoại': '', 'Mô tả': '', 'Ảnh đại diện': '', 'Trạng thái': 'Đã nghỉ' });
 
   await ok('PUT', 'matches/m1', match({ stats: [stat({ goals: 2, yellow: 1 }), stat({ player_id: 'p2', assists: 1 })] }));
   [c] = await changes();
@@ -159,7 +159,7 @@ test('lịch sử tài khoản và số điện thoại tự sửa ghi đúng ng
   assert.deepEqual([c.what, JSON.parse(c.before), JSON.parse(c.after)], ['tài khoản',
     { 'Tài khoản': 'u1@gmail.com', 'Vai trò': [], 'Cầu thủ': null },
     { 'Tài khoản': 'u1@gmail.com', 'Vai trò': ['Thành viên', 'Thủ quỹ'], 'Cầu thủ': 'Nam' }]);
-  await call('PUT', 'me/phone', { phone: '0911' }, { Cookie });
+  await call('PUT', 'me', player({ phone: '0911' }), { Cookie });
   c = await latest();
   assert.deepEqual([c.email, c.what, c.item_id, JSON.parse(c.after)['Điện thoại']], ['u1@gmail.com', 'cầu thủ', 'p1', '0911']);
   assert.deepEqual((await data({ Cookie })).changes, []);

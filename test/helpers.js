@@ -67,6 +67,12 @@ export function photo({ event_id = 'e1', full = jpeg(50), thumb = jpeg() } = {})
   return form;
 }
 
+export function avatar(file = jpeg(50)) {
+  const form = new FormData();
+  form.set('avatar', file);
+  return form;
+}
+
 const cookieOf = (res, name) => res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`))?.split(';')[0];
 // Đi hết luồng đăng nhập, chỉ giả lập câu trả lời của Google.
 export async function googleLogin(t, sub, { claims = {}, state, status = 200 } = {}) {

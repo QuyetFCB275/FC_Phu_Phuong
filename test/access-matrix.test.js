@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { PERMISSIONS } from '../public/js/lib/permissions.js';
-import { admin, call, cookie, data, due, env, event, loginAs, match, photo, player } from './helpers.js';
+import { admin, avatar, call, cookie, data, due, env, event, loginAs, match, photo, player } from './helpers.js';
 
 const transaction = { date: '2026-12-01', kind: 'out', amount: 1000, description: 'Tiền sân' };
 // Tên việc: [method, route, đường dẫn thử, dữ liệu]. Xoá thì nhắm vào mục không có, để mọi đối tượng dùng chung một bộ dữ liệu.
@@ -28,7 +28,10 @@ const ROUTES = {
   'xoá tài khoản': ['DELETE', 'users/:id', 'users/khong-co'],
   'lưu vai trò': ['PUT', 'roles/:id', 'roles/moi', { name: 'Vai trò mới', permissions: ['matches.view'] }],
   'xoá vai trò': ['DELETE', 'roles/:id', 'roles/khong-co'],
-  'sửa số của mình': ['PUT', 'me/phone', 'me/phone', { phone: '0911' }],
+  'sửa hồ sơ của mình': ['PUT', 'me', 'me', player()],
+  'đổi ảnh đại diện': ['PUT', 'players/:id/avatar', 'players/p2/avatar', avatar()],
+  'bỏ ảnh đại diện': ['DELETE', 'players/:id/avatar', 'players/p2/avatar'],
+  'xem ảnh đại diện': ['GET', 'players/:id/avatar/:avatar', 'players/p1/avatar/khong-co'],
 };
 const PUBLIC = ['POST login', 'POST logout', 'GET auth/google', 'GET auth/callback'];
 
@@ -37,7 +40,9 @@ const FUND = ['dues', 'duePlayers', 'transactions'];
 const ALBUM = ['events', 'photos'];
 const READS = [...OPEN, 'phone', ...FUND, ...ALBUM, 'users', 'roles', 'logins', 'changes'];
 
-const ME = 'sửa số của mình'; // ai đã duyệt cũng gọi được
+const ME = 'sửa hồ sơ của mình'; // ai đã duyệt cũng gọi được
+const AVATAR_WRITES = ['đổi ảnh đại diện', 'bỏ ảnh đại diện']; // ảnh của người khác
+const EVERYONE = ['xem ảnh đại diện']; // Khách có players.view nên ai cũng xem được
 const FUND_WRITES = ['lưu đợt thu', 'xoá đợt thu', 'ghi đã đóng', 'lưu chi thu', 'xoá chi thu'];
 const TEAM_WRITES = ['xếp đội hình', 'lưu trận', 'xoá trận'];
 const ALBUM_WRITES = ['lưu sự kiện', 'xoá sự kiện', 'tải ảnh lên', 'xoá ảnh'];
@@ -53,7 +58,7 @@ const ROLES = {
 // Vai trò tạm chỉ có đúng một quyền, cộng với quyền của Khách.
 const SINGLE = {
   'players.view': [[ME], OPEN],
-  'players.edit': [[ME, 'lưu cầu thủ'], OPEN],
+  'players.edit': [[ME, 'lưu cầu thủ', ...AVATAR_WRITES], OPEN],
   'players.delete': [[ME, 'xoá cầu thủ'], OPEN],
   'players.phone': [[ME], [...OPEN, 'phone']],
   'lineup.view': [[ME], OPEN],
@@ -121,7 +126,7 @@ test('từng đối tượng chỉ xem và làm được đúng phần của mì
     for (const [name, [method, , path, body]] of Object.entries(ROUTES)) {
       const send = body === photo ? [`${path}-${i}`, photo()] : [path, body];
       const { status } = await call(method, ...send, { Cookie });
-      if (writes.includes(name)) assert.ok(status < 500 && ![401, 403].includes(status), `${who} phải được ${name}, nhưng nhận ${status}`);
+      if ([...EVERYONE, ...writes].includes(name)) assert.ok(status < 500 && ![401, 403].includes(status), `${who} phải được ${name}, nhưng nhận ${status}`);
       else assert.equal(status, 401, `${who} không được ${name}`);
     }
   }
@@ -143,5 +148,8 @@ test('tắt quyền của Khách thì khách và người chờ duyệt không c
   await seed();
   const Cookie = await loginAs(t, 'u1');
   await env.DB.prepare("UPDATE roles SET permissions = '[]' WHERE id = 'guest'").run();
-  for (const headers of [{}, { Cookie }]) assert.deepEqual(visible(await data(headers)), []);
+  for (const headers of [{}, { Cookie }]) {
+    assert.deepEqual(visible(await data(headers)), []);
+    assert.equal((await call('GET', 'players/p1/avatar/khong-co', undefined, headers)).status, 401);
+  }
 });

@@ -12,12 +12,13 @@ import fund from './pages/fund.js';
 import matches from './pages/matches.js';
 import squad from './pages/squad.js';
 import stats from './pages/stats.js';
+import profile from './profile.js';
 
 // Mỗi trang gồm:
 // - hash, view(id): địa chỉ và hàm trả về HTML.
 // - needs: có một trong các quyền này mới xem được trang; about: tên phần đó trong câu báo khi bị khoá.
 // - section, title: các trang cùng section hiện chung một hàng tab con, title là tên tab.
-// - forms: mỗi biểu mẫu khai báo module để biết ai được xoá; keep: các id không cho xoá; mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
+// - forms: mỗi biểu mẫu khai báo module để biết ai được xoá; keep: các id không cho xoá; saved chạy sau khi lưu xong; mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
 // - actions: hàm chạy khi bấm nút có data-act="<tên>".
 // Trang đầu là trang mặc định.
 const PAGES = [squad, matches, stats, fund, alumni, members, permissions, loginLog, changeHistory];
@@ -25,7 +26,7 @@ const FORMS = Object.assign({}, ...PAGES.map((p) => p.forms));
 const ACTIONS = Object.assign({
   close: () => dialog.close(),
   edit: (el) => editItem(el.dataset.form, el.dataset.id),
-}, account.actions, ...PAGES.map((p) => p.actions));
+}, account.actions, profile, ...PAGES.map((p) => p.actions));
 
 onDraw(() => {
   const [hash, id] = location.hash.split('/');
@@ -46,10 +47,14 @@ onDraw(() => {
 function editItem(name, id) {
   const form = FORMS[name];
   const item = id && form.find(id);
-  const path = `${form.path}/${id ?? crypto.randomUUID()}`;
+  const itemId = id ?? crypto.randomUUID();
+  const path = `${form.path}/${itemId}`;
   // ?edit để server báo lỗi nếu mục vừa bị người khác xoá, thay vì tạo lại.
   openDialog(`${item ? 'Sửa' : 'Thêm'} ${form.noun}`, form.body(item), 'Lưu',
-    (f) => api('PUT', item ? `${path}?edit` : path, form.read(f)),
+    async (f) => {
+      await api('PUT', item ? `${path}?edit` : path, form.read(f));
+      await form.saved?.(itemId, f);
+    },
     item && can(`${form.module}.delete`) && !form.keep?.includes(id) && (async () => {
       if (!confirm(`Xoá ${form.noun}${form.deleteNote?.(id) ?? ''}? Không khôi phục lại được.`)) throw new Error('Chưa xoá.');
       await form.removeFirst?.(id);
