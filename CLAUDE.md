@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:37
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:54
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -13,6 +13,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 <!-- Chủ dự án bổ sung ở đây. Khi mâu thuẫn với phần dưới thì phần này được ưu tiên. -->
 
 - README.md chỉ mô tả tính năng cho người dùng, không viết về code hay cách deploy.
+- Sửa lỗi hoặc làm tính năng xong một module, test đã qua, thì tự commit và push lên GitHub, không cần hỏi. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Push không phải là deploy: đưa lên mạng vẫn chỉ làm khi được yêu cầu.
 
 ## Lệnh
 
@@ -27,15 +28,17 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 
 ## Code nằm ở đâu
 
-| STT | Tính năng | Server | Giao diện | Test |
-|---|---|---|---|---|
-| 1 | Cầu thủ, đội hình | `src/features/players.js` | `public/js/pages/squad.js` | `test/players.test.js` |
-| 2 | Kết quả | `src/features/matches.js` | `public/js/pages/matches.js` | `test/matches.test.js` |
-| 3 | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js` | Chưa có |
-| 4 | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
-| 5 | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
-| 6 | Thành viên, phân quyền | `src/features/members.js` | `public/js/pages/members.js` | `test/permissions.test.js` |
-| 7 | Đăng nhập, nhật ký | `src/features/auth.js` | `public/js/account.js`, `public/js/pages/audit.js` | `test/auth.test.js` |
+| STT | Module | Tính năng | Server | Giao diện | Test |
+|---|---|---|---|---|---|
+| 1 | `players` | Cầu thủ, đội hình | `src/features/players.js` | `public/js/pages/squad.js` | `test/players.test.js` |
+| 2 | `matches` | Kết quả | `src/features/matches.js` | `public/js/pages/matches.js` | `test/matches.test.js` |
+| 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js` | Chưa có |
+| 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
+| 5 | `alumni` | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
+| 6 | `members` | Thành viên, phân quyền | `src/features/members.js` | `public/js/pages/members.js` | `test/permissions.test.js` |
+| 7 | `auth` | Đăng nhập, nhật ký | `src/features/auth.js` | `public/js/account.js`, `public/js/pages/audit.js` | `test/auth.test.js` |
+
+Quy tắc đang áp dụng của từng module nằm ở `specs/<module>/rules.md`. Đọc file này trước khi sửa module, và cập nhật nó khi quy tắc thay đổi.
 
 Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết hàm mới.
 
@@ -45,7 +48,7 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 2. **Server:** tạo `src/features/ten.js` export `{ read, routes }`, rồi thêm vào `FEATURES` trong `src/worker.js`. Bảng thêm, sửa, xoá thông thường thì dùng `crud()`.
 3. **Giao diện:** tạo `public/js/pages/ten.js` export `{ hash, view, forms, actions }`, rồi thêm vào `PAGES` trong `public/js/app.js` và menu trong `public/index.html`.
 4. **Test:** tạo `test/ten.test.js`, dùng hàm trong `test/helpers.js`. Bảng mới phải thêm vào danh sách dọn dữ liệu trong `beforeEach`. Route ghi mới phải thêm vào test "không phải quản lý thì không ghi được gì".
-5. **README:** cập nhật phần tính năng, ma trận phân quyền và dòng Updated.
+5. **Tài liệu:** tạo `specs/ten/rules.md`, thêm module vào bảng trên, cập nhật phần tính năng, ma trận phân quyền và dòng Updated trong README.
 
 ## Quy ước bắt buộc
 

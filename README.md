@@ -1,16 +1,55 @@
-# Web quản lý FC Phú Phương
+# ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:21
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:43
 
-Trang web chung của đội bóng: đội hình, kết quả, thống kê, quỹ và ảnh kỷ niệm. Dùng được trên cả điện thoại và máy tính.
+## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
-## Đăng nhập và phân quyền
+Trang web chung của đội: xem đội hình, kết quả các trận, ai ghi nhiều bàn nhất, quỹ còn bao nhiêu và ảnh những lần đội tụ tập. Mở link là dùng được trên điện thoại hoặc máy tính, không cần cài gì.
 
-- Đăng nhập bằng tài khoản Google. Lần đầu đăng nhập sẽ tự tạo tài khoản ở trạng thái chờ duyệt.
-- Quản lý duyệt thành viên, đổi quyền hoặc xoá tài khoản. Thay đổi có hiệu lực ngay.
-- Có thêm một mật khẩu quản lý dự phòng, ai dùng mật khẩu này thì có quyền như quản lý.
+## Bắt đầu
 
-| STT | Chức năng | Khách | Chờ duyệt | Thành viên | Quản lý |
+1. Bấm vào link ở trên. Bạn xem được ngay đội hình, kết quả và thống kê.
+2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn **Đăng nhập bằng Google**.
+3. Nhắn quản lý đội duyệt cho bạn. Chỉ cần duyệt một lần.
+
+Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari.
+
+## Trên web có gì
+
+### Đội hình
+
+- Xem đội hình ra sân được xếp trên hình sân bóng.
+- Xem danh sách cầu thủ: tên, số áo, vị trí, ai đang đá và ai đã nghỉ.
+
+### Kết quả
+
+- Xem lại từng trận: ngày đá, đối thủ, tỉ số.
+- Biết ai ghi bàn, ai kiến tạo, ai nhận thẻ và bao nhiêu người ra sân.
+
+### Thống kê
+
+- Đội đã đá bao nhiêu trận, thắng, hoà, thua mấy trận.
+- Bảng xếp hạng cầu thủ. Bấm vào tên cột để xem ai đá nhiều trận nhất, ghi nhiều bàn nhất, kiến tạo nhiều nhất hoặc nhận nhiều thẻ nhất.
+
+### Quỹ
+
+- Quỹ còn bao nhiêu, đã thu và đã chi bao nhiêu.
+- Ai đã đóng, ai chưa đóng và còn thiếu bao nhiêu.
+- Tiền đã chi vào việc gì, ví dụ tiền sân, nước, áo.
+
+### Alumni
+
+- Ảnh kỷ niệm của đội như liên hoan cuối năm, sinh nhật đội. Mỗi dịp là một album riêng.
+- Bấm vào ảnh để xem lớn, rồi chuyển qua lại giữa các ảnh.
+
+## Ai xem và làm được gì
+
+- **Khách:** mở link nhưng chưa đăng nhập.
+- **Chờ duyệt:** đã đăng nhập, đang đợi quản lý duyệt.
+- **Thành viên:** đã được quản lý duyệt.
+- **Quản lý:** người cập nhật thông tin cho cả đội.
+
+| STT | Việc | Khách | Chờ duyệt | Thành viên | Quản lý |
 |---|---|:---:|:---:|:---:|:---:|
 | 1 | Xem đội hình, danh sách cầu thủ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Xem kết quả, thống kê | ✅ | ✅ | ✅ | ✅ |
@@ -22,37 +61,22 @@ Trang web chung của đội bóng: đội hình, kết quả, thống kê, qu�
 | 8 | Duyệt thành viên, đổi quyền, xoá tài khoản | ❌ | ❌ | ❌ | ✅ |
 | 9 | Xem nhật ký đăng nhập | ❌ | ❌ | ❌ | ✅ |
 
-**Khách** là người mở link mà chưa đăng nhập.
+## Dành cho quản lý
 
-## Nhật ký đăng nhập
+Đăng nhập xong, bạn sẽ thấy thêm các nút để cập nhật ngay trên từng trang.
 
-- Ghi lại từng lần đăng nhập: thời gian, ai, thành công hay sai mật khẩu, thiết bị và địa chỉ IP. Dữ liệu được giữ 90 ngày.
-- Trang thành viên cho biết mỗi người vào web lần cuối khi nào.
-- Khách không đăng nhập thì không được ghi lại.
+- **Cầu thủ:** thêm người mới, sửa thông tin, chuyển sang "Đã nghỉ" khi ai đó không đá nữa.
+- **Xếp đội hình:** chạm tên để cho vào hoặc ra sân, kéo số áo để đổi vị trí. Dùng được cho sân 5, sân 7 và sân 11.
+- **Sau mỗi trận:** nhập tỉ số, ai ra sân, ai ghi bàn, kiến tạo và nhận thẻ. Bảng thống kê tự tính lại.
+- **Thu quỹ:** tạo đợt thu, chọn người phải đóng, rồi chạm tên khi họ đã đóng.
+- **Chi và thu khác:** ghi tiền sân, nước, áo, hoặc tiền tài trợ, tiền thưởng. Số dư tự tính lại.
+- **Ảnh:** tạo sự kiện rồi chọn nhiều ảnh tải lên cùng lúc.
+- **Thành viên:** bấm **Tài khoản**, chọn **Thành viên** để duyệt người mới. Chỉ duyệt người bạn nhận ra.
+- **Nhật ký đăng nhập:** bấm **Tài khoản**, chọn **Nhật ký đăng nhập** để xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
 
-## Đội hình
+## Thông tin của bạn
 
-- Danh sách cầu thủ: tên, số áo, vị trí, số điện thoại, đang đá hay đã nghỉ.
-- Xếp đội hình ra sân: chọn người, kéo thả để đổi vị trí. Xếp bao nhiêu người cũng được, hợp với cả sân 5, sân 7 và sân 11.
-
-## Kết quả
-
-- Lưu từng trận: ngày, đối thủ, tỉ số, ghi chú.
-- Ghi lại ai ra sân, ai ghi bàn, kiến tạo, nhận thẻ vàng, thẻ đỏ.
-
-## Thống kê
-
-- Thành tích đội: số trận, thắng, hoà, thua, bàn thắng và bàn thua.
-- Bảng xếp hạng cầu thủ theo số trận, bàn thắng, kiến tạo hoặc thẻ phạt, tự tính từ các trận đã nhập.
-
-## Quỹ
-
-- Tạo đợt thu, chọn người phải đóng và đánh dấu ai đã đóng.
-- Ghi các khoản chi (tiền sân, nước, áo…) và khoản thu khác (tài trợ, thưởng…).
-- Xem số dư, tổng đã thu, tổng đã chi và danh sách người chưa đóng.
-
-## Alumni
-
-- Lưu ảnh kỷ niệm theo từng sự kiện như liên hoan cuối năm, sinh nhật đội bóng. Mỗi sự kiện là một album riêng, có ngày và mô tả.
-- Tải nhiều ảnh cùng lúc; ảnh được tự thu nhỏ và xoá thông tin vị trí chụp.
-- Xem ảnh toàn màn hình, chuyển qua lại giữa các ảnh trong album.
+- **Số điện thoại** chỉ quản lý xem được.
+- **Quỹ và ảnh** chỉ thành viên đã duyệt xem được.
+- **Ảnh tải lên** được tự xoá thông tin vị trí chụp.
+- **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email, thiết bị và địa chỉ mạng (IP). Chỉ quản lý xem được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.

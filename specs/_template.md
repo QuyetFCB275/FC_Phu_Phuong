@@ -1,6 +1,8 @@
 # <Số>. <Tên tính năng>
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:37
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:46
+
+<!-- Lưu thành specs/<module>/NNN-<name>.md, tên file bằng tiếng Anh. -->
 
 **Trạng thái:** Nháp
 

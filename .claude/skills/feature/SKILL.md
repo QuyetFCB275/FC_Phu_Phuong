@@ -6,9 +6,16 @@ argument-hint: "[số spec, ví dụ 001 002; để trống là mọi spec Sẵn
 
 # Làm tính năng theo spec
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:37
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:54
 
 Tham số: $ARGUMENTS
+
+## Spec nằm ở đâu
+
+- `specs/<module>/rules.md`: quy tắc đang áp dụng của module.
+- `specs/<module>/NNN-<name>.md`: một yêu cầu thay đổi. Tên file bằng tiếng Anh, ví dụ `specs/fund/001-partial-payment.md`.
+- Số `NNN` dùng chung cho mọi module. Spec mới lấy số lớn nhất đang có cộng một.
+- Yêu cầu đụng nhiều module thì đặt ở module chính.
 
 ## Chọn việc
 
@@ -16,7 +23,7 @@ Tham số: $ARGUMENTS
 - Để trống: làm mọi spec có trạng thái **Sẵn sàng**, số nhỏ trước.
 - Người dùng mô tả bằng lời mà chưa có spec: viết spec từ `specs/_template.md`, đưa cho người dùng duyệt rồi mới làm.
 
-Đọc hết các spec trước khi bắt đầu. Gom mọi điểm chưa rõ hoặc mâu thuẫn vào **một lần hỏi duy nhất** ở đầu. Chi tiết nhỏ thì tự chọn cách hợp lý và nêu ở báo cáo cuối.
+Đọc hết các spec và `rules.md` của những module liên quan trước khi bắt đầu. Gom mọi điểm chưa rõ, hoặc mâu thuẫn với quy tắc hiện tại mà spec không nói là muốn đổi, vào **một lần hỏi duy nhất** ở đầu. Chi tiết nhỏ thì tự chọn cách hợp lý và nêu ở báo cáo cuối.
 
 ## Với từng spec
 
@@ -25,8 +32,8 @@ Tham số: $ARGUMENTS
 3. Chạy `npm test`. Toàn bộ phải qua, kể cả test của tính năng khác.
 4. Có migration mới thì chạy `npm run db:local`. Nếu migration đụng vào bảng cũ, thử với database đã có dữ liệu.
 5. Có thay đổi giao diện thì mở http://localhost:8787, thử thao tác chính và xem ở bề rộng 360 px. Xem cả vai trò không đủ quyền. Xong thì xoá dữ liệu thử.
-6. Cập nhật README.md, đánh dấu các dòng "Xong khi", đổi trạng thái spec thành **Xong** và sửa dòng Updated.
-7. Commit riêng cho spec đó trên máy. Không push.
+6. Cập nhật `rules.md` của mọi module bị ảnh hưởng cho khớp với web mới, và README.md nếu người dùng thấy khác. Đánh dấu các dòng "Xong khi", đổi trạng thái spec thành **Xong** và sửa dòng Updated.
+7. Commit riêng cho spec đó rồi push lên GitHub.
 
 Spec nào bị kẹt thì ghi lý do, bỏ thay đổi dở dang của riêng spec đó và làm spec tiếp theo.
 
