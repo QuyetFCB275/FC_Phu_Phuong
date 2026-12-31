@@ -6,7 +6,7 @@ argument-hint: "[số spec, ví dụ 001 002; để trống là mọi spec Sẵn
 
 # Làm tính năng theo spec
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:17
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
 
 Tham số: $ARGUMENTS
 
@@ -41,4 +41,4 @@ Spec nào bị kẹt thì ghi lý do, bỏ thay đổi dở dang của riêng sp
 
 ## Báo cáo
 
-Bảng gồm: STT, spec, kết quả, cách đã kiểm tra. Sau bảng, nêu những gì tự quyết định và những gì chưa kiểm tra được. Không tự deploy; nhắc người dùng gõ `/deploy` khi muốn đưa lên.
+Bảng gồm: STT, spec, kết quả, cách đã kiểm tra. Sau bảng, nêu những gì tự quyết định và những gì chưa kiểm tra được. Push xong thì deploy theo skill `/deploy` và ghi Version ID vào báo cáo.

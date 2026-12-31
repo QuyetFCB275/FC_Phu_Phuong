@@ -1,12 +1,11 @@
 ---
 name: deploy
-description: Đưa web FC Phú Phương lên Cloudflare và kiểm tra bản online.
-disable-model-invocation: true
+description: Đưa web FC Phú Phương lên Cloudflare và kiểm tra bản online. Dùng sau mỗi lần push có đổi web, hoặc khi người dùng gõ /deploy.
 ---
 
 # Đưa lên mạng
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:37
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
 
 Dừng lại và báo người dùng ngay khi một bước thất bại.
 
@@ -16,7 +15,7 @@ Dừng lại và báo người dùng ngay khi một bước thất bại.
 4. **Cập nhật database:** `npm run db:remote` (bỏ qua nếu không có migration mới).
 5. **Đưa code lên:** `npm run deploy`. Ghi lại Version ID.
 6. **Kiểm tra online, chỉ đọc, không đăng nhập:**
-   - Trang chủ và `/js/app.js` trả về 200.
+   - Trang chủ và mọi file `.js`, `.css` trong `public/` trả về 200. Ngay sau khi deploy có thể thoáng gặp 404, nên thử lại vài vòng trước khi kết luận là lỗi.
    - `GET /api/data` có số cầu thủ và số trận như bước 3; quỹ, ảnh, tài khoản và nhật ký rỗng; cầu thủ không có số điện thoại.
    - `PUT /api/players/x` trả về 401.
    - `GET /api/auth/google` chuyển hướng tới accounts.google.com.

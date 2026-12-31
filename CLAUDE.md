@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:28
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -13,7 +13,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 <!-- Chủ dự án bổ sung ở đây. Khi mâu thuẫn với phần dưới thì phần này được ưu tiên. -->
 
 - README.md chỉ mô tả tính năng cho người dùng, không viết về code hay cách deploy.
-- Sửa lỗi hoặc làm tính năng xong một module, test đã qua, thì tự commit và push lên GitHub, không cần hỏi. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Push không phải là deploy: đưa lên mạng vẫn chỉ làm khi được yêu cầu.
+- Sửa lỗi hoặc làm tính năng xong một module, test đã qua, thì tự commit và push lên GitHub, không cần hỏi. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Push xong thì tự deploy theo skill `/deploy`, không cần hỏi. Ngoại lệ duy nhất: migration có xoá dữ liệu (`DROP`, `DELETE`, tạo lại bảng) thì nói rõ ảnh hưởng và chờ chủ dự án đồng ý. Chỉ sửa tài liệu hoặc test thì không cần deploy.
 
 ## Lệnh
 
@@ -24,7 +24,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | 3 | `node --test test/fund.test.js` | Chạy test của một tính năng |
 | 4 | `npm run db:local` | Áp dụng migration mới vào database trên máy |
 
-Đưa lên mạng: chỉ làm khi chủ dự án yêu cầu, theo skill `/deploy`.
+Đưa lên mạng: tự làm sau mỗi lần push có đổi web, theo skill `/deploy`.
 
 ## Code nằm ở đâu
 
