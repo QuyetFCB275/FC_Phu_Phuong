@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:38
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:46
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -79,7 +79,7 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 
 ### Quản lý truy cập
 
-Bấm **Tài khoản**, chọn **Quản lý truy cập**. Trong đó có:
+Bấm tab **Quản lý truy cập** trên menu. Tab này chỉ hiện với người có quyền, kèm số người đang chờ duyệt. Trong đó có:
 
 - **User hệ thống:** những người từng đăng nhập vào web. Tại đây bạn duyệt người mới, chọn vai trò và bấm **Thêm vào đội bóng** nếu họ là người của đội. Chỉ duyệt người bạn nhận ra.
 - **User đội bóng:** mọi người trong đội, ai đã có tài khoản và ai chưa từng đăng nhập. Người chưa từng đăng nhập thì bấm **Thêm thủ công**, khi nào họ đăng nhập thì bấm **Gắn tài khoản**.

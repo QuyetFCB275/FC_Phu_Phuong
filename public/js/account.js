@@ -1,12 +1,9 @@
-// Nút tài khoản ở đầu trang: đăng nhập, đăng xuất, lối vào phần Quản lý truy cập.
+// Nút tài khoản ở đầu trang: đăng nhập, đăng xuất, sửa hồ sơ của mình.
 import { api } from './lib/api.js';
 import { dialog, openDialog } from './lib/dialog.js';
 import { field } from './lib/fields.js';
 import { h, render } from './lib/html.js';
-import { can, data, label, playerOf, reload } from './lib/store.js';
-
-// Các tab con của Quản lý truy cập; nút trong hộp Tài khoản mở tab đầu tiên mà người đó được xem.
-const ACCESS_TABS = [['members.view', '#thanh-vien'], ['roles.view', '#phan-quyen'], ['logins.view', '#nhat-ky'], ['history.view', '#lich-su']];
+import { data, label, playerOf, reload } from './lib/store.js';
 
 // Thay cho nội dung trang khi người xem chưa đủ quyền. about là tên phần đó, ví dụ 'quỹ đội'.
 export function lockedView(about) {
@@ -29,13 +26,10 @@ export default {
         return;
       }
       const player = playerOf(data.user.player_id);
-      const tab = ACCESS_TABS.find(([permission]) => can(permission));
-      const waiting = data.users.filter((u) => !u.roles.length).length;
       dialog.innerHTML = render(h`<form method="dialog"><h2>${data.user.name}</h2>
         <p class="muted">${data.user.email || 'Đang dùng mật khẩu quản lý'}</p>
         <p>Vai trò: ${data.user.roles.map((r) => r.name).join(', ') || 'đang chờ duyệt'}</p>
         ${data.me.length > 0 && h`${player && h`<p>Bạn là cầu thủ <b>${label(player)}</b>.</p>`}<div class="actions"><button type="button" data-act="my-profile">Sửa hồ sơ của tôi</button></div>`}
-        ${tab && h`<div class="actions"><button type="button" data-act="go" data-hash="${tab[1]}">Quản lý truy cập${waiting > 0 && ` (${waiting} chờ duyệt)`}</button></div>`}
         <div class="actions"><button type="button" class="danger-text" data-act="logout">Đăng xuất</button><button>Đóng</button></div></form>`);
       dialog.showModal();
     },
@@ -44,6 +38,5 @@ export default {
       dialog.close();
       await reload();
     },
-    go: (el) => { dialog.close(); location.hash = el.dataset.hash; },
   },
 };

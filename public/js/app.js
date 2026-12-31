@@ -33,12 +33,17 @@ onDraw(() => {
   const [hash, id] = location.hash.split('/');
   const page = PAGES.find((p) => p.hash === hash) ?? PAGES[0];
   for (const a of document.querySelectorAll('header nav a')) {
-    if (a.hash === page.hash) a.setAttribute('aria-current', 'page');
+    if (a.id === 'access' ? page.section : a.hash === page.hash) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   $('#auth').hidden = false;
+  $('#auth').textContent = data.user ? 'Tài khoản' : 'Đăng nhập';
+  // Tab Quản lý truy cập mở tab con đầu tiên mà người xem có quyền, kèm số người chờ duyệt. Không có quyền nào thì ẩn.
+  const access = PAGES.find((p) => p.section && p.needs.some(can));
   const waiting = data.users.filter((u) => !u.roles.length).length;
-  $('#auth').textContent = data.user ? `Tài khoản${waiting ? ` (${waiting})` : ''}` : 'Đăng nhập';
+  $('#access').hidden = !access;
+  $('#access').href = access?.hash ?? '';
+  $('#access').textContent = `Quản lý truy cập${waiting ? ` (${waiting})` : ''}`;
   const tabs = PAGES.filter((p) => page.section && p.section === page.section && p.needs.some(can));
   $('#view').innerHTML = render(page.needs.some(can)
     ? h`${tabs.length > 0 && h`<div><h2>${page.section}</h2><nav class="subnav" aria-label="${page.section}">${tabs.map((p) => h`<a href="${p.hash}" ${p === page ? h`aria-current="page"` : ''}>${p.title}</a>`)}</nav></div>`}${page.view(id)}`

@@ -1,6 +1,6 @@
 # User hệ thống: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:38
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:46
 
 Tab **User hệ thống**: mọi tài khoản Google từng đăng nhập vào web, vai trò của từng người và họ là ai trong đội bóng. Người trong đội, kể cả người chưa từng đăng nhập, thì xem [quy tắc phần User đội bóng](../team-members/rules.md). Vai trò nào có quyền gì thì xem phần Phân quyền.
 
@@ -22,7 +22,7 @@ Tab **User hệ thống**: mọi tài khoản Google từng đăng nhập vào w
 
 ## Quản lý tài khoản
 
-- Người chờ duyệt luôn ở đầu danh sách. Nút **Tài khoản** hiện số người đang chờ với ai xem được danh sách.
+- Người chờ duyệt luôn ở đầu danh sách. Tab **Quản lý truy cập** trên menu chính hiện số người đang chờ với ai xem được danh sách. Ai không có quyền xem phần nào trong đó thì không thấy tab này.
 - Khi duyệt, vai trò Thành viên được chọn sẵn.
 - Cho ai làm quản lý thì web hỏi lại trước.
 - Xoá tài khoản thì người đó bị đăng xuất, nhưng vẫn đăng nhập lại và chờ duyệt được.
