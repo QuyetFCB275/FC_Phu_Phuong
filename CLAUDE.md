@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:56
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 17:07
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -34,7 +34,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | 1 | `players` | Cầu thủ, hồ sơ cá nhân, đội hình (tab Thành viên đội bóng) | `src/features/players.js` | `public/js/pages/squad.js`, `public/js/profile.js` | `test/players.test.js` |
 | 2 | `matches` | Kết quả | `src/features/matches.js` | `public/js/pages/matches.js` | `test/matches.test.js` |
 | 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js`, `public/js/lib/stats.js` | `test/stats.test.js` |
-| 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
+| 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js`, `public/js/lib/fund.js` | `test/fund.test.js` |
 | 5 | `alumni` | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
 | 6 | `access-management` | Quản lý truy cập, gồm 6 tính năng con ở bảng dưới | `src/features/access/` | `public/js/pages/access/` | `test/access-*.test.js` |
 

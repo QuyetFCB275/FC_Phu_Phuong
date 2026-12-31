@@ -90,17 +90,29 @@ tr.off { color: var(--muted); }
 .rows > * + * { border-top: 1px solid var(--line); }
 .match { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; }
 .score { font-size: 34px; line-height: 1; white-space: nowrap; }
-.match h3, .match p, .due summary { overflow-wrap: anywhere; }
+.match h3, .match p, .due h3 { overflow-wrap: anywhere; }
 
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 .figures div { padding: 14px 16px; }
-.figures .num { display: block; font-size: 30px; line-height: 1.15; }
+.figures .num { display: block; font-size: 30px; line-height: 1.15; white-space: nowrap; }
+/* Tiền dài hơn số trận, nên trên điện thoại mỗi ô tổng nằm trên một dòng. */
+@media (max-width: 500px) {
+  .figures.totals { grid-template-columns: 1fr; }
+  .totals div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; }
+  .totals div + div { border-top: 1px solid var(--line); }
+  .totals .num { font-size: 26px; }
+}
 
-.due { padding: 0 16px; }
-.due summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 14px 0; cursor: pointer; }
-.due .body { display: grid; gap: 12px; padding-bottom: 16px; }
+.due { display: grid; gap: 12px; padding: 14px 16px 16px; }
 .chip.paid { background: #dcfce7; border-color: #86efac; color: #14532d; }
 button.chip:disabled { opacity: 1; }
+.chip.unpaid, button.chip.unpaid:disabled { opacity: .5; }
+.months { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+@media (min-width: 721px) { .months { flex-wrap: wrap; } }
+.months button { flex: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+.months [aria-pressed=true] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; }
+.filters select { width: auto; max-width: 100%; }
 .debts { display: grid; }
 .debts b { white-space: nowrap; }
 .debts > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; }
