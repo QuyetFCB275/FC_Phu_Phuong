@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fc-phu-phuong",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // Mã ứng dụng Google (không phải bí mật). Khoá bí mật đặt bằng: npx wrangler secret put GOOGLE_CLIENT_SECRET
+  "vars": { "GOOGLE_CLIENT_ID": "945846915362-ibnr6usqrqffbbgkucftveldbk7oe1kf.apps.googleusercontent.com" },
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fc-phu-phuong",
+      "database_id": "fefb8001-173a-48c3-b5e7-3ddb26be775f"
+    }
+  ],
+  // Ảnh của mục Alumni.
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "daab4faf7a9b430e97a484fbcaec6aa7" }],
+  // Tối đa 5 lần thử đăng nhập mỗi phút cho mỗi IP.
+  "ratelimits": [
+    { "name": "LOGIN_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+}
