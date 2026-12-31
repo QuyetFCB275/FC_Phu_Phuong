@@ -7,6 +7,7 @@ import changeHistory from './pages/access/change-history.js';
 import loginLog from './pages/access/login-log.js';
 import members from './pages/access/members.js';
 import permissions from './pages/access/permissions.js';
+import teamMembers from './pages/access/team-members.js';
 import alumni from './pages/alumni.js';
 import fund from './pages/fund.js';
 import matches from './pages/matches.js';
@@ -21,7 +22,7 @@ import profile from './profile.js';
 // - forms: mỗi biểu mẫu khai báo module để biết ai được xoá; keep: các id không cho xoá; saved chạy sau khi lưu xong; mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
 // - actions: hàm chạy khi bấm nút có data-act="<tên>".
 // Trang đầu là trang mặc định.
-const PAGES = [squad, matches, stats, fund, alumni, members, permissions, loginLog, changeHistory];
+const PAGES = [squad, matches, stats, fund, alumni, members, teamMembers, permissions, loginLog, changeHistory];
 const FORMS = Object.assign({}, ...PAGES.map((p) => p.forms));
 const ACTIONS = Object.assign({
   close: () => dialog.close(),

@@ -13,7 +13,7 @@ const PLAYER_SNAPSHOT = `SELECT json_object('Tên', name, 'Số áo', number,
   'Vị trí', CASE position WHEN 'GK' THEN 'Thủ môn' WHEN 'DF' THEN 'Hậu vệ' WHEN 'MF' THEN 'Tiền vệ' WHEN 'FW' THEN 'Tiền đạo' ELSE 'Chưa rõ' END,
   'Điện thoại', phone, 'Mô tả', bio, 'Ảnh đại diện', CASE WHEN avatar IS NULL THEN '' ELSE 'ảnh ' || substr(avatar, 1, 4) END,
   'Trạng thái', CASE active WHEN 1 THEN 'Đang đá' ELSE 'Đã nghỉ' END) FROM players WHERE id = ?1`;
-const PLAYER = { what: 'cầu thủ', snapshot: PLAYER_SNAPSHOT };
+export const PLAYER = { what: 'cầu thủ', snapshot: PLAYER_SNAPSHOT };
 // Chỉ có tên, nên đổi chỗ đứng trên sân thì không tính là thay đổi.
 const LINEUP_SNAPSHOT = `SELECT json_object('Ra sân', ${nameList('SELECT p.name FROM lineup l JOIN players p ON p.id = l.player_id')})`;
 
@@ -26,7 +26,7 @@ const readBio = (b) => text(b.bio, 'mô tả', 500, false);
 const readPhone = (b) => text(b.phone, 'số điện thoại', 20, false);
 const readBasics = (b) => [text(b.name, 'tên cầu thủ', 60), b.number == null ? null : int(b.number, 'Số áo', 0, 99), position(b.position)];
 
-function savePlayer(db, id, b, { can }) {
+export function savePlayer(db, id, b, { can }) {
   const active = b.active ? 1 : 0;
   // null là giữ giá trị đang có: người gửi không đổi, hoặc không có quyền xem số điện thoại.
   const phone = b.phone === undefined || !can('players.phone') ? null : readPhone(b);
@@ -45,7 +45,7 @@ function savePlayer(db, id, b, { can }) {
 async function saveMyProfile(ctx) {
   const { db, user, json } = ctx;
   const b = await json();
-  if (!user.player_id) throw new HttpError(400, 'Tài khoản của bạn chưa gắn với cầu thủ nào, hãy nhờ quản lý gắn giúp');
+  if (!user.player_id) throw new HttpError(400, 'Chỉ người trong đội bóng mới sửa được hồ sơ. Hãy nhờ quản lý thêm bạn vào đội.');
   const update = db.prepare('UPDATE players SET name = ?2, number = ?3, position = ?4, phone = ?5, bio = ?6 WHERE id = ?1')
     .bind(user.player_id, ...readBasics(b), readPhone(b), readBio(b));
   await db.batch(record(ctx, { ...PLAYER, id: user.player_id }, [update]));

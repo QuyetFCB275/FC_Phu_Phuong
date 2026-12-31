@@ -6,6 +6,7 @@ import loginLog from './features/access/login-log.js';
 import members, { touchLastSeen } from './features/access/members.js';
 import permissions from './features/access/permissions.js';
 import signIn from './features/access/sign-in.js';
+import teamMembers from './features/access/team-members.js';
 import alumni from './features/alumni.js';
 import fund from './features/fund.js';
 import matches from './features/matches.js';
@@ -15,7 +16,7 @@ import players from './features/players.js';
 // - read(ctx): các câu SELECT gộp vào GET /api/data; để false nếu người xem không đủ quyền (trả về []).
 // - routes: [method, đường dẫn, quyền, xử lý]. Quyền là 'public' (ai cũng được), 'approved' (đã có vai trò)
 //   hoặc một quyền trong public/js/lib/permissions.js, ví dụ 'fund.edit'.
-const FEATURES = [players, matches, fund, alumni, signIn, members, permissions, loginLog, changeHistory];
+const FEATURES = [players, matches, fund, alumni, signIn, members, teamMembers, permissions, loginLog, changeHistory];
 const ROUTES = [...FEATURES.flatMap((f) => f.routes), ['GET', 'data', 'public', readAll]];
 for (const [method, path, access] of ROUTES) {
   if (!['public', 'approved', ...PERMISSIONS].includes(access)) throw new Error(`Quyền không tồn tại: ${method} ${path} ${access}`);

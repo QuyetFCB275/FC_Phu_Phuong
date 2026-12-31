@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:38
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -35,17 +35,18 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js`, `public/js/lib/stats.js` | `test/stats.test.js` |
 | 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
 | 5 | `alumni` | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
-| 6 | `access-management` | Quản lý truy cập, gồm 5 tính năng con ở bảng dưới | `src/features/access/` | `public/js/pages/access/` | `test/access-*.test.js` |
+| 6 | `access-management` | Quản lý truy cập, gồm 6 tính năng con ở bảng dưới | `src/features/access/` | `public/js/pages/access/` | `test/access-*.test.js` |
 
 Tính năng con của `access-management` có tên file giống nhau ở mọi nơi: `src/features/access/<tên>.js`, `public/js/pages/access/<tên>.js`, `test/access-<tên>.test.js`, `specs/access-management/<tên>/`.
 
 | STT | Tên | Tính năng | Quyền | File khác cần biết |
 |---|---|---|---|---|
 | 1 | `sign-in` | Đăng nhập, đăng xuất | Ai cũng dùng được | Giao diện ở `public/js/account.js`, phiên ở `src/lib/session.js` |
-| 2 | `members` | Duyệt tài khoản, gán vai trò, gắn cầu thủ | `members.*` | |
-| 3 | `permissions` | Vai trò và quyền của từng vai trò | `roles.*` | `public/js/lib/permissions.js`, `src/lib/grants.js` |
-| 4 | `login-log` | Nhật ký đăng nhập | `logins.view` | |
-| 5 | `change-history` | Lịch sử thay đổi | `history.view` | `src/lib/history.js`, `public/js/lib/changes.js` |
+| 2 | `members` | Tab User hệ thống: duyệt tài khoản, gán vai trò | `members.*` | |
+| 3 | `team-members` | Tab User đội bóng: đưa tài khoản vào đội, thêm người chưa từng đăng nhập | `members.*`, tạo người mới cần thêm `players.edit` | Dùng chung bảng `players` với module `players` |
+| 4 | `permissions` | Vai trò và quyền của từng vai trò | `roles.*` | `public/js/lib/permissions.js`, `src/lib/grants.js` |
+| 5 | `login-log` | Nhật ký đăng nhập | `logins.view` | |
+| 6 | `change-history` | Lịch sử thay đổi | `history.view` | `src/lib/history.js`, `public/js/lib/changes.js` |
 
 Test phân quyền của cả web nằm ở `test/access-matrix.test.js`.
 

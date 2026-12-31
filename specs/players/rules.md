@@ -1,8 +1,8 @@
 # Cầu thủ và đội hình: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:28
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:38
 
-Tab **Thành viên đội bóng**: danh sách cầu thủ, hồ sơ của từng người và một đội hình ra sân dùng chung.
+Tab **Thành viên đội bóng**: danh sách cầu thủ, hồ sơ của từng người và một đội hình ra sân dùng chung. Đưa tài khoản web vào đội thì xem [quy tắc phần User đội bóng](../access-management/team-members/rules.md).
 
 ## Quyền
 
@@ -18,7 +18,7 @@ Quyền lấy từ các vai trò của tài khoản. Vai trò Quản lý luôn c
 | 6 | Đội hình: Xếp đội hình | Xếp và lưu đội hình | Đội trưởng |
 
 - Tab này chỉ hiện phần mà người xem có quyền. Không có cả hai quyền xem thì trang bị khoá.
-- Người đã được duyệt và đã gắn với cầu thủ sửa được hồ sơ của chính mình, không cần quyền nào ở trên.
+- Người đã được duyệt và thuộc đội bóng (tài khoản đã gắn với tên trong danh sách) sửa được hồ sơ của chính mình, không cần quyền nào ở trên. Khách và user chưa thuộc đội thì không sửa được.
 - Ai có ít nhất một quyền bất kỳ đều tải được tên, số áo, vị trí và trạng thái của cầu thủ, vì trang nào cũng cần tên. Ảnh và mô tả thì cần quyền ở dòng 1.
 
 ## Cầu thủ
@@ -36,7 +36,7 @@ Quyền lấy từ các vai trò của tài khoản. Vai trò Quản lý luôn c
 
 - **Sửa được:** tên, số áo, vị trí, số điện thoại, ảnh đại diện và mô tả của chính mình.
 - **Không sửa được:** trạng thái đang đá hay đã nghỉ, vì ảnh hưởng tới đội hình. Việc này do quản lý đặt.
-- **Chỗ bấm:** nút **Sửa hồ sơ của tôi** trên danh sách cầu thủ hoặc trong hộp Tài khoản. Chưa gắn với cầu thủ thì trang nhắc nhờ quản lý.
+- **Chỗ bấm:** nút **Sửa hồ sơ của tôi** trên danh sách cầu thủ hoặc trong hộp Tài khoản. Đã được duyệt nhưng chưa thuộc đội thì trang nhắc nhờ quản lý thêm vào đội.
 - **Ảnh đại diện:** được cắt vuông và thu nhỏ trên máy người dùng, bỏ luôn vị trí chụp. Đổi ảnh, bỏ ảnh hoặc xoá cầu thủ thì ảnh cũ bị xoá hẳn và địa chỉ cũ không mở được nữa.
 - **Chưa có ảnh:** hiện chữ cái đầu của tên gọi.
 

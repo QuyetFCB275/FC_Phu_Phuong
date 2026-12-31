@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:28
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:38
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -10,7 +10,7 @@ Trang web chung của đội: xem đội hình, kết quả các trận, ai ghi 
 
 1. Bấm vào link ở trên. Bạn xem được ngay đội hình, kết quả và thống kê.
 2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn **Đăng nhập bằng Google**.
-3. Nhắn quản lý đội duyệt cho bạn và gắn tài khoản với tên của bạn trong đội. Chỉ cần làm một lần.
+3. Nhắn quản lý thêm bạn vào đội bóng. Chỉ cần làm một lần.
 4. Bấm **Sửa hồ sơ của tôi** để thêm ảnh đại diện và vài dòng giới thiệu về mình.
 
 Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari.
@@ -60,10 +60,10 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 | 5 | Xếp đội hình, cập nhật kết quả | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ |
 | 6 | Tạo sự kiện, tải ảnh lên, xoá ảnh | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
 | 7 | Thêm, sửa, xoá cầu thủ, xem mọi số điện thoại | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| 8 | Quản lý truy cập: thành viên, phân quyền, nhật ký, lịch sử | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| 8 | Quản lý truy cập: user, phân quyền, nhật ký, lịch sử | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 
 - **Khách** là quyền chung của mọi người mở link, kể cả khi chưa đăng nhập hoặc đang chờ duyệt.
-- **Ai đã được duyệt và gắn với tên cầu thủ** thì xem được mình còn nợ quỹ bao nhiêu (nếu được xem quỹ) và tự sửa được toàn bộ hồ sơ của mình.
+- **Ai đã được quản lý thêm vào đội bóng** thì xem được mình còn nợ quỹ bao nhiêu (nếu được xem quỹ) và tự sửa được toàn bộ hồ sơ của mình. Khách và người chưa vào đội thì không.
 - **Cần vai trò khác?** Quản lý tạo thêm được ở **Quản lý truy cập → Phân quyền** và chọn quyền cho từng phần của web.
 
 ## Dành cho người cập nhật web
@@ -81,7 +81,8 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 
 Bấm **Tài khoản**, chọn **Quản lý truy cập**. Trong đó có:
 
-- **Thành viên:** duyệt người mới, chọn vai trò cho từng người và chọn họ là cầu thủ nào. Chỉ duyệt người bạn nhận ra.
+- **User hệ thống:** những người từng đăng nhập vào web. Tại đây bạn duyệt người mới, chọn vai trò và bấm **Thêm vào đội bóng** nếu họ là người của đội. Chỉ duyệt người bạn nhận ra.
+- **User đội bóng:** mọi người trong đội, ai đã có tài khoản và ai chưa từng đăng nhập. Người chưa từng đăng nhập thì bấm **Thêm thủ công**, khi nào họ đăng nhập thì bấm **Gắn tài khoản**.
 - **Phân quyền:** tạo vai trò mới, hoặc đổi những việc mỗi vai trò được làm.
 - **Nhật ký đăng nhập:** xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
 - **Lịch sử thay đổi:** xem ai đã thêm, sửa, xoá gì và số cũ là bao nhiêu.

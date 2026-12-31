@@ -9,7 +9,7 @@ export const MODULES = [
   { id: 'stats', group: 'Đội bóng', name: 'Thống kê', actions: VIEW },
   { id: 'fund', group: 'Đội bóng', name: 'Quỹ', actions: CRUD },
   { id: 'alumni', group: 'Đội bóng', name: 'Alumni', actions: CRUD },
-  { id: 'members', group: 'Quản lý truy cập', name: 'Thành viên', actions: { ...VIEW, edit: 'Duyệt, gán vai trò', delete: 'Xoá' } },
+  { id: 'members', group: 'Quản lý truy cập', name: 'User hệ thống', actions: { ...VIEW, edit: 'Duyệt, gán vai trò', delete: 'Xoá' } },
   { id: 'roles', group: 'Quản lý truy cập', name: 'Phân quyền', actions: CRUD },
   { id: 'logins', group: 'Quản lý truy cập', name: 'Nhật ký đăng nhập', actions: VIEW },
   { id: 'history', group: 'Quản lý truy cập', name: 'Lịch sử thay đổi', actions: VIEW },

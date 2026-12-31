@@ -36,7 +36,7 @@ function squadView() {
     </section>`}
     ${can('players.view') && h`<section>
       <div class="head"><h2>Cầu thủ</h2><div class="actions">${data.me.length > 0 && h`<button data-act="my-profile">Sửa hồ sơ của tôi</button>`}${can('players.edit') && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div></div>
-      ${data.user?.id && data.user.roles.length > 0 && !data.user.player_id && h`<p class="muted">Muốn tự sửa hồ sơ, ảnh đại diện và mô tả của mình thì nhờ quản lý gắn tài khoản của bạn với tên trong danh sách.</p>`}
+      ${data.user?.id && data.user.roles.length > 0 && !data.user.player_id && h`<p class="muted">Chỉ người trong đội bóng mới tự sửa được hồ sơ của mình. Nếu bạn là người của đội, hãy nhờ quản lý thêm bạn vào đội bóng.</p>`}
       ${data.players.length
         ? h`<div class="card scroll"><table>
           <tr><th class="r">STT</th><th class="r">Số áo</th><th>Tên</th><th>Vị trí</th>${can('players.phone') && h`<th>Điện thoại</th>`}${can('players.edit') && h`<th></th>`}</tr>

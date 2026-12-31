@@ -1,15 +1,15 @@
-# Thành viên: quy tắc hiện tại
+# User hệ thống: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:28
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 16:38
 
-Tài khoản Google đã đăng nhập vào web, vai trò của từng người và cầu thủ được gắn. Vai trò nào có quyền gì thì xem phần Phân quyền.
+Tab **User hệ thống**: mọi tài khoản Google từng đăng nhập vào web, vai trò của từng người và họ là ai trong đội bóng. Người trong đội, kể cả người chưa từng đăng nhập, thì xem [quy tắc phần User đội bóng](../team-members/rules.md). Vai trò nào có quyền gì thì xem phần Phân quyền.
 
 ## Quyền
 
-- **Xem danh sách:** quyền *Thành viên: Xem*.
-- **Duyệt, gán vai trò, gắn với cầu thủ:** quyền *Thành viên: Duyệt, gán vai trò*.
-- **Xoá tài khoản:** quyền *Thành viên: Xoá*.
-- **Tự sửa hồ sơ của mình:** người đã được duyệt và đã gắn với cầu thủ, xem [quy tắc phần Cầu thủ](../../players/rules.md).
+- **Xem danh sách:** quyền *User hệ thống: Xem*.
+- **Duyệt, gán vai trò, thêm vào đội bóng:** quyền *User hệ thống: Duyệt, gán vai trò*.
+- **Xoá tài khoản:** quyền *User hệ thống: Xoá*.
+- **Tự sửa hồ sơ của mình:** chỉ người đã được duyệt và thuộc đội bóng, xem [quy tắc phần Cầu thủ](../../players/rules.md).
 - Vai trò Quản lý luôn có mọi quyền.
 
 ## Vai trò của tài khoản
@@ -35,7 +35,8 @@ Tài khoản Google đã đăng nhập vào web, vai trò của từng người 
 
 ## Gắn tài khoản với cầu thủ
 
-- Chọn cầu thủ khi duyệt hoặc khi sửa tài khoản. Có thể để trống.
+- Ai chưa thuộc đội có nút **Thêm vào đội bóng**, xem quy tắc phần User đội bóng. Khi duyệt hoặc sửa tài khoản cũng chọn được người này là ai trong đội.
+- Chọn **Không thuộc đội bóng** thì tài khoản vẫn dùng web theo vai trò, nhưng không có hồ sơ để tự sửa.
 - Mỗi cầu thủ chỉ gắn với một tài khoản.
 - Xoá cầu thủ thì tài khoản vẫn còn, chỉ mất liên kết.
 - Người đã gắn thấy phần quỹ mình còn nợ ở đầu trang Quỹ.

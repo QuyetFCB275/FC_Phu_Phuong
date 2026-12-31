@@ -1,12 +1,12 @@
 # Phân quyền: quy tắc hiện tại
 
-> Created: 2026-12-31 15:11 · Updated: 2026-12-31 15:11
+> Created: 2026-12-31 15:11 · Updated: 2026-12-31 16:38
 
-Các vai trò trong đội và mỗi vai trò được làm gì trên web. Gán vai trò cho từng người thì làm ở trang Thành viên.
+Các vai trò trong đội và mỗi vai trò được làm gì trên web. Gán vai trò cho từng người thì làm ở tab User hệ thống.
 
 ## Quyền
 
-- **Phân quyền: Xem:** xem các vai trò và quyền của chúng. Người có quyền xem Thành viên cũng tải được danh sách này để biết ai giữ vai trò gì.
+- **Phân quyền: Xem:** xem các vai trò và quyền của chúng. Người có quyền *User hệ thống: Xem* cũng tải được danh sách này để biết ai giữ vai trò gì.
 - **Phân quyền: Thêm, sửa:** tạo vai trò mới, đổi tên và đổi quyền của vai trò.
 - **Phân quyền: Xoá:** xoá vai trò.
 - Trong các vai trò có sẵn, chỉ Quản lý có ba quyền này.

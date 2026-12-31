@@ -5,7 +5,8 @@ import { nameList, record } from '../../lib/history.js';
 import { HttpError } from '../../lib/http.js';
 import { list, text } from '../../lib/validate.js';
 
-const ACCOUNT = {
+export const PLAYER_TAKEN = 'Cầu thủ này đã gắn với tài khoản khác';
+export const ACCOUNT = {
   what: 'tài khoản',
   snapshot: `SELECT json_object('Tài khoản', email,
     'Vai trò', ${nameList('SELECT r.name FROM user_roles ur JOIN roles r ON r.id = ur.role_id WHERE ur.user_id = ?1')},
@@ -19,7 +20,7 @@ export async function touchLastSeen(db, user) {
   await db.prepare('UPDATE users SET last_seen = ?1 WHERE id = ?2 AND last_seen <= ?1 - 300').bind(now(), user.id).run();
 }
 
-const rolesOf = async (db, userId) => (await db.prepare(
+export const rolesOf = async (db, userId) => (await db.prepare(
   'SELECT r.* FROM roles r JOIN user_roles ur ON ur.role_id = r.id WHERE ur.user_id = ?',
 ).bind(userId).all()).results;
 
@@ -39,7 +40,7 @@ async function saveUser(ctx) {
     db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(id),
     ...chosen.map((r) => db.prepare('INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)').bind(id, r.id)),
   ])).catch((e) => {
-    throw /UNIQUE/.test(e.message) ? new HttpError(409, 'Cầu thủ này đã gắn với tài khoản khác') : e;
+    throw /UNIQUE/.test(e.message) ? new HttpError(409, PLAYER_TAKEN) : e;
   });
 }
 
