@@ -1,7 +1,21 @@
 // Quỹ: đợt thu (dues), ai đã đóng (due_players), khoản chi và thu khác (transactions).
 import { crud } from '../lib/crud.js';
+import { nameList, record } from '../lib/history.js';
 import { HttpError } from '../lib/http.js';
 import { date, list, money, text } from '../lib/validate.js';
+
+const duePlayers = (filter) =>
+  nameList(`SELECT p.name FROM due_players d JOIN players p ON p.id = d.player_id WHERE d.due_id = ?1 ${filter}`);
+const DUE = {
+  what: 'đợt thu',
+  snapshot: `SELECT json_object('Đợt thu', title, 'Ngày', date, 'Số tiền mỗi người', amount,
+    'Phải đóng', ${duePlayers('')}, 'Đã đóng', ${duePlayers('AND d.paid = 1')}) FROM dues WHERE id = ?1`,
+};
+const TRANSACTION = {
+  what: 'khoản chi/thu',
+  snapshot: `SELECT json_object('Nội dung', description, 'Loại', CASE kind WHEN 'in' THEN 'Thu khác' ELSE 'Chi' END,
+    'Ngày', date, 'Số tiền', amount) FROM transactions WHERE id = ?1`,
+};
 
 function saveDue(db, id, b) {
   const ids = list(b.player_ids, 'Danh sách người đóng').map((p) => text(p, 'cầu thủ', 36));
@@ -31,11 +45,13 @@ function saveTransaction(db, id, b) {
   ];
 }
 
-async function setPaid({ db, params, json }) {
-  const { paid } = await json();
-  const { meta } = await db.prepare('UPDATE due_players SET paid = ? WHERE due_id = ? AND player_id = ?')
-    .bind(paid ? 1 : 0, params.id, params.playerId).run();
-  if (!meta.changes) throw new HttpError(404, 'Không tìm thấy khoản đóng này');
+async function setPaid(ctx) {
+  const { db, params } = ctx;
+  const { paid } = await ctx.json();
+  const update = db.prepare('UPDATE due_players SET paid = ? WHERE due_id = ? AND player_id = ?')
+    .bind(paid ? 1 : 0, params.id, params.playerId);
+  const results = await db.batch(record(ctx, { ...DUE, id: params.id }, [update]));
+  if (!results[1].meta.changes) throw new HttpError(404, 'Không tìm thấy khoản đóng này');
 }
 
 export default {
@@ -45,8 +61,8 @@ export default {
     transactions: member && db.prepare('SELECT * FROM transactions ORDER BY date DESC, rowid DESC'),
   }),
   routes: [
-    ...crud('dues', { access: 'fund', save: saveDue }),
-    ...crud('transactions', { access: 'fund', save: saveTransaction }),
+    ...crud('dues', { access: 'fund', save: saveDue, ...DUE }),
+    ...crud('transactions', { access: 'fund', save: saveTransaction, ...TRANSACTION }),
     ['PUT', 'dues/:id/players/:playerId', 'fund', setPaid],
   ],
 };

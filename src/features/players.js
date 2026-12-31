@@ -1,9 +1,16 @@
 // Cầu thủ và đội hình ra sân.
 import { crud } from '../lib/crud.js';
+import { nameList, record } from '../lib/history.js';
 import { HttpError } from '../lib/http.js';
 import { int, list, text } from '../lib/validate.js';
 
 const POSITIONS = ['', 'GK', 'DF', 'MF', 'FW'];
+
+export const PLAYER_SNAPSHOT = `SELECT json_object('Tên', name, 'Số áo', number,
+  'Vị trí', CASE position WHEN 'GK' THEN 'Thủ môn' WHEN 'DF' THEN 'Hậu vệ' WHEN 'MF' THEN 'Tiền vệ' WHEN 'FW' THEN 'Tiền đạo' ELSE 'Chưa rõ' END,
+  'Điện thoại', phone, 'Trạng thái', CASE active WHEN 1 THEN 'Đang đá' ELSE 'Đã nghỉ' END) FROM players WHERE id = ?1`;
+// Chỉ có tên, nên đổi chỗ đứng trên sân thì không tính là thay đổi.
+const LINEUP_SNAPSHOT = `SELECT json_object('Ra sân', ${nameList('SELECT p.name FROM lineup l JOIN players p ON p.id = l.player_id')})`;
 
 function position(value) {
   if (!POSITIONS.includes(value)) throw new HttpError(400, 'Vị trí không hợp lệ');
@@ -53,8 +60,12 @@ export default {
   routes: [
     ...crud('players', {
       save: savePlayer,
+      what: 'cầu thủ',
+      snapshot: PLAYER_SNAPSHOT,
       conflict: 'Cầu thủ đã có trong trận đấu hoặc đợt thu nên không xoá được. Hãy chuyển sang "Đã nghỉ".',
     }),
-    ['PUT', 'lineup', 'team', async ({ db, json }) => { await db.batch(saveLineup(db, await json())); }],
+    ['PUT', 'lineup', 'team', async (ctx) => {
+      await ctx.db.batch(record(ctx, { what: 'đội hình', id: 'lineup', snapshot: LINEUP_SNAPSHOT }, saveLineup(ctx.db, await ctx.json())));
+    }],
   ],
 };

@@ -1,7 +1,16 @@
 // Trận đấu và số liệu từng cầu thủ. Trang Thống kê tự tính từ dữ liệu này.
 import { crud } from '../lib/crud.js';
+import { nameList } from '../lib/history.js';
 import { HttpError } from '../lib/http.js';
 import { date, int, list, text } from '../lib/validate.js';
+
+// Tên những người có số liệu ở một cột, ví dụ "Nam ×2".
+const namesWith = (field) => nameList(`SELECT p.name || CASE WHEN s.${field} > 1 THEN ' ×' || s.${field} ELSE '' END AS name
+  FROM match_stats s JOIN players p ON p.id = s.player_id WHERE s.match_id = ?1 AND s.${field} > 0`);
+const SNAPSHOT = `SELECT json_object('Đối thủ', opponent, 'Ngày', date, 'Tỉ số', goals_for || '–' || goals_against, 'Ghi chú', note,
+  'Ra sân', ${nameList('SELECT p.name FROM match_stats s JOIN players p ON p.id = s.player_id WHERE s.match_id = ?1')},
+  'Ghi bàn', ${namesWith('goals')}, 'Kiến tạo', ${namesWith('assists')},
+  'Thẻ vàng', ${namesWith('yellow')}, 'Thẻ đỏ', ${namesWith('red')}) FROM matches WHERE id = ?1`;
 
 function saveMatch(db, id, b) {
   const goalsFor = int(b.goals_for, 'Bàn thắng', 0, 99);
@@ -41,5 +50,5 @@ export default {
     matches: db.prepare('SELECT * FROM matches ORDER BY date DESC, rowid DESC'),
     stats: db.prepare('SELECT * FROM match_stats'),
   }),
-  routes: crud('matches', { access: 'team', save: saveMatch }),
+  routes: crud('matches', { access: 'team', save: saveMatch, what: 'trận đấu', snapshot: SNAPSHOT }),
 };

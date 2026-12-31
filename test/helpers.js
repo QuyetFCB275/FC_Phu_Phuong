@@ -30,7 +30,7 @@ after(() => proxy.dispose());
 
 beforeEach(async () => {
   await env.DB.batch(
-    ['lineup', 'match_stats', 'due_players', 'photos', 'matches', 'dues', 'transactions', 'events', 'players', 'sessions', 'users', 'logins'].map((t) =>
+    ['lineup', 'match_stats', 'due_players', 'photos', 'matches', 'dues', 'transactions', 'events', 'players', 'sessions', 'users', 'logins', 'changes'].map((t) =>
       env.DB.prepare(`DELETE FROM ${t}`),
     ),
   );

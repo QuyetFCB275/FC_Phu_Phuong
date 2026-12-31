@@ -1,10 +1,17 @@
 // Sự kiện và album ảnh. File ảnh nằm trong KV (PHOTOS), khoá "<id>/full" và "<id>/thumb".
 // Trình duyệt đã thu nhỏ và đổi sang JPEG trước khi gửi.
 import { crud } from '../lib/crud.js';
+import { record } from '../lib/history.js';
 import { HttpError } from '../lib/http.js';
 import { date, text } from '../lib/validate.js';
 
 const PHOTO_MAX_BYTES = { full: 2_000_000, thumb: 200_000 };
+
+const EVENT = {
+  what: 'sự kiện',
+  snapshot: `SELECT json_object('Tên sự kiện', title, 'Ngày', date, 'Mô tả', description,
+    'Số ảnh', (SELECT COUNT(*) FROM photos WHERE event_id = ?1)) FROM events WHERE id = ?1`,
+};
 
 function saveEvent(db, id, b) {
   return [
@@ -48,9 +55,13 @@ async function savePhoto({ request, env, params }) {
   await env.DB.prepare('INSERT INTO photos (id, event_id) VALUES (?, ?)').bind(id, eventId).run();
 }
 
-async function deletePhoto({ env, params: { id } }) {
+async function deletePhoto(ctx) {
+  const { env, db, params: { id } } = ctx;
+  const photo = await db.prepare('SELECT event_id FROM photos WHERE id = ?').bind(id).first();
   await Promise.all(Object.keys(PHOTO_MAX_BYTES).map((size) => env.PHOTOS.delete(`${id}/${size}`)));
-  await env.DB.prepare('DELETE FROM photos WHERE id = ?').bind(id).run();
+  const remove = db.prepare('DELETE FROM photos WHERE id = ?').bind(id);
+  // Lịch sử ghi vào sự kiện: số ảnh giảm đi. Việc tải ảnh lên thì không ghi.
+  await db.batch(record(ctx, { ...EVENT, id: photo?.event_id ?? null }, [remove]));
 }
 
 export default {
@@ -59,7 +70,7 @@ export default {
     photos: member && db.prepare('SELECT * FROM photos ORDER BY rowid'),
   }),
   routes: [
-    ...crud('events', { access: 'photos', save: saveEvent, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
+    ...crud('events', { access: 'photos', save: saveEvent, ...EVENT, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
     ['GET', 'photos/:id/:size', 'member', readPhoto],
     ['PUT', 'photos/:id', 'photos', savePhoto],
     ['DELETE', 'photos/:id', 'photos', deletePhoto],

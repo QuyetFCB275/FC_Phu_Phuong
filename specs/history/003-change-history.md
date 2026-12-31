@@ -1,8 +1,8 @@
 # 003. Lịch sử thay đổi
 
-> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:54
+> Created: 2026-12-31 14:54 · Updated: 2026-12-31 15:03
 
-**Trạng thái:** Sẵn sàng
+**Trạng thái:** Xong
 
 ## Mục tiêu
 
@@ -24,11 +24,11 @@ Quản lý biết ai đã thêm, sửa, xoá gì, lúc nào, từ giá trị nà
 
 ## Xong khi
 
-- [ ] Thêm, sửa, xoá đều được ghi đúng người và đúng giá trị trước, sau.
-- [ ] Lưu lỗi thì không ghi lịch sử, và không có thay đổi nào thiếu lịch sử.
-- [ ] Bấm lưu mà không đổi gì thì không ghi.
-- [ ] Xoá tài khoản hoặc xoá mục thì lịch sử vẫn đọc được.
-- [ ] Chỉ quản lý xem được.
+- [x] Thêm, sửa, xoá đều được ghi đúng người và đúng giá trị trước, sau.
+- [x] Lưu lỗi thì không ghi lịch sử, và không có thay đổi nào thiếu lịch sử.
+- [x] Bấm lưu mà không đổi gì thì không ghi.
+- [x] Xoá tài khoản hoặc xoá mục thì lịch sử vẫn đọc được.
+- [x] Chỉ quản lý xem được.
 
 ## Không làm
 

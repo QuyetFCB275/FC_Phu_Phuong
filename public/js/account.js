@@ -27,7 +27,7 @@ export default {
       dialog.innerHTML = render(h`<form method="dialog"><h2>${data.user.name}</h2>
         <p class="muted">${data.user.email ? `${data.user.email}, ${ROLES[data.user.role].toLowerCase()}` : 'Đang dùng mật khẩu quản lý'}</p>
         ${data.me.length > 0 && h`<p>Bạn là cầu thủ <b>${label(playerOf(data.user.player_id))}</b>.</p><div class="actions"><button type="button" data-act="my-phone">Sửa số điện thoại của tôi</button></div>`}
-        ${data.admin && h`<div class="actions"><button type="button" data-act="go" data-hash="#thanh-vien">Thành viên${data.users.some((u) => u.role === 'pending') && ` (${data.users.filter((u) => u.role === 'pending').length} chờ duyệt)`}</button><button type="button" data-act="go" data-hash="#nhat-ky">Nhật ký đăng nhập</button></div>`}
+        ${data.admin && h`<div class="actions"><button type="button" data-act="go" data-hash="#thanh-vien">Thành viên${data.users.some((u) => u.role === 'pending') && ` (${data.users.filter((u) => u.role === 'pending').length} chờ duyệt)`}</button><button type="button" data-act="go" data-hash="#nhat-ky">Nhật ký đăng nhập</button><button type="button" data-act="go" data-hash="#lich-su">Lịch sử thay đổi</button></div>`}
         <div class="actions"><button type="button" class="danger-text" data-act="logout">Đăng xuất</button><button>Đóng</button></div></form>`);
       dialog.showModal();
     },

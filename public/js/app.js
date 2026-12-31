@@ -6,6 +6,7 @@ import { data, onDraw, reload, show } from './lib/store.js';
 import alumni from './pages/alumni.js';
 import audit from './pages/audit.js';
 import fund from './pages/fund.js';
+import changeHistory from './pages/history.js';
 import matches from './pages/matches.js';
 import members from './pages/members.js';
 import squad from './pages/squad.js';
@@ -15,7 +16,7 @@ import stats from './pages/stats.js';
 // - hash, view(id): địa chỉ và hàm trả về HTML.
 // - forms: biểu mẫu mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
 // - actions: hàm chạy khi bấm nút có data-act="<tên>".
-const PAGES = [squad, matches, stats, fund, alumni, members, audit]; // trang đầu là trang mặc định
+const PAGES = [squad, matches, stats, fund, alumni, members, audit, changeHistory]; // trang đầu là trang mặc định
 const FORMS = Object.assign({}, ...PAGES.map((p) => p.forms));
 const ACTIONS = Object.assign({
   close: () => dialog.close(),

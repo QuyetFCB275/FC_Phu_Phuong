@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:59
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 15:03
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -64,7 +64,7 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 | 9 | Tạo sự kiện, tải ảnh lên, xoá ảnh | ❌ | ❌ | Phụ trách Ảnh | ✅ |
 | 10 | Thêm, sửa, xoá cầu thủ | ❌ | ❌ | ❌ | ✅ |
 | 11 | Duyệt thành viên, đổi quyền, giao việc, xoá tài khoản | ❌ | ❌ | ❌ | ✅ |
-| 12 | Xem nhật ký đăng nhập | ❌ | ❌ | ❌ | ✅ |
+| 12 | Xem nhật ký đăng nhập, lịch sử thay đổi | ❌ | ❌ | ❌ | ✅ |
 
 Việc số 6 cần quản lý gắn tài khoản của bạn với tên cầu thủ trước.
 
@@ -81,6 +81,7 @@ Việc số 6 cần quản lý gắn tài khoản của bạn với tên cầu t
 - **Thành viên:** bấm **Tài khoản**, chọn **Thành viên** để duyệt người mới và chọn họ là cầu thủ nào. Chỉ duyệt người bạn nhận ra.
 - **Giao việc:** cũng ở trang **Thành viên**, bấm **Sửa** rồi chọn việc người đó phụ trách.
 - **Nhật ký đăng nhập:** bấm **Tài khoản**, chọn **Nhật ký đăng nhập** để xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
+- **Lịch sử thay đổi:** bấm **Tài khoản**, chọn **Lịch sử thay đổi** để xem ai đã thêm, sửa, xoá gì và số cũ là bao nhiêu.
 
 ## Thông tin của bạn
 
@@ -88,3 +89,4 @@ Việc số 6 cần quản lý gắn tài khoản của bạn với tên cầu t
 - **Quỹ và ảnh** chỉ thành viên đã duyệt xem được.
 - **Ảnh tải lên** được tự xoá thông tin vị trí chụp.
 - **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email, thiết bị và địa chỉ mạng (IP). Chỉ quản lý xem được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.
+- **Mỗi lần thêm, sửa, xoá** cũng được ghi lại tên, email người làm và giá trị cũ, mới, kể cả số điện thoại. Chỉ quản lý xem được, và được giữ trong một năm.

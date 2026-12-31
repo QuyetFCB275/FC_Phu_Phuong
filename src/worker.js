@@ -4,6 +4,7 @@ import { currentUser } from './lib/session.js';
 import alumni from './features/alumni.js';
 import auth from './features/auth.js';
 import fund from './features/fund.js';
+import history from './features/history.js';
 import matches from './features/matches.js';
 import members, { touchLastSeen } from './features/members.js';
 import players from './features/players.js';
@@ -12,7 +13,7 @@ import players from './features/players.js';
 // - read(ctx): các câu SELECT gộp vào GET /api/data; để false nếu người xem không đủ quyền (trả về []).
 // - routes: [method, đường dẫn, quyền, xử lý], quyền là 'public', 'member', 'admin'
 //   hoặc tên một việc phụ trách trong lib/areas.js. Quản lý luôn được phép.
-const FEATURES = [players, matches, fund, alumni, members, auth];
+const FEATURES = [players, matches, fund, alumni, members, auth, history];
 const ROUTES = [...FEATURES.flatMap((f) => f.routes), ['GET', 'data', 'public', readAll]];
 
 // Trả về mọi dữ liệu mà người đang xem được phép thấy, trong một lần gọi.

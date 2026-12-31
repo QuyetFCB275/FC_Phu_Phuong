@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:59
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:03
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -37,6 +37,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | 5 | `alumni` | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
 | 6 | `members` | Thành viên, phân quyền | `src/features/members.js` | `public/js/pages/members.js` | `test/permissions.test.js` |
 | 7 | `auth` | Đăng nhập, nhật ký | `src/features/auth.js` | `public/js/account.js`, `public/js/pages/audit.js` | `test/auth.test.js` |
+| 8 | `history` | Lịch sử thay đổi | `src/lib/history.js`, `src/features/history.js` | `public/js/pages/history.js`, `public/js/lib/changes.js` | `test/history.test.js` |
 
 Quy tắc đang áp dụng của từng module nằm ở `specs/<module>/rules.md`. Đọc file này trước khi sửa module, và cập nhật nó khi quy tắc thay đổi.
 
@@ -56,6 +57,7 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 - **Chống chèn mã:** mọi HTML viết bằng template `h` trong `public/js/lib/html.js`. Không nối chuỗi vào `innerHTML`.
 - **SQL:** luôn dùng `bind()`, không ghép giá trị vào câu lệnh.
 - **Nhiều câu lệnh ghi:** chạy chung trong `db.batch()` để hỏng thì không lưu nửa chừng.
+- **Lịch sử thay đổi:** mọi route ghi dữ liệu đội phải qua `record()` trong `src/lib/history.js`. `crud()` đã làm sẵn, chỉ cần đưa `what` và `snapshot`.
 - **Kiểm tra dữ liệu:** dùng `src/lib/validate.js`, câu lỗi nói rõ người dùng cần sửa gì.
 - **Tiền** là số nguyên, đơn vị đồng. **Ngày** là chuỗi `YYYY-MM-DD`.
 - **Bảng trên giao diện** có cột STT đầu tiên.
