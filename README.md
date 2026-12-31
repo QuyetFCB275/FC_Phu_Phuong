@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:46
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 16:52
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -9,11 +9,15 @@ Trang web chung của đội: xem đội hình, kết quả các trận, ai ghi 
 ## Bắt đầu
 
 1. Bấm vào link ở trên. Bạn xem được ngay đội hình, kết quả và thống kê.
-2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn **Đăng nhập bằng Google**.
+2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn một trong hai cách:
+   - **Đăng nhập bằng Google.**
+   - **Đăng ký bằng số điện thoại:** nhập tên, số điện thoại và tự đặt mật khẩu. Lần sau chỉ cần số điện thoại và mật khẩu.
 3. Nhắn quản lý thêm bạn vào đội bóng. Chỉ cần làm một lần.
 4. Bấm **Sửa hồ sơ của tôi** để thêm ảnh đại diện và vài dòng giới thiệu về mình.
 
-Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari.
+Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari. Quên mật khẩu thì nhờ quản lý đặt lại.
+
+Hãy dùng một cách đăng nhập duy nhất, vì Google và số điện thoại là hai tài khoản khác nhau.
 
 ## Trên web có gì
 
@@ -81,7 +85,7 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 
 Bấm tab **Quản lý truy cập** trên menu. Tab này chỉ hiện với người có quyền, kèm số người đang chờ duyệt. Trong đó có:
 
-- **User hệ thống:** những người từng đăng nhập vào web. Tại đây bạn duyệt người mới, chọn vai trò và bấm **Thêm vào đội bóng** nếu họ là người của đội. Chỉ duyệt người bạn nhận ra.
+- **User hệ thống:** những người đã có tài khoản trên web. Tại đây bạn duyệt người mới, chọn vai trò và bấm **Thêm vào đội bóng** nếu họ là người của đội. Chỉ duyệt người bạn nhận ra. Với người đăng ký bằng số điện thoại, web không kiểm tra được số đó có đúng của họ không, nên hãy hỏi lại nếu chưa chắc. Ai quên mật khẩu thì bấm **Sửa** rồi **Đặt lại mật khẩu**.
 - **User đội bóng:** mọi người trong đội, ai đã có tài khoản và ai chưa từng đăng nhập. Người chưa từng đăng nhập thì bấm **Thêm thủ công**, khi nào họ đăng nhập thì bấm **Gắn tài khoản**.
 - **Phân quyền:** tạo vai trò mới, hoặc đổi những việc mỗi vai trò được làm.
 - **Nhật ký đăng nhập:** xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
@@ -92,8 +96,10 @@ Bạn chỉ trao được những quyền mà chính bạn đang có.
 ## Thông tin của bạn
 
 - **Số điện thoại** chỉ bạn và người có quyền xem số điện thoại thấy được. Ban đầu chỉ quản lý có quyền này. Bấm **Sửa hồ sơ của tôi** để đổi số.
+- **Số điện thoại dùng để đăng ký** chỉ người quản lý tài khoản thấy đủ. Chỗ khác chỉ hiện ba số cuối.
+- **Mật khẩu** của bạn không ai xem được, kể cả quản lý. Sau khi được duyệt, bạn đổi mật khẩu trong **Tài khoản**. Nếu quản lý vừa đặt lại mật khẩu cho bạn thì nên đổi ngay.
 - **Ảnh đại diện và mô tả** của bạn hiện cho mọi người mở web, kể cả khi họ chưa đăng nhập. Đổi hoặc bỏ ảnh thì ảnh cũ bị xoá hẳn.
 - **Quỹ và ảnh Alumni** chỉ người có vai trò được xem mới thấy. Ban đầu, khách và người chờ duyệt không xem được.
 - **Ảnh tải lên** được tự xoá thông tin vị trí chụp.
-- **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email, thiết bị và địa chỉ mạng (IP). Chỉ người có quyền xem nhật ký thấy được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.
+- **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email hoặc ba số cuối của số điện thoại, thiết bị và địa chỉ mạng (IP). Chỉ người có quyền xem nhật ký thấy được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.
 - **Mỗi lần thêm, sửa, xoá** cũng được ghi lại tên, email người làm và giá trị cũ, mới, kể cả số điện thoại. Chỉ người có quyền xem lịch sử thấy được, và được giữ trong một năm. Số điện thoại trong lịch sử chỉ hiện với người có quyền xem số điện thoại.

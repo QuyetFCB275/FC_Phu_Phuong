@@ -27,6 +27,8 @@ const ROUTES = {
   'lưu tài khoản': ['PUT', 'users/:id', 'users/khong-co', { roles: [], player_id: null }],
   'xoá tài khoản': ['DELETE', 'users/:id', 'users/khong-co'],
   'đưa vào đội bóng': ['PUT', 'users/:id/player', 'users/khong-co/player', { player_id: 'p1' }],
+  'đặt lại mật khẩu': ['PUT', 'users/:id/password', 'users/khong-co/password', { key: 'a'.repeat(64) }],
+  'đổi mật khẩu của mình': ['PUT', 'me/password', 'me/password', {}],
   'lưu vai trò': ['PUT', 'roles/:id', 'roles/moi', { name: 'Vai trò mới', permissions: ['matches.view'] }],
   'xoá vai trò': ['DELETE', 'roles/:id', 'roles/khong-co'],
   'sửa hồ sơ của mình': ['PUT', 'me', 'me', player()],
@@ -34,7 +36,7 @@ const ROUTES = {
   'bỏ ảnh đại diện': ['DELETE', 'players/:id/avatar', 'players/p2/avatar'],
   'xem ảnh đại diện': ['GET', 'players/:id/avatar/:avatar', 'players/p1/avatar/khong-co'],
 };
-const PUBLIC = ['POST login', 'POST logout', 'GET auth/google', 'GET auth/callback'];
+const PUBLIC = ['POST login', 'POST login/phone', 'POST register', 'POST logout', 'GET auth/google', 'GET auth/callback'];
 
 const OPEN = ['players', 'lineup', 'matches', 'stats']; // vai trò Khách cho mọi người xem
 const FUND = ['dues', 'duePlayers', 'transactions'];
@@ -42,6 +44,7 @@ const ALBUM = ['events', 'photos'];
 const READS = [...OPEN, 'phone', ...FUND, ...ALBUM, 'users', 'roles', 'logins', 'changes'];
 
 const ME = 'sửa hồ sơ của mình'; // ai đã duyệt cũng gọi được
+const MY_PASSWORD = 'đổi mật khẩu của mình'; // ai được ME thì cũng được
 const AVATAR_WRITES = ['đổi ảnh đại diện', 'bỏ ảnh đại diện']; // ảnh của người khác
 const EVERYONE = ['xem ảnh đại diện']; // Khách có players.view nên ai cũng xem được
 const FUND_WRITES = ['lưu đợt thu', 'xoá đợt thu', 'ghi đã đóng', 'lưu chi thu', 'xoá chi thu'];
@@ -75,7 +78,7 @@ const SINGLE = {
   'alumni.edit': [[ME, 'lưu sự kiện', 'tải ảnh lên'], OPEN],
   'alumni.delete': [[ME, 'xoá sự kiện', 'xoá ảnh'], OPEN],
   'members.view': [[ME], [...OPEN, 'users', 'roles']],
-  'members.edit': [[ME, 'lưu tài khoản', 'đưa vào đội bóng'], OPEN],
+  'members.edit': [[ME, 'lưu tài khoản', 'đưa vào đội bóng', 'đặt lại mật khẩu'], OPEN],
   'members.delete': [[ME, 'xoá tài khoản'], OPEN],
   'roles.view': [[ME], [...OPEN, 'roles']],
   'roles.edit': [[ME, 'lưu vai trò'], OPEN],
@@ -127,7 +130,7 @@ test('từng đối tượng chỉ xem và làm được đúng phần của mì
     for (const [name, [method, , path, body]] of Object.entries(ROUTES)) {
       const send = body === photo ? [`${path}-${i}`, photo()] : [path, body];
       const { status } = await call(method, ...send, { Cookie });
-      if ([...EVERYONE, ...writes].includes(name)) assert.ok(status < 500 && ![401, 403].includes(status), `${who} phải được ${name}, nhưng nhận ${status}`);
+      if ([...EVERYONE, ...writes, writes.includes(ME) && MY_PASSWORD].includes(name)) assert.ok(status < 500 && ![401, 403].includes(status), `${who} phải được ${name}, nhưng nhận ${status}`);
       else assert.equal(status, 401, `${who} không được ${name}`);
     }
   }

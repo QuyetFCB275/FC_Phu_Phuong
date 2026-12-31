@@ -5,7 +5,7 @@ import { field, option } from '../../lib/fields.js';
 import { $, h } from '../../lib/html.js';
 import { can, canGrant, data, label, playerOf } from '../../lib/store.js';
 import { avatar, POSITIONS, readBasics } from '../../profile.js';
-import { canEdit } from './members.js';
+import { canEdit, contactOf } from './members.js';
 
 const NEW = 'new';
 const accountOf = (playerId) => data.users.find((u) => u.player_id === playerId);
@@ -26,7 +26,7 @@ function teamView() {
       ? h`<div class="card rows">${data.players.map((p) => {
         const account = accountOf(p.id);
         return h`<div class="user"><div class="person">${avatar(p)}<div><h3>${label(p)}${!p.active && ' (đã nghỉ)'}</h3>
-            <p class="muted">${account ? account.email : 'Chưa có tài khoản web'}</p></div></div>
+            <p class="muted">${account ? contactOf(account) : 'Chưa có tài khoản web'}</p></div></div>
           <div class="actions">${!account && canAdd && h`<button data-act="add-to-team" data-player="${p.id}">Gắn tài khoản</button>`}${can('players.edit') && h`<button data-act="edit" data-form="player" data-id="${p.id}">Sửa</button>`}</div></div>`;
       })}</div>`
       : h`<p class="card empty">Đội chưa có ai.</p>`}
@@ -50,7 +50,7 @@ function addToTeam({ id, player }) {
   const users = data.users.filter((u) => (id ? u.id === id : canJoin(u)));
   const players = freePlayers();
   const chosen = player ?? (players.length ? '' : NEW);
-  openDialog('Thêm vào đội bóng', h`<label>User hệ thống<select name="user_id" data-join>${users.map((u) => option(u.id, `${u.name} (${u.email})`, id))}</select></label>
+  openDialog('Thêm vào đội bóng', h`<label>User hệ thống<select name="user_id" data-join>${users.map((u) => option(u.id, `${u.name} (${contactOf(u)})`, id))}</select></label>
     <label>Trong đội bóng là<select name="player_id" required>
       ${option('', 'Chọn người trong đội', chosen)}${can('players.edit') && option(NEW, 'Người mới, chưa có trong danh sách', chosen)}${players.map((p) => option(p.id, label(p), chosen))}</select></label>
     <p class="muted">Tên đã có trong danh sách thì chọn tên đó, để không bị trùng.</p>

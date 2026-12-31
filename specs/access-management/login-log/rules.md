@@ -1,6 +1,6 @@
 # Nhật ký đăng nhập: quy tắc hiện tại
 
-> Created: 2026-12-31 15:12 · Updated: 2026-12-31 15:12
+> Created: 2026-12-31 15:12 · Updated: 2026-12-31 16:52
 
 Ai đã đăng nhập vào web, lúc nào, bằng cách nào và từ thiết bị nào.
 
@@ -11,7 +11,8 @@ Ai đã đăng nhập vào web, lúc nào, bằng cách nào và từ thiết b�
 
 ## Những gì được ghi
 
-- Thời gian, tên và email, thành công hay sai mật khẩu, thiết bị, địa chỉ IP.
+- Thời gian, tên, email hoặc ba số cuối của số điện thoại (ví dụ "số …678"), thành công hay sai mật khẩu, thiết bị, địa chỉ IP.
+- Đăng ký bằng số điện thoại cũng được ghi là một lần đăng nhập.
 - Không bao giờ lưu mật khẩu đã gõ.
 - Khách chỉ xem mà không đăng nhập thì không được ghi.
 

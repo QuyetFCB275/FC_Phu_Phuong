@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { admin, call, data, due, env, googleLogin, loginAs, player } from './helpers.js';
+import { admin, call, data, due, env, googleLogin, key, loginAs, player, register } from './helpers.js';
 
 const save = (id, roles, player_id = null) => admin('PUT', `users/${id}`, { roles, player_id });
 const account = async (id) => (await data()).users.find((u) => u.id === id);
@@ -107,4 +107,51 @@ test('xoá cầu thủ thì tài khoản chỉ mất liên kết', async (t) => 
   assert.equal((await admin('DELETE', 'players/p1')).status, 200);
   const u1 = await account('u1');
   assert.deepEqual([JSON.parse(u1.roles), u1.player_id], [['member'], null]);
+});
+
+const reset = async (id, headers, secret = key('b')) => (await call('PUT', `users/${id}/password`, { key: secret }, headers)).status;
+const phoneLogin = async (phone, secret) => (await call('POST', 'login/phone', { phone, key: secret })).status;
+
+test('quản lý đặt lại mật khẩu: phiên cũ mất, mật khẩu cũ hỏng, có trong lịch sử', async (t) => {
+  const { Cookie, id } = await register('0912345678');
+  await env.DB.prepare('UPDATE users SET password_at = 0 WHERE id = ?').bind(id).run();
+  await googleLogin(t, 'u1');
+  const manager = await loginAs(t, 'sep', { roles: ['admin'] });
+  assert.equal(await reset(id, { Cookie: manager }, 'ngan'), 400);
+  assert.equal(await reset('khong-co', { Cookie: manager }), 404);
+  assert.equal(await reset('u1', { Cookie: manager }), 400, 'tài khoản Google');
+  assert.equal((await data({ Cookie })).user.id, id);
+
+  assert.equal(await reset(id, { Cookie: manager }), 200);
+  assert.equal((await data({ Cookie })).user, null);
+  assert.deepEqual([await phoneLogin('0912345678', key('a')), await phoneLogin('0912345678', key('b'))], [401, 200]);
+  const [entry] = (await data()).changes;
+  assert.deepEqual([entry.what, entry.item_id, entry.email], ['mật khẩu', id, 'sep@gmail.com']);
+  assert.match(JSON.parse(entry.after)['Mật khẩu'], /^đặt lúc \d\d:\d\d:\d\d \d\d\/\d\d\/\d{4}$/);
+});
+
+test('không đặt lại được mật khẩu của người có quyền cao hơn mình', async (t) => {
+  const boss = await register('0912345678');
+  const newcomer = await register('0912345679');
+  await env.DB.prepare("INSERT INTO user_roles VALUES (?, 'admin')").bind(boss.id).run();
+  const Cookie = await loginAs(t, 'u1', { roles: ['member'], permissions: ['members.view', 'members.edit'] });
+  assert.equal(await reset(boss.id, { Cookie }), 403);
+  assert.equal(await phoneLogin('0912345678', key('a')), 200);
+  assert.equal(await reset(newcomer.id, { Cookie }), 200);
+});
+
+test('không ai nhận được khoá mật khẩu; lịch sử không có số điện thoại đầy đủ', async () => {
+  const { Cookie, id } = await register('0912345678');
+  assert.equal((await save(id, ['member'], 'p1')).status, 200);
+  const all = await data();
+  assert.deepEqual(Object.keys(all.users[0]).sort(), ['email', 'id', 'last_seen', 'name', 'phone', 'player_id', 'roles']);
+  const { password_hash: hash } = await env.DB.prepare('SELECT password_hash FROM users').first();
+  assert.notEqual(hash, key('a'), 'không lưu nguyên khoá');
+  for (const d of [all, await data({ Cookie }), await data({})]) {
+    const body = JSON.stringify(d);
+    for (const secret of [hash, key('a'), 'password_hash']) assert.equal(body.includes(secret), false);
+  }
+  const change = all.changes.find((c) => c.what === 'tài khoản');
+  assert.equal(JSON.parse(change.after)['Tài khoản'], 'Đỗ Bình, số …678');
+  assert.equal(JSON.stringify([all.changes, all.logins]).includes('0912345678'), false);
 });

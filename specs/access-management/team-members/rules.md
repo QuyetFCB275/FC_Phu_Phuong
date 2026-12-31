@@ -1,12 +1,12 @@
 # User đội bóng: quy tắc hiện tại
 
-> Created: 2026-12-31 16:38 · Updated: 2026-12-31 16:38
+> Created: 2026-12-31 16:38 · Updated: 2026-12-31 16:52
 
 Mọi người trong đội bóng và tài khoản web của từng người. Tài khoản và vai trò thì xem [quy tắc phần User hệ thống](../members/rules.md), hồ sơ và đội hình thì xem [quy tắc phần Cầu thủ](../../players/rules.md).
 
 ## Hai loại user
 
-- **User hệ thống:** người từng đăng nhập web bằng Google. Họ có thể không thuộc đội.
+- **User hệ thống:** người có tài khoản trên web, vào bằng Google hoặc đăng ký bằng số điện thoại. Họ có thể không thuộc đội.
 - **User đội bóng:** người có tên trong danh sách của đội. Họ có thể chưa từng đăng nhập.
 - Một người là cả hai khi tài khoản của họ được gắn với tên trong đội. Mỗi người trong đội chỉ gắn với một tài khoản, và mỗi tài khoản chỉ gắn với một người.
 

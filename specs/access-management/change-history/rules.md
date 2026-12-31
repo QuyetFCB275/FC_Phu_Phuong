@@ -1,6 +1,6 @@
 # Lịch sử thay đổi: quy tắc hiện tại
 
-> Created: 2026-12-31 14:58 · Updated: 2026-12-31 16:28
+> Created: 2026-12-31 14:58 · Updated: 2026-12-31 16:52
 
 Ai đã thêm, sửa, xoá gì trên web, lúc nào, từ giá trị nào sang giá trị nào.
 
@@ -18,11 +18,13 @@ Ai đã thêm, sửa, xoá gì trên web, lúc nào, từ giá trị nào sang g
 - **Quỹ:** đợt thu, ai phải đóng, ai đã đóng, các khoản chi và thu khác.
 - **Sự kiện:** tên, ngày, mô tả và số ảnh. Xoá ảnh thì ghi là số ảnh giảm đi. Tải ảnh lên thì không ghi.
 - **Tài khoản:** các vai trò và cầu thủ được gắn. Người tự sửa hồ sơ của mình cũng được ghi, tính là sửa cầu thủ. Đổi ảnh đại diện thì chỉ ghi mã ảnh, không giữ ảnh cũ.
+- **Mật khẩu của tài khoản số điện thoại:** đặt lại hay tự đổi đều được ghi, nhưng chỉ ghi thời điểm, không ghi mật khẩu.
 - **Vai trò:** tên và các quyền.
 - Lưu lỗi hoặc bấm lưu mà không đổi gì thì không ghi.
 
 ## Cách hiện
 
+- Tài khoản số điện thoại chỉ hiện ba số cuối, ví dụ "số …678".
 - Hiện 200 lần lưu gần nhất, giữ trong một năm.
 - Sửa mục cũ thì chỉ hiện những chỗ khác trước. Danh sách tên, vai trò, quyền chỉ hiện phần thêm và bớt.
 - Cùng một người sửa cùng một mục nhiều lần liền nhau trong 10 phút thì gộp thành một dòng. Database vẫn giữ đủ từng lần.

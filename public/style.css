@@ -118,6 +118,7 @@ button.chip:disabled { opacity: 1; }
 .empty button { margin-top: 12px; }
 .user { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 14px 16px; overflow-wrap: anywhere; }
 .google { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; border: 1px solid #747775; border-radius: 8px; color: #1f1f1f; font-weight: 500; text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0 12px; margin-inline: -8px; }
 hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); }
 
 dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 20px; border: 0; border-radius: 12px; color: var(--ink); overflow-y: auto; }

@@ -73,6 +73,16 @@ export function avatar(file = jpeg(50)) {
   return form;
 }
 
+// Khoá giả thay cho passwordKey(), vì băm thật mất khoảng 0,1 giây.
+export const key = (c) => c.repeat(64);
+// Đăng ký bằng số điện thoại; trả về cookie của phiên và id tài khoản.
+export async function register(phone, { name = 'Đỗ Bình', secret = key('a') } = {}) {
+  const res = await call('POST', 'register', { name, phone, key: secret });
+  assert.equal(res.status, 200);
+  const Cookie = cookieOf(res, 'session');
+  return { Cookie, id: (await data({ Cookie })).user.id };
+}
+
 const cookieOf = (res, name) => res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`))?.split(';')[0];
 // Đi hết luồng đăng nhập, chỉ giả lập câu trả lời của Google.
 export async function googleLogin(t, sub, { claims = {}, state, status = 200 } = {}) {

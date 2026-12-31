@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:38
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:52
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -14,6 +14,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 
 - README.md chỉ mô tả tính năng cho người dùng, không viết về code hay cách deploy.
 - Sửa lỗi hoặc làm tính năng xong một module, test đã qua, thì tự commit và push lên GitHub, không cần hỏi. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Push xong thì tự deploy theo skill `/deploy`, không cần hỏi. Ngoại lệ duy nhất: migration có xoá dữ liệu (`DROP`, `DELETE`, tạo lại bảng) thì nói rõ ảnh hưởng và chờ chủ dự án đồng ý. Chỉ sửa tài liệu hoặc test thì không cần deploy.
+- Việc có từ hai phần tách được nhau (ví dụ server, giao diện, tài liệu) thì tự chia cho nhiều agent làm song song, không cần hỏi. Mỗi agent chỉ sửa file của phần mình; người điều phối ghép lại, chạy toàn bộ test, commit và deploy.
 
 ## Lệnh
 
@@ -41,7 +42,7 @@ Tính năng con của `access-management` có tên file giống nhau ở mọi n
 
 | STT | Tên | Tính năng | Quyền | File khác cần biết |
 |---|---|---|---|---|
-| 1 | `sign-in` | Đăng nhập, đăng xuất | Ai cũng dùng được | Giao diện ở `public/js/account.js`, phiên ở `src/lib/session.js` |
+| 1 | `sign-in` | Đăng ký bằng số điện thoại, đăng nhập, đăng xuất | Ai cũng dùng được | Giao diện ở `public/js/account.js`, phiên ở `src/lib/session.js`, số điện thoại và băm mật khẩu ở `public/js/lib/phone.js` |
 | 2 | `members` | Tab User hệ thống: duyệt tài khoản, gán vai trò | `members.*` | |
 | 3 | `team-members` | Tab User đội bóng: đưa tài khoản vào đội, thêm người chưa từng đăng nhập | `members.*`, tạo người mới cần thêm `players.edit` | Dùng chung bảng `players` với module `players` |
 | 4 | `permissions` | Vai trò và quyền của từng vai trò | `roles.*` | `public/js/lib/permissions.js`, `src/lib/grants.js` |
@@ -86,8 +87,10 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 - **Sửa `.dev.vars` không tự có hiệu lực:** khởi động lại `npm run dev`.
 - **Ảnh:** KV miễn phí cho 1.000 lượt ghi và 1.000 lượt xoá mỗi ngày, mỗi ảnh Alumni tốn 2 lượt, ảnh đại diện tốn 1 lượt. Đổi ảnh thì phải dùng khoá mới, vì KV và trình duyệt còn giữ bản cũ của khoá đã dùng.
 - **Đăng nhập Google** không thử tự động được. Test giả lập câu trả lời của Google trong `test/helpers.js`.
+- **Mật khẩu của tài khoản số điện thoại** được băm chậm ngay trên máy người dùng (`public/js/lib/phone.js`), vì gói miễn phí không đủ CPU để băm trên server. Đổi công thức băm hay cách chuẩn hoá số là mọi người không đăng nhập được nữa.
 
 ## An toàn
 
 - Chỉ thử nghiệm trên localhost. Bản online có dữ liệu thật của đội: không ghi dữ liệu thử, không xoá.
 - Không đọc, in ra hay commit mật khẩu và khoá bí mật. `.dev.vars` không được đưa vào git.
+- Bảng `users` có mã băm mật khẩu: luôn ghi rõ từng cột khi đọc, không dùng `SELECT *` hay `u.*`.
