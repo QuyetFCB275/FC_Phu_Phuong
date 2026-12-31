@@ -1,8 +1,8 @@
 # 001. Gắn tài khoản với cầu thủ
 
-> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:54
+> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:57
 
-**Trạng thái:** Sẵn sàng
+**Trạng thái:** Xong
 
 ## Mục tiêu
 
@@ -26,13 +26,13 @@ Web biết tài khoản nào là cầu thủ nào, để mỗi người xem đư
 
 ## Xong khi
 
-- [ ] Duyệt và gắn cầu thủ trong một lần lưu.
-- [ ] Một cầu thủ không gắn được với hai tài khoản.
-- [ ] Xoá cầu thủ thì tài khoản vẫn còn, chỉ mất liên kết.
-- [ ] Người đã gắn sửa được số điện thoại của mình, không sửa được của người khác.
-- [ ] Người chờ duyệt hoặc chưa gắn cầu thủ thì không sửa được số nào.
-- [ ] Số điện thoại của người khác vẫn chỉ quản lý thấy.
-- [ ] Trang Quỹ hiện đúng số tiền còn nợ của người đang xem.
+- [x] Duyệt và gắn cầu thủ trong một lần lưu.
+- [x] Một cầu thủ không gắn được với hai tài khoản.
+- [x] Xoá cầu thủ thì tài khoản vẫn còn, chỉ mất liên kết.
+- [x] Người đã gắn sửa được số điện thoại của mình, không sửa được của người khác.
+- [x] Người chờ duyệt hoặc chưa gắn cầu thủ thì không sửa được số nào.
+- [x] Số điện thoại của người khác vẫn chỉ quản lý thấy.
+- [x] Trang Quỹ hiện đúng số tiền còn nợ của người đang xem.
 
 ## Không làm
 

@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:43
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:57
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -10,7 +10,7 @@ Trang web chung của đội: xem đội hình, kết quả các trận, ai ghi 
 
 1. Bấm vào link ở trên. Bạn xem được ngay đội hình, kết quả và thống kê.
 2. Muốn xem thêm quỹ và ảnh của đội, bấm **Đăng nhập** ở góc trên bên phải, rồi chọn **Đăng nhập bằng Google**.
-3. Nhắn quản lý đội duyệt cho bạn. Chỉ cần duyệt một lần.
+3. Nhắn quản lý đội duyệt cho bạn và gắn tài khoản với tên của bạn trong đội. Chỉ cần làm một lần.
 
 Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy mở lại bằng Chrome hoặc Safari.
 
@@ -33,6 +33,7 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 
 ### Quỹ
 
+- Bạn còn nợ bao nhiêu và chưa đóng đợt nào, hiện ngay đầu trang.
 - Quỹ còn bao nhiêu, đã thu và đã chi bao nhiêu.
 - Ai đã đóng, ai chưa đóng và còn thiếu bao nhiêu.
 - Tiền đã chi vào việc gì, ví dụ tiền sân, nước, áo.
@@ -55,11 +56,14 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 | 2 | Xem kết quả, thống kê | ✅ | ✅ | ✅ | ✅ |
 | 3 | Xem quỹ | ❌ | ❌ | ✅ | ✅ |
 | 4 | Xem ảnh Alumni | ❌ | ❌ | ✅ | ✅ |
-| 5 | Xem số điện thoại cầu thủ | ❌ | ❌ | ❌ | ✅ |
+| 5 | Xem số điện thoại của mọi cầu thủ | ❌ | ❌ | ❌ | ✅ |
 | 6 | Thêm, sửa, xoá cầu thủ, đội hình, trận đấu, quỹ | ❌ | ❌ | ❌ | ✅ |
 | 7 | Tạo sự kiện, tải ảnh lên, xoá ảnh | ❌ | ❌ | ❌ | ✅ |
 | 8 | Duyệt thành viên, đổi quyền, xoá tài khoản | ❌ | ❌ | ❌ | ✅ |
 | 9 | Xem nhật ký đăng nhập | ❌ | ❌ | ❌ | ✅ |
+| 10 | Xem mình còn nợ quỹ bao nhiêu, tự sửa số điện thoại của mình | ❌ | ❌ | ✅ | ✅ |
+
+Việc số 10 cần quản lý gắn tài khoản của bạn với tên cầu thủ trước.
 
 ## Dành cho quản lý
 
@@ -71,12 +75,12 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 - **Thu quỹ:** tạo đợt thu, chọn người phải đóng, rồi chạm tên khi họ đã đóng.
 - **Chi và thu khác:** ghi tiền sân, nước, áo, hoặc tiền tài trợ, tiền thưởng. Số dư tự tính lại.
 - **Ảnh:** tạo sự kiện rồi chọn nhiều ảnh tải lên cùng lúc.
-- **Thành viên:** bấm **Tài khoản**, chọn **Thành viên** để duyệt người mới. Chỉ duyệt người bạn nhận ra.
+- **Thành viên:** bấm **Tài khoản**, chọn **Thành viên** để duyệt người mới và chọn họ là cầu thủ nào. Chỉ duyệt người bạn nhận ra.
 - **Nhật ký đăng nhập:** bấm **Tài khoản**, chọn **Nhật ký đăng nhập** để xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
 
 ## Thông tin của bạn
 
-- **Số điện thoại** chỉ quản lý xem được.
+- **Số điện thoại** chỉ bạn và quản lý xem được. Bấm **Tài khoản** để tự sửa số của mình.
 - **Quỹ và ảnh** chỉ thành viên đã duyệt xem được.
 - **Ảnh tải lên** được tự xoá thông tin vị trí chụp.
 - **Mỗi lần đăng nhập** được ghi lại thời gian, tên, email, thiết bị và địa chỉ mạng (IP). Chỉ quản lý xem được, và được giữ trong 90 ngày. Chỉ xem mà không đăng nhập thì không bị ghi lại.

@@ -1,13 +1,13 @@
 # Cầu thủ và đội hình: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:46
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
 
 Danh sách cầu thủ của đội và một đội hình ra sân dùng chung.
 
 ## Quyền
 
 - **Xem:** ai cũng xem được, kể cả khách.
-- **Xem số điện thoại:** chỉ quản lý.
+- **Xem số điện thoại:** chỉ quản lý. Người đã gắn với cầu thủ xem và sửa được số của chính mình.
 - **Thêm, sửa, xoá, xếp đội hình:** chỉ quản lý.
 
 ## Cầu thủ

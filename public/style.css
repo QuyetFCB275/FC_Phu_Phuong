@@ -106,7 +106,6 @@ button.chip:disabled { opacity: 1; }
 
 .empty button { margin-top: 12px; }
 .user { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 14px 16px; overflow-wrap: anywhere; }
-.user select { width: auto; }
 .google { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; border: 1px solid #747775; border-radius: 8px; color: #1f1f1f; font-weight: 500; text-decoration: none; }
 hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); }
 

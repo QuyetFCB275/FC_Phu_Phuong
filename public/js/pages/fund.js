@@ -18,7 +18,12 @@ function fundView() {
     const unpaid = data.duePlayers.filter((x) => x.player_id === p.id && !x.paid);
     return { p, count: unpaid.length, total: sum(unpaid, (x) => amountOf.get(x.due_id)) };
   }).filter((d) => d.count).sort((a, b) => b.total - a.total);
-  return h`<section><h2>Quỹ đội</h2>
+  const mine = data.duePlayers.filter((x) => x.player_id === data.user.player_id && !x.paid).map((x) => data.dues.find((d) => d.id === x.due_id));
+  return h`${data.me.length > 0 && h`<section><h2>Phần của bạn</h2><div class="card rows debts">
+    ${mine.length
+      ? h`<div><b>Bạn còn nợ</b><b class="lose">${vnd(sum(mine, (d) => d.amount))}</b></div>${mine.map((d) => h`<div><span>${d.title} <span class="muted">${day(d.date)}</span></span><span>${vnd(d.amount)}</span></div>`)}`
+      : h`<div><span>Bạn đã đóng đủ các đợt thu.</span></div>`}</div></section>`}
+    <section><h2>Quỹ đội</h2>
     <div class="card figures">
       <div><span class="num ${balance < 0 && 'lose'}">${vnd(balance)}</span>Còn trong quỹ</div>
       <div><span class="num">${vnd(income)}</span>Đã thu</div>

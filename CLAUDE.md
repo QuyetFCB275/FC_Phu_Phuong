@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:54
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:57
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -65,7 +65,7 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 ## Bẫy đã gặp
 
 - **Migration đã áp dụng online thì không sửa**, luôn tạo file mới.
-- **SQLite không sửa được `CHECK`:** phải tạo lại bảng, và `DROP TABLE` sẽ xoá dây chuyền bảng con. Làm theo mẫu `migrations/0003_position_unknown.sql` và thử với database đã có dữ liệu.
+- **SQLite không sửa được `CHECK`:** phải tạo lại bảng, và `DROP TABLE` sẽ xoá dây chuyền bảng con. Tạo lại bảng `players` còn làm mất liên kết trong `users.player_id`. Làm theo mẫu `migrations/0003_position_unknown.sql` và thử với database đã có dữ liệu.
 - **Sửa `.dev.vars` không tự có hiệu lực:** khởi động lại `npm run dev`.
 - **Ảnh:** KV miễn phí cho 1.000 lượt ghi và 1.000 lượt xoá mỗi ngày, mỗi ảnh tốn 2 lượt.
 - **Đăng nhập Google** không thử tự động được. Test giả lập câu trả lời của Google trong `test/helpers.js`.

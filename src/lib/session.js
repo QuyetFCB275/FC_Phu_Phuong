@@ -17,6 +17,6 @@ export async function currentUser(request, env) {
   }
   if (!/^[0-9a-f]{64}$/.test(session)) return null;
   return env.DB.prepare(
-    'SELECT u.id, u.name, u.email, u.role FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires > ?',
+    'SELECT u.id, u.name, u.email, u.role, u.player_id FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires > ?',
   ).bind(await hashToken(session), now()).first();
 }

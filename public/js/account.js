@@ -3,7 +3,7 @@ import { api } from './lib/api.js';
 import { dialog, openDialog } from './lib/dialog.js';
 import { field } from './lib/fields.js';
 import { h, render } from './lib/html.js';
-import { data, reload } from './lib/store.js';
+import { data, label, playerOf, reload } from './lib/store.js';
 
 export const ROLES = { pending: 'Chờ duyệt', member: 'Thành viên', admin: 'Quản lý' };
 
@@ -26,9 +26,15 @@ export default {
       }
       dialog.innerHTML = render(h`<form method="dialog"><h2>${data.user.name}</h2>
         <p class="muted">${data.user.email ? `${data.user.email}, ${ROLES[data.user.role].toLowerCase()}` : 'Đang dùng mật khẩu quản lý'}</p>
+        ${data.me.length > 0 && h`<p>Bạn là cầu thủ <b>${label(playerOf(data.user.player_id))}</b>.</p><div class="actions"><button type="button" data-act="my-phone">Sửa số điện thoại của tôi</button></div>`}
         ${data.admin && h`<div class="actions"><button type="button" data-act="go" data-hash="#thanh-vien">Thành viên${data.users.some((u) => u.role === 'pending') && ` (${data.users.filter((u) => u.role === 'pending').length} chờ duyệt)`}</button><button type="button" data-act="go" data-hash="#nhat-ky">Nhật ký đăng nhập</button></div>`}
         <div class="actions"><button type="button" class="danger-text" data-act="logout">Đăng xuất</button><button>Đóng</button></div></form>`);
       dialog.showModal();
+    },
+    'my-phone': () => {
+      dialog.close();
+      openDialog('Số điện thoại của tôi', h`${field('Số điện thoại', 'phone', data.me[0].phone, h`type="tel" maxlength="20"`)}<p class="muted">Chỉ bạn và quản lý xem được.</p>`, 'Lưu',
+        (f) => api('PUT', 'me/phone', { phone: f.phone.value }));
     },
     logout: async () => {
       await api('POST', 'logout', {});

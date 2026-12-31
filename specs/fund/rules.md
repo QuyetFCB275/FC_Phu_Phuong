@@ -1,6 +1,6 @@
 # Quỹ: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:46
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
 
 Các đợt thu, ai đã đóng, khoản chi và khoản thu khác.
 
@@ -27,6 +27,7 @@ Các đợt thu, ai đã đóng, khoản chi và khoản thu khác.
 - **Còn trong quỹ** = đã thu - đã chi. Có thể âm.
 - **Chưa đóng** = tổng tiền của những người chưa đóng, tính cả người đã nghỉ.
 - Danh sách ai chưa đóng xếp từ người nợ nhiều nhất.
+- **Phần của bạn** hiện ở đầu trang cho người đã gắn với cầu thủ: tổng còn nợ và từng đợt chưa đóng.
 - Số tiền là số nguyên, từ 1 đến 1.000.000.000 đồng.
 
 ## Điểm cần biết
