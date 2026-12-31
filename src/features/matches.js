@@ -46,9 +46,11 @@ function saveMatch(db, id, b) {
 }
 
 export default {
-  read: ({ db }) => ({
-    matches: db.prepare('SELECT * FROM matches ORDER BY date DESC, rowid DESC'),
-    stats: db.prepare('SELECT * FROM match_stats'),
+  read: ({ db, can }) => ({
+    // Trang Thống kê chỉ cần tỉ số.
+    matches: (can('matches.view') || can('stats.view'))
+      && db.prepare(`SELECT ${can('matches.view') ? '*' : 'id, goals_for, goals_against'} FROM matches ORDER BY date DESC, rowid DESC`),
+    stats: (can('matches.view') || can('stats.view')) && db.prepare('SELECT * FROM match_stats'),
   }),
-  routes: crud('matches', { access: 'team', save: saveMatch, what: 'trận đấu', snapshot: SNAPSHOT }),
+  routes: crud('matches', { module: 'matches', save: saveMatch, what: 'trận đấu', snapshot: SNAPSHOT }),
 };

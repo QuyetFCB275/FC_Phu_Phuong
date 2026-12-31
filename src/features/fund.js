@@ -55,14 +55,14 @@ async function setPaid(ctx) {
 }
 
 export default {
-  read: ({ db, member }) => ({
-    dues: member && db.prepare('SELECT * FROM dues ORDER BY date DESC, rowid DESC'),
-    duePlayers: member && db.prepare('SELECT * FROM due_players'),
-    transactions: member && db.prepare('SELECT * FROM transactions ORDER BY date DESC, rowid DESC'),
+  read: ({ db, can }) => ({
+    dues: can('fund.view') && db.prepare('SELECT * FROM dues ORDER BY date DESC, rowid DESC'),
+    duePlayers: can('fund.view') && db.prepare('SELECT * FROM due_players'),
+    transactions: can('fund.view') && db.prepare('SELECT * FROM transactions ORDER BY date DESC, rowid DESC'),
   }),
   routes: [
-    ...crud('dues', { access: 'fund', save: saveDue, ...DUE }),
-    ...crud('transactions', { access: 'fund', save: saveTransaction, ...TRANSACTION }),
-    ['PUT', 'dues/:id/players/:playerId', 'fund', setPaid],
+    ...crud('dues', { module: 'fund', save: saveDue, ...DUE }),
+    ...crud('transactions', { module: 'fund', save: saveTransaction, ...TRANSACTION }),
+    ['PUT', 'dues/:id/players/:playerId', 'fund.edit', setPaid],
   ],
 };

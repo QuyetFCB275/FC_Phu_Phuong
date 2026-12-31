@@ -1,25 +1,19 @@
-import { sum } from '../lib/format.js';
 import { h } from '../lib/html.js';
+import { ranking, teamRecord } from '../lib/stats.js';
 import { data, show } from '../lib/store.js';
-import { resultOf } from './matches.js';
 
 let sortBy = 'goals';
 const STAT_COLUMNS = { played: 'Trận', goals: 'Bàn', assists: 'Kiến tạo', yellow: 'Thẻ vàng', red: 'Thẻ đỏ' };
 function statsView() {
-  const count = (r) => data.matches.filter((m) => resultOf(m) === r).length;
-  const rows = data.players.map((p) => {
-    const mine = data.stats.filter((s) => s.player_id === p.id);
-    const row = { p, played: mine.length };
-    for (const f of ['goals', 'assists', 'yellow', 'red']) row[f] = sum(mine, (s) => s[f]);
-    return row;
-  }).filter((r) => r.played).sort((a, b) => b[sortBy] - a[sortBy] || b.goals - a.goals || b.assists - a.assists || a.played - b.played);
+  const team = teamRecord(data.matches);
+  const rows = ranking(data.players, data.stats, sortBy);
   return h`<section><h2>Thành tích đội</h2>
     <div class="card figures">
-      <div><span class="num">${data.matches.length}</span>Trận</div>
-      <div><span class="num win">${count(1)}</span>Thắng</div>
-      <div><span class="num">${count(0)}</span>Hoà</div>
-      <div><span class="num lose">${count(-1)}</span>Thua</div>
-      <div><span class="num">${sum(data.matches, (m) => m.goals_for)}–${sum(data.matches, (m) => m.goals_against)}</span>Bàn thắng–thua</div>
+      <div><span class="num">${team.played}</span>Trận</div>
+      <div><span class="num win">${team.won}</span>Thắng</div>
+      <div><span class="num">${team.drawn}</span>Hoà</div>
+      <div><span class="num lose">${team.lost}</span>Thua</div>
+      <div><span class="num">${team.scored}–${team.conceded}</span>Bàn thắng–thua</div>
     </div></section>
     <section><h2>Bảng xếp hạng cầu thủ</h2>
     ${rows.length
@@ -33,6 +27,8 @@ function statsView() {
 
 export default {
   hash: '#thong-ke',
+  needs: ['stats.view'],
+  about: 'thống kê',
   view: statsView,
   actions: {
     sort: (el) => { sortBy = el.dataset.key; show(); },

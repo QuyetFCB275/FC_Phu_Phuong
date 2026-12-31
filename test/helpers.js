@@ -8,6 +8,7 @@ import worker from '../src/worker.js';
 let proxy;
 export let env;
 export let cookie; // phiên của quản lý
+let seedRoles; // các vai trò có sẵn trong migration
 
 before(async () => {
   proxy = await getPlatformProxy({ persist: false });
@@ -22,6 +23,7 @@ before(async () => {
   const dir = new URL('../migrations/', import.meta.url);
   const sql = readdirSync(dir).sort().map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n').replace(/--.*$/gm, '');
   await env.DB.batch(sql.split(';').filter((s) => s.trim()).map((s) => env.DB.prepare(s)));
+  seedRoles = (await env.DB.prepare('SELECT * FROM roles').all()).results;
   const res = await call('POST', 'login', { password: 'test-password' });
   cookie = res.headers.get('Set-Cookie').split(';')[0];
 });
@@ -30,10 +32,11 @@ after(() => proxy.dispose());
 
 beforeEach(async () => {
   await env.DB.batch(
-    ['lineup', 'match_stats', 'due_players', 'photos', 'matches', 'dues', 'transactions', 'events', 'players', 'sessions', 'users', 'logins', 'changes'].map((t) =>
+    ['lineup', 'match_stats', 'due_players', 'photos', 'matches', 'dues', 'transactions', 'events', 'players', 'sessions', 'user_roles', 'users', 'roles', 'logins', 'changes'].map((t) =>
       env.DB.prepare(`DELETE FROM ${t}`),
     ),
   );
+  await env.DB.batch(seedRoles.map((r) => env.DB.prepare('INSERT INTO roles VALUES (?, ?, ?)').bind(r.id, r.name, r.permissions)));
   for (const id of ['p1', 'p2']) assert.equal((await admin('PUT', `players/${id}`, player())).status, 200);
 });
 
@@ -77,4 +80,19 @@ export async function googleLogin(t, sub, { claims = {}, state, status = 200 } =
   google.mock.restore();
   assert.equal(res.status, 302);
   return cookieOf(res, 'session') ?? res.headers.get('Location');
+}
+
+// Đăng nhập bằng một tài khoản Google có sẵn các vai trò này. permissions là quyền riêng, tạo thành một vai trò tạm.
+export async function loginAs(t, sub, { roles = [], permissions, playerId = null } = {}) {
+  const Cookie = await googleLogin(t, sub);
+  const ids = [...roles];
+  if (permissions) {
+    await env.DB.prepare('INSERT INTO roles VALUES (?1, ?1, ?2)').bind(`tam-${sub}`, JSON.stringify(permissions)).run();
+    ids.push(`tam-${sub}`);
+  }
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET player_id = ? WHERE id = ?').bind(playerId, sub),
+    ...ids.map((id) => env.DB.prepare('INSERT INTO user_roles VALUES (?, ?)').bind(sub, id)),
+  ]);
+  return Cookie;
 }

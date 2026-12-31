@@ -51,6 +51,10 @@ async function savePhoto({ request, env, params }) {
   if (!(await env.DB.prepare('SELECT 1 FROM events WHERE id = ?').bind(eventId).first())) {
     throw new HttpError(404, 'Sự kiện này không còn nữa');
   }
+  // Kiểm tra trước khi ghi KV, nếu không ảnh cũ sẽ bị ghi đè.
+  if (await env.DB.prepare('SELECT 1 FROM photos WHERE id = ?').bind(id).first()) {
+    throw new HttpError(409, 'Ảnh này đã được tải lên rồi. Tải lại trang để xem.');
+  }
   await Promise.all(Object.entries(files).map(([size, file]) => env.PHOTOS.put(`${id}/${size}`, file)));
   await env.DB.prepare('INSERT INTO photos (id, event_id) VALUES (?, ?)').bind(id, eventId).run();
 }
@@ -65,14 +69,14 @@ async function deletePhoto(ctx) {
 }
 
 export default {
-  read: ({ db, member }) => ({
-    events: member && db.prepare('SELECT * FROM events ORDER BY date DESC, rowid DESC'),
-    photos: member && db.prepare('SELECT * FROM photos ORDER BY rowid'),
+  read: ({ db, can }) => ({
+    events: can('alumni.view') && db.prepare('SELECT * FROM events ORDER BY date DESC, rowid DESC'),
+    photos: can('alumni.view') && db.prepare('SELECT * FROM photos ORDER BY rowid'),
   }),
   routes: [
-    ...crud('events', { access: 'photos', save: saveEvent, ...EVENT, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
-    ['GET', 'photos/:id/:size', 'member', readPhoto],
-    ['PUT', 'photos/:id', 'photos', savePhoto],
-    ['DELETE', 'photos/:id', 'photos', deletePhoto],
+    ...crud('events', { module: 'alumni', save: saveEvent, ...EVENT, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
+    ['GET', 'photos/:id/:size', 'alumni.view', readPhoto],
+    ['PUT', 'photos/:id', 'alumni.edit', savePhoto],
+    ['DELETE', 'photos/:id', 'alumni.delete', deletePhoto],
   ],
 };

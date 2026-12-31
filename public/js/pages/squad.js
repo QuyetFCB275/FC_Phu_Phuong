@@ -2,19 +2,21 @@ import { api } from '../lib/api.js';
 import { toast } from '../lib/dialog.js';
 import { field, option } from '../lib/fields.js';
 import { $, h } from '../lib/html.js';
-import { data, label, playerOf, reload, show } from '../lib/store.js';
+import { can, data, label, playerOf, reload, show } from '../lib/store.js';
 
 const POSITIONS = { '': 'Chưa rõ', GK: 'Thủ môn', DF: 'Hậu vệ', MF: 'Tiền vệ', FW: 'Tiền đạo' };
 const START_Y = { '': 47, GK: 91, DF: 71, MF: 47, FW: 20 };
 let draft = null; // đội hình đang sửa, chưa lưu
 
 function squadView() {
-  if (!data.can.team) draft = null;
+  if (!can('lineup.edit')) draft = null;
+  // Người trong bản nháp có thể vừa bị xoá hoặc cho nghỉ.
+  draft &&= draft.filter((s) => playerOf(s.player_id)?.active);
   const spots = draft ?? data.lineup;
   const active = data.players.filter((p) => p.active);
   const resting = data.players.filter((p) => !p.active);
   return h`<div class="squad">
-    <section>
+    ${can('lineup.view') && h`<section>
       <div class="head"><h2>Đội hình ra sân</h2><span class="muted">${spots.length} người</span></div>
       <div class="pitch ${draft && 'editing'}">
         <svg viewBox="0 0 75 100" aria-hidden="true">
@@ -29,20 +31,21 @@ function squadView() {
         ? h`<p class="muted">Chạm tên để cho vào hoặc ra sân, kéo số áo để đổi vị trí.</p>
           <div class="chips">${active.map((p) => h`<button class="chip" data-act="toggle-spot" data-id="${p.id}" aria-pressed="${spots.some((s) => s.player_id === p.id)}">${label(p)}</button>`)}</div>
           <div class="actions"><button class="primary" data-act="save-lineup">Lưu đội hình</button><button data-act="cancel-lineup">Huỷ</button></div>`
-        : data.can.team && active.length > 0 && h`<div><button data-act="edit-lineup">Xếp đội hình</button></div>`}
-    </section>
-    <section>
-      <div class="head"><h2>Cầu thủ</h2>${data.admin && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div>
+        : can('lineup.edit') && active.length > 0 && h`<div><button data-act="edit-lineup">Xếp đội hình</button></div>`}
+    </section>`}
+    ${can('players.view') && h`<section>
+      <div class="head"><h2>Cầu thủ</h2>${can('players.edit') && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div>
       ${data.players.length
         ? h`<div class="card scroll"><table>
-          <tr><th class="r">STT</th><th class="r">Số áo</th><th>Tên</th><th>Vị trí</th>${data.admin && h`<th>Điện thoại</th><th></th>`}</tr>
+          <tr><th class="r">STT</th><th class="r">Số áo</th><th>Tên</th><th>Vị trí</th>${can('players.phone') && h`<th>Điện thoại</th>`}${can('players.edit') && h`<th></th>`}</tr>
           ${[...active, ...resting].map((p, i) => h`<tr class="${!p.active && 'off'}">
             <td class="r">${i + 1}</td><td class="r"><span class="num">${p.number ?? '–'}</span></td>
             <td>${p.name}${!p.active && ' (đã nghỉ)'}</td><td class="nowrap">${POSITIONS[p.position]}</td>
-            ${data.admin && h`<td>${p.phone && h`<a href="tel:${p.phone}">${p.phone}</a>`}</td><td class="r"><button class="link" data-act="edit" data-form="player" data-id="${p.id}">Sửa</button></td>`}
+            ${can('players.phone') && h`<td>${p.phone && h`<a href="tel:${p.phone}">${p.phone}</a>`}</td>`}
+            ${can('players.edit') && h`<td class="r"><button class="link" data-act="edit" data-form="player" data-id="${p.id}">Sửa</button></td>`}
           </tr>`)}</table></div>`
-        : h`<p class="card empty">Chưa có cầu thủ nào.${data.admin ? ' Bấm "Thêm cầu thủ" để bắt đầu.' : ' Quản lý đăng nhập để thêm.'}</p>`}
-    </section>
+        : h`<p class="card empty">Chưa có cầu thủ nào.${can('players.edit') ? ' Bấm "Thêm cầu thủ" để bắt đầu.' : ' Quản lý đăng nhập để thêm.'}</p>`}
+    </section>`}
   </div>`;
 }
 
@@ -83,16 +86,19 @@ $('#view').addEventListener('keydown', (e) => {
 
 export default {
   hash: '#doi-hinh',
+  needs: ['players.view', 'lineup.view'],
+  about: 'đội hình',
   view: squadView,
   forms: {
     player: {
-      path: 'players', noun: 'cầu thủ', find: (id) => playerOf(id),
+      module: 'players', path: 'players', noun: 'cầu thủ', find: (id) => playerOf(id),
       body: (p) => h`${field('Tên', 'name', p?.name, h`required maxlength="60"`)}
         <div class="two">${field('Số áo', 'number', p?.number, h`type="number" min="0" max="99"`)}
           <label>Vị trí<select name="position">${Object.entries(POSITIONS).map(([k, v]) => option(k, v, p?.position))}</select></label></div>
-        ${field('Điện thoại (chỉ quản lý thấy)', 'phone', p?.phone, h`type="tel" maxlength="20"`)}
+        ${can('players.phone') && field('Điện thoại (chỉ người có quyền mới thấy)', 'phone', p?.phone, h`type="tel" maxlength="20"`)}
         ${p && h`<label>Trạng thái<select name="active">${option('1', 'Đang đá', String(p.active))}${option('0', 'Đã nghỉ', String(p.active))}</select></label>`}`,
-      read: (f) => ({ name: f.name.value, number: f.number.value === '' ? null : Number(f.number.value), position: f.position.value, phone: f.phone.value, active: f.active?.value !== '0' }),
+      // Chỉ gửi số điện thoại khi ô đó được sửa, để không ghi đè số mà cầu thủ vừa tự đổi.
+      read: (f) => ({ name: f.name.value, number: f.number.value === '' ? null : Number(f.number.value), position: f.position.value, phone: f.phone?.value === f.phone?.defaultValue ? undefined : f.phone.value, active: f.active?.value !== '0' }),
     },
   },
   actions: {

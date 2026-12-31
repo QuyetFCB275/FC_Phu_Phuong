@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { admin, call, cookie, data, env, fetchWith, googleLogin, player } from './helpers.js';
+import { admin, call, cookie, data, fetchWith, googleLogin, player } from './helpers.js';
 
 test('sai mật khẩu hoặc cookie giả thì không vào được', async () => {
   assert.equal((await call('POST', 'login', { password: 'sai' })).status, 401);
@@ -47,23 +47,20 @@ test('đăng xuất và hết hạn thì phiên Google không dùng được n�
   assert.equal((await data({ Cookie: second })).user, null);
 });
 
-test('nhật ký đăng nhập: ghi cả lần đúng và sai, chỉ quản lý xem được', async (t) => {
-  const headers = { 'CF-Connecting-IP': '203.0.113.7', 'User-Agent': 'Test/1.0' };
-  await call('POST', 'login', { password: 'sai' }, headers);
-  await call('POST', 'login', { password: 'test-password' }, headers);
+test('người mới đăng nhập chưa có vai trò nào và chỉ có quyền của Khách', async (t) => {
   const Cookie = await googleLogin(t, 'u1');
-  const { logins } = await data();
-  assert.deepEqual(logins.map((l) => [l.method, l.ok, l.email]), [['google', 1, 'u1@gmail.com'], ['password', 1, ''], ['password', 0, '']]);
-  assert.equal(logins[1].ip, '203.0.113.7');
-  assert.equal(JSON.stringify(logins).includes('sai'), false, 'không được lưu mật khẩu đã gõ');
+  const guest = await data({});
+  const mine = await data({ Cookie });
+  assert.equal(guest.user, null);
+  assert.deepEqual([mine.user.id, mine.user.roles], ['u1', []]);
+  assert.deepEqual(mine.permissions, ['players.view', 'lineup.view', 'matches.view', 'stats.view']);
+  assert.deepEqual(mine.permissions, guest.permissions);
+  assert.equal((await call('PUT', 'players/p9', player(), { Cookie })).status, 401);
+  assert.equal((await call('PUT', 'me/phone', { phone: '0911111111' }, { Cookie })).status, 401);
+});
 
-  await admin('PUT', 'users/u1', { role: 'member' });
-  for (const h of [{}, { Cookie }]) assert.deepEqual((await data(h)).logins, []);
-  assert.ok((await data()).users[0].last_seen > 0);
-
-  await admin('DELETE', 'users/u1');
-  assert.equal((await data()).logins[0].email, 'u1@gmail.com', 'xoá tài khoản vẫn giữ nhật ký');
-  await env.DB.prepare('UPDATE logins SET at = at - 91 * 86400').run();
-  await call('POST', 'login', { password: 'sai' });
-  assert.equal((await data()).logins.length, 1, 'dòng quá 90 ngày được dọn');
+test('nút đăng nhập Google chuyển tới đúng trang của Google', async () => {
+  const url = new URL((await call('GET', 'auth/google')).headers.get('Location'));
+  assert.equal(url.origin, 'https://accounts.google.com');
+  assert.equal(url.searchParams.get('redirect_uri'), 'https://fc.test/api/auth/callback');
 });

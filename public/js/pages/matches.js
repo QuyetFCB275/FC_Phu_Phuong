@@ -2,15 +2,15 @@ import { dialog } from '../lib/dialog.js';
 import { dateField, field } from '../lib/fields.js';
 import { day } from '../lib/format.js';
 import { $, h } from '../lib/html.js';
-import { data, label, playerOf } from '../lib/store.js';
+import { resultOf } from '../lib/stats.js';
+import { can, data, label, playerOf } from '../lib/store.js';
 
-export const resultOf = (m) => Math.sign(m.goals_for - m.goals_against);
 function namesWith(stats, field) {
   return stats.filter((s) => s[field]).map((s) => playerOf(s.player_id).name + (s[field] > 1 ? ` ×${s[field]}` : '')).join(', ');
 }
 function matchesView() {
   return h`<section>
-    <div class="head"><h2>Kết quả</h2>${data.can.team && h`<button class="primary" data-act="edit" data-form="match">Thêm trận</button>`}</div>
+    <div class="head"><h2>Kết quả</h2>${can('matches.edit') && h`<button class="primary" data-act="edit" data-form="match">Thêm trận</button>`}</div>
     ${data.matches.length
       ? h`<div class="card rows">${data.matches.map((m) => {
         const stats = data.stats.filter((s) => s.match_id === m.id);
@@ -21,7 +21,7 @@ function matchesView() {
           <div><div class="num score">${m.goals_for}–${m.goals_against}</div><span class="muted ${r > 0 ? 'win' : r < 0 && 'lose'}">${r > 0 ? 'Thắng' : r < 0 ? 'Thua' : 'Hoà'}</span></div>
           <div><h3>${m.opponent}</h3><p class="muted">${day(m.date)}${stats.length > 0 && `, ${stats.length} người ra sân`}</p>
             ${lines.map(([title, names]) => h`<p class="muted">${title}: ${names}</p>`)}${m.note && h`<p>${m.note}</p>`}</div>
-          ${data.can.team && h`<button class="link" data-act="edit" data-form="match" data-id="${m.id}">Sửa</button>`}
+          ${can('matches.edit') && h`<button class="link" data-act="edit" data-form="match" data-id="${m.id}">Sửa</button>`}
         </article>`;
       })}</div>`
       : h`<p class="card empty">Chưa có trận nào.</p>`}
@@ -38,10 +38,12 @@ dialog.addEventListener('input', (e) => {
 
 export default {
   hash: '#ket-qua',
+  needs: ['matches.view'],
+  about: 'kết quả các trận',
   view: matchesView,
   forms: {
     match: {
-      path: 'matches', noun: 'trận', find: (id) => data.matches.find((m) => m.id === id),
+      path: 'matches', module: 'matches', noun: 'trận', find: (id) => data.matches.find((m) => m.id === id),
       body: (m) => {
         const stats = data.stats.filter((s) => s.match_id === m?.id);
         const players = data.players.filter((p) => p.active || stats.some((s) => s.player_id === p.id));

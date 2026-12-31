@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:03
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:17
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -20,7 +20,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | STT | Lệnh | Việc |
 |---|---|---|
 | 1 | `npm run dev` | Chạy trên máy tại http://localhost:8787 |
-| 2 | `npm test` | Chạy toàn bộ test, mất khoảng 10 giây |
+| 2 | `npm test` | Chạy toàn bộ test, mất khoảng nửa phút |
 | 3 | `node --test test/fund.test.js` | Chạy test của một tính năng |
 | 4 | `npm run db:local` | Áp dụng migration mới vào database trên máy |
 
@@ -32,28 +32,42 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 |---|---|---|---|---|---|
 | 1 | `players` | Cầu thủ, đội hình | `src/features/players.js` | `public/js/pages/squad.js` | `test/players.test.js` |
 | 2 | `matches` | Kết quả | `src/features/matches.js` | `public/js/pages/matches.js` | `test/matches.test.js` |
-| 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js` | Chưa có |
+| 3 | `stats` | Thống kê | Không có, tính từ dữ liệu trận | `public/js/pages/stats.js`, `public/js/lib/stats.js` | `test/stats.test.js` |
 | 4 | `fund` | Quỹ | `src/features/fund.js` | `public/js/pages/fund.js` | `test/fund.test.js` |
 | 5 | `alumni` | Alumni | `src/features/alumni.js` | `public/js/pages/alumni.js` | `test/alumni.test.js` |
-| 6 | `members` | Thành viên, phân quyền | `src/features/members.js` | `public/js/pages/members.js` | `test/permissions.test.js` |
-| 7 | `auth` | Đăng nhập, nhật ký | `src/features/auth.js` | `public/js/account.js`, `public/js/pages/audit.js` | `test/auth.test.js` |
-| 8 | `history` | Lịch sử thay đổi | `src/lib/history.js`, `src/features/history.js` | `public/js/pages/history.js`, `public/js/lib/changes.js` | `test/history.test.js` |
+| 6 | `access-management` | Quản lý truy cập, gồm 5 tính năng con ở bảng dưới | `src/features/access/` | `public/js/pages/access/` | `test/access-*.test.js` |
 
-Quy tắc đang áp dụng của từng module nằm ở `specs/<module>/rules.md`. Đọc file này trước khi sửa module, và cập nhật nó khi quy tắc thay đổi.
+Tính năng con của `access-management` có tên file giống nhau ở mọi nơi: `src/features/access/<tên>.js`, `public/js/pages/access/<tên>.js`, `test/access-<tên>.test.js`, `specs/access-management/<tên>/`.
+
+| STT | Tên | Tính năng | Quyền | File khác cần biết |
+|---|---|---|---|---|
+| 1 | `sign-in` | Đăng nhập, đăng xuất | Ai cũng dùng được | Giao diện ở `public/js/account.js`, phiên ở `src/lib/session.js` |
+| 2 | `members` | Duyệt tài khoản, gán vai trò, gắn cầu thủ | `members.*` | |
+| 3 | `permissions` | Vai trò và quyền của từng vai trò | `roles.*` | `public/js/lib/permissions.js`, `src/lib/grants.js` |
+| 4 | `login-log` | Nhật ký đăng nhập | `logins.view` | |
+| 5 | `change-history` | Lịch sử thay đổi | `history.view` | `src/lib/history.js`, `public/js/lib/changes.js` |
+
+Test phân quyền của cả web nằm ở `test/access-matrix.test.js`.
+
+Quy tắc đang áp dụng của từng module nằm ở `specs/<module>/rules.md`, của tính năng con thì ở `specs/access-management/<tên>/rules.md`. Đọc file này trước khi sửa module, và cập nhật nó khi quy tắc thay đổi.
 
 Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết hàm mới.
 
 ## Thêm một tính năng
 
 1. **Database:** tạo file `migrations/000N_ten.sql` mới.
-2. **Server:** tạo `src/features/ten.js` export `{ read, routes }`, rồi thêm vào `FEATURES` trong `src/worker.js`. Bảng thêm, sửa, xoá thông thường thì dùng `crud()`.
-3. **Giao diện:** tạo `public/js/pages/ten.js` export `{ hash, view, forms, actions }`, rồi thêm vào `PAGES` trong `public/js/app.js` và menu trong `public/index.html`.
-4. **Test:** tạo `test/ten.test.js`, dùng hàm trong `test/helpers.js`. Bảng mới phải thêm vào danh sách dọn dữ liệu trong `beforeEach`. Route ghi mới phải thêm vào test "không phải quản lý thì không ghi được gì".
-5. **Tài liệu:** tạo `specs/ten/rules.md`, thêm module vào bảng trên, cập nhật phần tính năng, ma trận phân quyền và dòng Updated trong README.
+2. **Quyền:** thêm module và các việc của nó vào `MODULES` trong `public/js/lib/permissions.js`. Vai trò Quản lý tự có quyền mới. Vai trò khác muốn có sẵn thì cập nhật bảng `roles` trong migration, nhớ là đội có thể đã đổi quyền của vai trò trên web.
+3. **Server:** tạo `src/features/ten.js` export `{ read, routes }`, rồi thêm vào `FEATURES` trong `src/worker.js`. Bảng thêm, sửa, xoá thông thường thì dùng `crud()` với `module`.
+4. **Giao diện:** tạo `public/js/pages/ten.js` export `{ hash, needs, about, view, forms, actions }`, rồi thêm vào `PAGES` trong `public/js/app.js` và menu trong `public/index.html`.
+5. **Test:** tạo `test/ten.test.js`, dùng hàm trong `test/helpers.js`. Bảng mới phải thêm vào danh sách dọn dữ liệu trong `beforeEach`. Route mới, quyền mới và dữ liệu đọc mới phải thêm vào các bảng trong `test/access-matrix.test.js`.
+6. **Tài liệu:** tạo `specs/ten/rules.md`, thêm module vào bảng trên, cập nhật phần tính năng, bảng vai trò và dòng Updated trong README.
 
 ## Quy ước bắt buộc
 
-- **Phân quyền ở server:** mỗi route khai báo `public`, `member`, `admin` hoặc tên một việc phụ trách trong `src/lib/areas.js` (`fund`, `team`, `photos`). Giao diện hiện nút theo `data.can.<việc>`. Dữ liệu nhạy cảm phải bị chặn trong `read()`, ẩn trên giao diện là chưa đủ.
+- **Mô hình quyền:** mỗi tài khoản có 0 đến nhiều vai trò, mỗi vai trò có nhiều quyền dạng `<module>.<việc>`, ví dụ `fund.edit`. Quyền cộng dồn. Chưa có vai trò nào là đang chờ duyệt. Vai trò `guest` áp dụng cho mọi người, vai trò `admin` luôn có mọi quyền. Kiểm tra theo quyền, không kiểm tra theo tên vai trò.
+- **Phân quyền ở server:** mỗi route khai báo `public`, `approved` (đã có vai trò) hoặc một quyền; thiếu quyền thì trả về 401. `crud()` nhận `module` và tự dùng `<module>.edit`, `<module>.delete`. Dữ liệu nhạy cảm phải bị chặn trong `read()` bằng `can('<quyền>')`, ẩn trên giao diện là chưa đủ.
+- **Chặn leo quyền:** route nào trao, sửa hay thu hồi quyền phải gọi `requireAll()` trong `src/lib/grants.js`, để không ai trao được quyền mà mình không có.
+- **Phân quyền ở giao diện:** hiện nút theo `can('<quyền>')` trong `public/js/lib/store.js`. Mỗi biểu mẫu khai báo `module` để nút Xoá tự ẩn khi thiếu quyền. Mỗi trang khai báo `needs` (có một trong các quyền này mới xem được) và `about` (tên phần đó trong câu báo khi bị khoá), nên `view` không tự kiểm tra quyền xem. Các trang cùng `section` hiện chung một hàng tab con, `title` là tên tab.
 - **Chống chèn mã:** mọi HTML viết bằng template `h` trong `public/js/lib/html.js`. Không nối chuỗi vào `innerHTML`.
 - **SQL:** luôn dùng `bind()`, không ghép giá trị vào câu lệnh.
 - **Nhiều câu lệnh ghi:** chạy chung trong `db.batch()` để hỏng thì không lưu nửa chừng.

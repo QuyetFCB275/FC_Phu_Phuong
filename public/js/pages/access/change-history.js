@@ -1,12 +1,10 @@
-import { adminOnly } from '../account.js';
-import { groupChanges } from '../lib/changes.js';
-import { when } from '../lib/format.js';
-import { h } from '../lib/html.js';
-import { data } from '../lib/store.js';
+import { groupChanges } from '../../lib/changes.js';
+import { when } from '../../lib/format.js';
+import { h } from '../../lib/html.js';
+import { data } from '../../lib/store.js';
 
 function historyView() {
-  if (!data.admin) return adminOnly;
-  return h`<section><h2>Lịch sử thay đổi</h2>
+  return h`<section>
     <p class="muted">200 lần lưu gần nhất, giữ trong một năm. Sửa cùng một mục nhiều lần trong 10 phút thì gộp thành một dòng.</p>
     ${data.changes.length
       ? h`<div class="card scroll"><table>
@@ -22,5 +20,9 @@ function historyView() {
 
 export default {
   hash: '#lich-su',
+  section: 'Quản lý truy cập',
+  title: 'Lịch sử thay đổi',
+  needs: ['history.view'],
+  about: 'lịch sử thay đổi',
   view: historyView,
 };

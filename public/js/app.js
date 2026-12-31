@@ -1,22 +1,26 @@
-import account from './account.js';
+import account, { lockedView } from './account.js';
 import { api } from './lib/api.js';
 import { dialog, openDialog, toast } from './lib/dialog.js';
 import { $, h, render } from './lib/html.js';
-import { data, onDraw, reload, show } from './lib/store.js';
+import { can, data, onDraw, reload, show } from './lib/store.js';
+import changeHistory from './pages/access/change-history.js';
+import loginLog from './pages/access/login-log.js';
+import members from './pages/access/members.js';
+import permissions from './pages/access/permissions.js';
 import alumni from './pages/alumni.js';
-import audit from './pages/audit.js';
 import fund from './pages/fund.js';
-import changeHistory from './pages/history.js';
 import matches from './pages/matches.js';
-import members from './pages/members.js';
 import squad from './pages/squad.js';
 import stats from './pages/stats.js';
 
 // Mỗi trang gồm:
 // - hash, view(id): địa chỉ và hàm trả về HTML.
-// - forms: biểu mẫu mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
+// - needs: có một trong các quyền này mới xem được trang; about: tên phần đó trong câu báo khi bị khoá.
+// - section, title: các trang cùng section hiện chung một hàng tab con, title là tên tab.
+// - forms: mỗi biểu mẫu khai báo module để biết ai được xoá; keep: các id không cho xoá; mở bằng nút data-act="edit" data-form="<tên>" (thêm data-id để sửa).
 // - actions: hàm chạy khi bấm nút có data-act="<tên>".
-const PAGES = [squad, matches, stats, fund, alumni, members, audit, changeHistory]; // trang đầu là trang mặc định
+// Trang đầu là trang mặc định.
+const PAGES = [squad, matches, stats, fund, alumni, members, permissions, loginLog, changeHistory];
 const FORMS = Object.assign({}, ...PAGES.map((p) => p.forms));
 const ACTIONS = Object.assign({
   close: () => dialog.close(),
@@ -26,23 +30,27 @@ const ACTIONS = Object.assign({
 onDraw(() => {
   const [hash, id] = location.hash.split('/');
   const page = PAGES.find((p) => p.hash === hash) ?? PAGES[0];
-  for (const a of document.querySelectorAll('nav a')) {
+  for (const a of document.querySelectorAll('header nav a')) {
     if (a.hash === page.hash) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   $('#auth').hidden = false;
-  const waiting = data.users.filter((u) => u.role === 'pending').length;
+  const waiting = data.users.filter((u) => !u.roles.length).length;
   $('#auth').textContent = data.user ? `Tài khoản${waiting ? ` (${waiting})` : ''}` : 'Đăng nhập';
-  $('#view').innerHTML = render(page.view(id));
+  const tabs = PAGES.filter((p) => page.section && p.section === page.section && p.needs.some(can));
+  $('#view').innerHTML = render(page.needs.some(can)
+    ? h`${tabs.length > 0 && h`<div><h2>${page.section}</h2><nav class="subnav" aria-label="${page.section}">${tabs.map((p) => h`<a href="${p.hash}" ${p === page ? h`aria-current="page"` : ''}>${p.title}</a>`)}</nav></div>`}${page.view(id)}`
+    : lockedView(page.about));
 });
 
 function editItem(name, id) {
   const form = FORMS[name];
   const item = id && form.find(id);
   const path = `${form.path}/${id ?? crypto.randomUUID()}`;
+  // ?edit để server báo lỗi nếu mục vừa bị người khác xoá, thay vì tạo lại.
   openDialog(`${item ? 'Sửa' : 'Thêm'} ${form.noun}`, form.body(item), 'Lưu',
-    (f) => api('PUT', path, form.read(f)),
-    item && (async () => {
+    (f) => api('PUT', item ? `${path}?edit` : path, form.read(f)),
+    item && can(`${form.module}.delete`) && !form.keep?.includes(id) && (async () => {
       if (!confirm(`Xoá ${form.noun}${form.deleteNote?.(id) ?? ''}? Không khôi phục lại được.`)) throw new Error('Chưa xoá.');
       await form.removeFirst?.(id);
       await api('DELETE', path);

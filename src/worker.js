@@ -1,30 +1,36 @@
-import { AREAS } from './lib/areas.js';
+import { PERMISSIONS } from '../public/js/lib/permissions.js';
 import { HttpError, readJson } from './lib/http.js';
-import { currentUser } from './lib/session.js';
+import { identify } from './lib/session.js';
+import changeHistory from './features/access/change-history.js';
+import loginLog from './features/access/login-log.js';
+import members, { touchLastSeen } from './features/access/members.js';
+import permissions from './features/access/permissions.js';
+import signIn from './features/access/sign-in.js';
 import alumni from './features/alumni.js';
-import auth from './features/auth.js';
 import fund from './features/fund.js';
-import history from './features/history.js';
 import matches from './features/matches.js';
-import members, { touchLastSeen } from './features/members.js';
 import players from './features/players.js';
 
 // Mỗi tính năng gồm:
 // - read(ctx): các câu SELECT gộp vào GET /api/data; để false nếu người xem không đủ quyền (trả về []).
-// - routes: [method, đường dẫn, quyền, xử lý], quyền là 'public', 'member', 'admin'
-//   hoặc tên một việc phụ trách trong lib/areas.js. Quản lý luôn được phép.
-const FEATURES = [players, matches, fund, alumni, members, auth, history];
+// - routes: [method, đường dẫn, quyền, xử lý]. Quyền là 'public' (ai cũng được), 'approved' (đã có vai trò)
+//   hoặc một quyền trong public/js/lib/permissions.js, ví dụ 'fund.edit'.
+const FEATURES = [players, matches, fund, alumni, signIn, members, permissions, loginLog, changeHistory];
 const ROUTES = [...FEATURES.flatMap((f) => f.routes), ['GET', 'data', 'public', readAll]];
+for (const [method, path, access] of ROUTES) {
+  if (!['public', 'approved', ...PERMISSIONS].includes(access)) throw new Error(`Quyền không tồn tại: ${method} ${path} ${access}`);
+}
 
 // Trả về mọi dữ liệu mà người đang xem được phép thấy, trong một lần gọi.
 async function readAll(ctx) {
-  const { env, db, user, admin, member, can } = ctx;
+  const { env, db, user } = ctx;
   await touchLastSeen(db, user);
   const queries = Object.entries(Object.assign({}, ...FEATURES.map((f) => f.read(ctx))));
   const allowed = queries.filter(([, statement]) => statement);
-  const results = await db.batch(allowed.map(([, statement]) => statement));
+  // batch() báo lỗi khi không có câu lệnh nào, tức là vai trò Khách bị bỏ hết quyền.
+  const results = allowed.length ? await db.batch(allowed.map(([, statement]) => statement)) : [];
   return Response.json({
-    user, admin, member, can, googleLogin: Boolean(env.GOOGLE_CLIENT_ID),
+    user, permissions: ctx.permissions, googleLogin: Boolean(env.GOOGLE_CLIENT_ID),
     ...Object.fromEntries(queries.map(([key]) => [key, []])),
     ...Object.fromEntries(allowed.map(([key], i) => [key, results[i].results])),
   });
@@ -48,16 +54,13 @@ async function handleApi(request, env) {
   for (const [method, pattern, access, handle] of ROUTES) {
     const params = method === request.method && matchPath(pattern, path);
     if (!params) continue;
-    const user = await currentUser(request, env);
-    const admin = user?.role === 'admin';
-    const member = admin || user?.role === 'member';
-    const can = Object.fromEntries(AREAS.map((area) => [area, admin || (member && user.areas.includes(area))]));
-    if (access === 'member' && !member) throw new HttpError(401, 'Chỉ dành cho thành viên đã duyệt');
-    // Quyền viết sai chính tả cũng rơi vào đây, nên mặc định là chỉ quản lý được phép.
-    if (access !== 'public' && access !== 'member' && !admin && !can[access]) {
-      throw new HttpError(401, 'Bạn chưa có quyền làm việc này. Hãy đăng nhập hoặc nhờ quản lý cấp quyền.');
+    const identity = await identify(request, env);
+    const { user } = identity;
+    const can = (permission) => identity.permissions.includes(permission);
+    if (access !== 'public' && !(access === 'approved' ? user?.roles.length : can(access))) {
+      throw new HttpError(401, user ? 'Bạn chưa có quyền làm việc này. Hãy nhờ quản lý cấp quyền.' : 'Bạn cần đăng nhập để làm việc này.');
     }
-    const ctx = { request, env, db: env.DB, user, admin, member, can, params, json: () => readJson(request) };
+    const ctx = { request, env, db: env.DB, ...identity, can, params, json: () => readJson(request) };
     return (await handle(ctx)) ?? Response.json({ ok: true });
   }
   throw new HttpError(404, 'Không có API này');

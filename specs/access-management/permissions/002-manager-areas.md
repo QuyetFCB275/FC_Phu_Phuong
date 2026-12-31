@@ -1,8 +1,10 @@
 # 002. Chia quyền theo việc
 
-> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:59
+> Created: 2026-12-31 14:54 · Updated: 2026-12-31 15:10
 
 **Trạng thái:** Xong
+
+**Đã được thay bằng:** [004. Vai trò và quyền](004-roles-and-permissions.md)
 
 ## Mục tiêu
 

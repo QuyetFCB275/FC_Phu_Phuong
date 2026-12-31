@@ -1,19 +1,9 @@
-// Đăng nhập, đăng xuất và nhật ký đăng nhập.
-import { hashToken, now, randomToken, sign, verify } from '../lib/crypto.js';
-import { clientIp, cookie, HttpError, readCookie, redirect } from '../lib/http.js';
-import { SESSION_SECONDS } from '../lib/session.js';
-import { text } from '../lib/validate.js';
-
-const AUDIT_SECONDS = 90 * 24 * 3600;
-
-// Các câu lệnh ghi một dòng nhật ký và dọn những dòng quá 90 ngày.
-function auditLogin(request, env, { method, ok, name = '', email = '' }) {
-  return [
-    env.DB.prepare('INSERT INTO logins (at, method, ok, name, email, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(now(), method, ok ? 1 : 0, name, email, clientIp(request), (request.headers.get('User-Agent') ?? '').slice(0, 300)),
-    env.DB.prepare('DELETE FROM logins WHERE at <= ?').bind(now() - AUDIT_SECONDS),
-  ];
-}
+// Đăng nhập và đăng xuất.
+import { hashToken, now, randomToken, sign, verify } from '../../lib/crypto.js';
+import { clientIp, cookie, HttpError, readCookie, redirect } from '../../lib/http.js';
+import { SESSION_SECONDS } from '../../lib/session.js';
+import { text } from '../../lib/validate.js';
+import { auditLogin } from './login-log.js';
 
 async function login({ request, env, json }) {
   const body = await json();
@@ -102,9 +92,7 @@ async function googleCallback({ request, env }) {
 }
 
 export default {
-  read: ({ db, admin }) => ({
-    logins: admin && db.prepare('SELECT * FROM logins ORDER BY at DESC, rowid DESC LIMIT 200'),
-  }),
+  read: () => ({}),
   routes: [
     ['POST', 'login', 'public', login],
     ['POST', 'logout', 'public', logout],

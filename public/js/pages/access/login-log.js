@@ -1,7 +1,6 @@
-import { adminOnly } from '../account.js';
-import { when } from '../lib/format.js';
-import { h } from '../lib/html.js';
-import { data } from '../lib/store.js';
+import { when } from '../../lib/format.js';
+import { h } from '../../lib/html.js';
+import { data } from '../../lib/store.js';
 
 function device(ua) {
   const find = (pairs) => pairs.find(([, pattern]) => pattern.test(ua))?.[0];
@@ -11,8 +10,7 @@ function device(ua) {
 }
 
 function loginsView() {
-  if (!data.admin) return adminOnly;
-  return h`<section><h2>Nhật ký đăng nhập</h2>
+  return h`<section>
     <p class="muted">200 lần gần nhất, giữ trong 90 ngày. Khách xem web mà không đăng nhập thì không có ở đây.</p>
     ${data.logins.length
       ? h`<div class="card scroll"><table>
@@ -28,5 +26,9 @@ function loginsView() {
 
 export default {
   hash: '#nhat-ky',
+  section: 'Quản lý truy cập',
+  title: 'Nhật ký đăng nhập',
+  needs: ['logins.view'],
+  about: 'nhật ký đăng nhập',
   view: loginsView,
 };

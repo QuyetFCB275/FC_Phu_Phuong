@@ -1,8 +1,9 @@
 # <Số>. <Tên tính năng>
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:46
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 15:17
 
-<!-- Lưu thành specs/<module>/NNN-<name>.md, tên file bằng tiếng Anh. -->
+<!-- Lưu thành specs/<module>/NNN-<name>.md, tên file bằng tiếng Anh.
+     Tính năng con của Quản lý truy cập: specs/access-management/<tên>/NNN-<name>.md. -->
 
 **Trạng thái:** Nháp
 
@@ -20,10 +21,14 @@
 
 ## Ai được dùng
 
-| STT | Việc | Khách | Chờ duyệt | Thành viên | Quản lý |
-|---|---|:---:|:---:|:---:|:---:|
-| 1 | Xem | | | | |
-| 2 | Thêm, sửa, xoá | | | | |
+<!-- Quyền lấy từ public/js/lib/permissions.js; quyền mới thì ghi thêm "(mới)".
+     Vai trò có sẵn: Khách, Thành viên, Thủ quỹ, Đội trưởng, Phụ trách ảnh. Quản lý luôn có mọi quyền nên không cần ghi. -->
+
+| STT | Việc | Quyền cần có | Vai trò mặc định được cấp |
+|---|---|---|---|
+| 1 | Xem | | |
+| 2 | Thêm, sửa | | |
+| 3 | Xoá | | |
 
 ## Xong khi
 

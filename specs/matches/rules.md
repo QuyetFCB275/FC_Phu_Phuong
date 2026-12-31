@@ -1,13 +1,17 @@
 # Kết quả: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 15:13
 
 Các trận đã đá và số liệu của từng người trong trận.
 
 ## Quyền
 
-- **Xem:** ai cũng xem được, kể cả khách.
-- **Thêm, sửa, xoá:** quản lý và người phụ trách Trận đấu và đội hình.
+Quyền gán theo vai trò. Ban đầu Khách và Thành viên chỉ được xem, Đội trưởng có đủ ba quyền, Quản lý luôn có mọi quyền.
+
+- **Xem** (`matches.view`): xem trận, đối thủ, ghi chú và số liệu từng người.
+- **Thêm, sửa** (`matches.edit`): không kèm quyền xoá.
+- **Xoá** (`matches.delete`): nút Xoá nằm trong màn hình sửa, nên trang Phân quyền tự cấp kèm quyền Thêm, sửa khi chọn Xoá.
+- Sửa trận vừa bị người khác xoá thì báo lỗi, không tạo lại trận.
 
 ## Trận đấu
 
@@ -28,5 +32,5 @@ Các trận đã đá và số liệu của từng người trong trận.
 
 Đây là hệ quả của cách làm hiện tại, chưa chắc là điều đội muốn.
 
-- Khách đọc được cả ghi chú của trận.
+- Vai trò Khách ban đầu có quyền xem, nên ai mở web cũng đọc được cả ghi chú của trận.
 - Chỉ lưu trận đã có tỉ số, chưa có lịch thi đấu sắp tới.
