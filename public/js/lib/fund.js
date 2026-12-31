@@ -14,7 +14,7 @@ export const monthsOf = ({ dues, transactions }, current) => {
 // Đã thu và đã chi chỉ tính trong tháng; còn lại thì cộng dồn từ đầu đến hết tháng đó.
 export function summary({ dues, duePlayers, transactions }, month = '') {
   const dueOf = new Map(dues.map((d) => [d.id, d]));
-  const entries = [...duePlayers.filter((x) => x.paid).map((x) => ({ ...dueOf.get(x.due_id), kind: 'in' })), ...transactions];
+  const entries = [...duePlayers.filter((x) => x.paid).map((x) => ({ date: dueOf.get(x.due_id).date, amount: x.paid_amount, kind: 'in' })), ...transactions];
   const total = (kind, keep) => sum(entries.filter((e) => e.kind === kind && (!month || keep(monthOf(e)))), (e) => e.amount);
   const inMonth = (m) => m === month;
   const untilMonth = (m) => m <= month;
@@ -37,10 +37,10 @@ export function debtsOf(players, payments) {
 }
 
 // Danh sách để thu tiền của một đợt: mọi người đang đá, thêm người đã nghỉ nhưng có trong đợt.
-// paid: 1 đã đóng, 0 chưa đóng, null là không nằm trong đợt. Chưa có đợt nào (due rỗng) thì ai cũng là chưa đóng.
+// amount là số tiền đã đóng. paid: 1 đã đóng, 0 chưa đóng, null là không nằm trong đợt. Chưa có đợt nào (due rỗng) thì ai cũng là chưa đóng.
 export function rosterOf({ players, duePlayers }, due, { player = '', paid = '' } = {}) {
-  const paidOf = new Map(duePlayers.filter((x) => x.due_id === due?.id).map((x) => [x.player_id, x.paid]));
-  return players.filter((p) => p.active || paidOf.has(p.id))
-    .map((p) => ({ p, paid: paidOf.get(p.id) ?? (due ? null : 0) }))
+  const entryOf = new Map(duePlayers.filter((x) => x.due_id === due?.id).map((x) => [x.player_id, x]));
+  return players.filter((p) => p.active || entryOf.has(p.id))
+    .map((p) => ({ p, paid: entryOf.get(p.id)?.paid ?? (due ? null : 0), amount: entryOf.get(p.id)?.paid_amount ?? 0 }))
     .filter((x) => (!player || x.p.id === player) && (!paid || String(x.paid) === paid));
 }

@@ -83,5 +83,6 @@ test('migration 0009 chuyển đúng vai trò và không làm mất dữ liệu'
   const res = await worker.fetch(new Request('https://fc.test/api/data', { headers: { Cookie: `session=${TOKEN}` } }), { DB: db });
   const d = await res.json();
   assert.deepEqual([d.user.id, d.user.player_id, d.dues.length, d.duePlayers.length, d.me], ['moi-viec', 'p1', 1, 2, [{ phone: '0900000000', bio: '', avatar: null }]]);
+  assert.deepEqual(d.duePlayers.map((x) => [x.player_id, x.paid, x.paid_amount]).sort(), [['p1', 1, 100000], ['p2', 0, 0]], 'migration 0012 điền tiền cho người đã đóng');
   assert.deepEqual(d.user.roles.map((r) => r.id).sort(), ['captain', 'member', 'photographer', 'treasurer']);
 });

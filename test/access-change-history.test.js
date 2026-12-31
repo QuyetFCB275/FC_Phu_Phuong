@@ -42,9 +42,9 @@ test('lịch sử: chụp đủ thông tin của từng loại mục', async () 
   });
 
   await ok('PUT', 'dues/d1', due());
-  await ok('PUT', 'dues/d1/players/p1', { paid: true });
+  await ok('PUT', 'dues/d1/players/p1', { amount: 50000 });
   [c] = await changes();
-  assert.deepEqual([c.what, c.before['Đã đóng'], c.after['Đã đóng'], c.after['Phải đóng']], ['đợt thu', [], ['Nam'], ['Hùng', 'Nam']]);
+  assert.deepEqual([c.what, c.before['Đã đóng'], c.after['Đã đóng'], c.after['Phải đóng']], ['đợt thu', [], ['Nam (50.000 đ)'], ['Hùng', 'Nam']]);
 });
 
 test('lịch sử: đội hình chỉ ghi khi đổi người', async () => {
@@ -70,7 +70,7 @@ test('lịch sử: lưu lỗi hoặc không đổi gì thì không ghi', async (
   await clear();
   assert.equal((await admin('PUT', 'matches/m1', match({ stats: [stat({ player_id: 'khong-co' })] }))).status, 409);
   assert.equal((await admin('DELETE', 'players/p1')).status, 409);
-  assert.equal((await admin('PUT', 'dues/khong-co/players/p1', { paid: true })).status, 404);
+  assert.equal((await admin('PUT', 'dues/khong-co/players/p1', { amount: 50000 })).status, 404);
   await ok('PUT', 'matches/m1', match());
   await ok('DELETE', 'events/khong-co');
   assert.equal((await changes()).length, 0);

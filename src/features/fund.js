@@ -1,15 +1,17 @@
-// Quỹ: đợt thu (dues), ai đã đóng (due_players), khoản chi và thu khác (transactions).
+// Quỹ: đợt thu (dues), ai đã đóng bao nhiêu (due_players), khoản chi và thu khác (transactions).
 import { crud } from '../lib/crud.js';
 import { nameList, record } from '../lib/history.js';
 import { HttpError } from '../lib/http.js';
-import { date, list, money, text } from '../lib/validate.js';
+import { date, int, list, money, text } from '../lib/validate.js';
 
-const duePlayers = (filter) =>
-  nameList(`SELECT p.name FROM due_players d JOIN players p ON p.id = d.player_id WHERE d.due_id = ?1 ${filter}`);
+const duePlayers = (filter, name = 'p.name') =>
+  nameList(`SELECT ${name} AS name FROM due_players d JOIN players p ON p.id = d.player_id WHERE d.due_id = ?1 ${filter}`);
+// Kèm số tiền, ví dụ 'An (50.000 đ)', để đổi số tiền cũng hiện trong lịch sử.
+const PAID_NAME = "p.name || ' (' || replace(printf('%,d', d.paid_amount), ',', '.') || ' đ)'";
 const DUE = {
   what: 'đợt thu',
   snapshot: `SELECT json_object('Đợt thu', title, 'Ngày', date, 'Số tiền mỗi người', amount,
-    'Phải đóng', ${duePlayers('')}, 'Đã đóng', ${duePlayers('AND d.paid = 1')}) FROM dues WHERE id = ?1`,
+    'Phải đóng', ${duePlayers('')}, 'Đã đóng', ${duePlayers('AND d.paid = 1', PAID_NAME)}) FROM dues WHERE id = ?1`,
 };
 const TRANSACTION = {
   what: 'khoản chi/thu',
@@ -45,18 +47,39 @@ function saveTransaction(db, id, b) {
   ];
 }
 
-async function setPaid(ctx) {
-  const { db, params } = ctx;
-  const { paid } = await ctx.json();
-  // Người chưa có trong đợt mà đã đóng thì thêm vào đợt. Bỏ đánh dấu thì không thêm, để không ai tự dưng bị ghi nợ.
-  const update = db.prepare(
-    `INSERT INTO due_players (due_id, player_id, paid) SELECT d.id, p.id, ?3 FROM dues d, players p
-     WHERE d.id = ?1 AND p.id = ?2
-       AND (?3 = 1 OR EXISTS (SELECT 1 FROM due_players WHERE due_id = ?1 AND player_id = ?2))
-     ON CONFLICT (due_id, player_id) DO UPDATE SET paid = ?3`,
-  ).bind(params.id, params.playerId, paid ? 1 : 0);
-  const results = await db.batch(record(ctx, { ...DUE, id: params.id }, [update]));
+// Người chưa có trong đợt mà đã đóng thì thêm vào đợt. Số tiền 0 thì không thêm, để không ai tự dưng bị ghi nợ.
+const savePayment = (db, dueId, playerId, amount) => db.prepare(
+  `INSERT INTO due_players (due_id, player_id, paid, paid_amount) SELECT d.id, p.id, ?3 > 0, ?3 FROM dues d, players p
+   WHERE d.id = ?1 AND p.id = ?2
+     AND (?3 > 0 OR EXISTS (SELECT 1 FROM due_players WHERE due_id = ?1 AND player_id = ?2))
+   ON CONFLICT (due_id, player_id) DO UPDATE SET paid = excluded.paid, paid_amount = excluded.paid_amount`,
+).bind(dueId, playerId, amount);
+const readAmount = async (ctx) => int((await ctx.json()).amount, 'Số tiền', 0, 1_000_000_000);
+
+async function pay(ctx, dueId, amount) {
+  const results = await ctx.db.batch(record(ctx, { ...DUE, id: dueId }, [savePayment(ctx.db, dueId, ctx.params.playerId, amount)]));
   if (!results[1].meta.changes) throw new HttpError(404, 'Không tìm thấy khoản đóng này');
+}
+
+// Ghi tiền theo tháng: tháng chưa có đợt thu thì tạo đợt cho cả đội rồi ghi luôn.
+async function payMonth(ctx) {
+  const { db, params: { month, playerId } } = ctx;
+  const firstDay = date(`${month}-01`);
+  const amount = await readAmount(ctx);
+  const due = await db.prepare('SELECT id FROM dues WHERE substr(date, 1, 7) = ? ORDER BY date DESC, rowid DESC').bind(month).first();
+  if (due) return pay(ctx, due.id, amount);
+
+  money(amount);
+  const { results } = await db.prepare('SELECT id FROM players WHERE active = 1 OR id = ?').bind(playerId).all();
+  const ids = results.map((p) => p.id);
+  if (!ids.includes(playerId)) throw new HttpError(404, 'Không tìm thấy cầu thủ này');
+  const last = await db.prepare('SELECT amount FROM dues WHERE date < ? ORDER BY date DESC, rowid DESC').bind(firstDay).first();
+  const id = crypto.randomUUID();
+  const title = `Quỹ tháng ${Number(month.slice(5))}/${month.slice(0, 4)}`;
+  await db.batch(record(ctx, { ...DUE, id }, [
+    ...saveDue(db, id, { date: firstDay, title, amount: last?.amount ?? amount, player_ids: ids }),
+    savePayment(db, id, playerId, amount),
+  ]));
 }
 
 export default {
@@ -68,6 +91,7 @@ export default {
   routes: [
     ...crud('dues', { module: 'fund', save: saveDue, ...DUE }),
     ...crud('transactions', { module: 'fund', save: saveTransaction, ...TRANSACTION }),
-    ['PUT', 'dues/:id/players/:playerId', 'fund.edit', setPaid],
+    ['PUT', 'dues/:id/players/:playerId', 'fund.edit', async (ctx) => pay(ctx, ctx.params.id, await readAmount(ctx))],
+    ['PUT', 'fund/:month/players/:playerId', 'fund.edit', payMonth],
   ],
 };

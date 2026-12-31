@@ -16,7 +16,8 @@ const ROUTES = {
   'xoá trận': ['DELETE', 'matches/:id', 'matches/khong-co'],
   'lưu đợt thu': ['PUT', 'dues/:id', 'dues/d9', due()],
   'xoá đợt thu': ['DELETE', 'dues/:id', 'dues/khong-co'],
-  'ghi đã đóng': ['PUT', 'dues/:id/players/:playerId', 'dues/d1/players/p1', { paid: true }],
+  'ghi đã đóng': ['PUT', 'dues/:id/players/:playerId', 'dues/d1/players/p1', { amount: 50000 }],
+  'ghi tiền theo tháng': ['PUT', 'fund/:month/players/:playerId', 'fund/2026-12/players/p1', { amount: 50000 }],
   'lưu chi thu': ['PUT', 'transactions/:id', 'transactions/t9', transaction],
   'xoá chi thu': ['DELETE', 'transactions/:id', 'transactions/khong-co'],
   'lưu sự kiện': ['PUT', 'events/:id', 'events/e9', event()],
@@ -47,7 +48,7 @@ const ME = 'sửa hồ sơ của mình'; // ai đã duyệt cũng gọi được
 const MY_PASSWORD = 'đổi mật khẩu của mình'; // ai được ME thì cũng được
 const AVATAR_WRITES = ['đổi ảnh đại diện', 'bỏ ảnh đại diện']; // ảnh của người khác
 const EVERYONE = ['xem ảnh đại diện']; // Khách có players.view nên ai cũng xem được
-const FUND_WRITES = ['lưu đợt thu', 'xoá đợt thu', 'ghi đã đóng', 'lưu chi thu', 'xoá chi thu'];
+const FUND_WRITES = ['lưu đợt thu', 'xoá đợt thu', 'ghi đã đóng', 'ghi tiền theo tháng', 'lưu chi thu', 'xoá chi thu'];
 const TEAM_WRITES = ['xếp đội hình', 'lưu trận', 'xoá trận'];
 const ALBUM_WRITES = ['lưu sự kiện', 'xoá sự kiện', 'tải ảnh lên', 'xoá ảnh'];
 
@@ -72,7 +73,7 @@ const SINGLE = {
   'matches.delete': [[ME, 'xoá trận'], OPEN],
   'stats.view': [[ME], OPEN],
   'fund.view': [[ME], [...OPEN, ...FUND]],
-  'fund.edit': [[ME, 'lưu đợt thu', 'ghi đã đóng', 'lưu chi thu'], OPEN],
+  'fund.edit': [[ME, 'lưu đợt thu', 'ghi đã đóng', 'ghi tiền theo tháng', 'lưu chi thu'], OPEN],
   'fund.delete': [[ME, 'xoá đợt thu', 'xoá chi thu'], OPEN],
   'alumni.view': [[ME, 'xem file ảnh'], [...OPEN, ...ALBUM]],
   'alumni.edit': [[ME, 'lưu sự kiện', 'tải ảnh lên'], OPEN],
