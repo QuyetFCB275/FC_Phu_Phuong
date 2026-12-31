@@ -36,7 +36,7 @@ test('đăng nhập Google: người mới chờ duyệt, được duyệt rồi
   await admin('PUT', 'dues/d1', due());
   const Cookie = await googleLogin(t, 'u1');
   let d = await data({ Cookie });
-  assert.deepEqual(d.user, { id: 'u1', name: 'Đỗ u1', email: 'u1@gmail.com', role: 'pending', player_id: null });
+  assert.deepEqual(d.user, { id: 'u1', name: 'Đỗ u1', email: 'u1@gmail.com', role: 'pending', player_id: null, areas: [] });
   assert.deepEqual([d.dues, d.duePlayers, d.users], [[], [], []]);
 
   assert.equal((await admin('PUT', 'users/u1', { role: 'sếp' })).status, 400);

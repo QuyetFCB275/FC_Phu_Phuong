@@ -1,13 +1,13 @@
 # Alumni: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:46
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
 
 Ảnh kỷ niệm của đội, mỗi sự kiện là một album.
 
 ## Quyền
 
 - **Xem:** thành viên và quản lý. Người ngoài có link của ảnh cũng không mở được.
-- **Tạo sự kiện, tải ảnh, xoá:** chỉ quản lý.
+- **Tạo sự kiện, tải ảnh, xoá:** quản lý và người phụ trách Ảnh.
 
 ## Sự kiện
 

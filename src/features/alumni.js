@@ -59,9 +59,9 @@ export default {
     photos: member && db.prepare('SELECT * FROM photos ORDER BY rowid'),
   }),
   routes: [
-    ...crud('events', { save: saveEvent, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
+    ...crud('events', { access: 'photos', save: saveEvent, conflict: 'Sự kiện vẫn còn ảnh nên chưa xoá được. Tải lại trang rồi thử lại.' }),
     ['GET', 'photos/:id/:size', 'member', readPhoto],
-    ['PUT', 'photos/:id', 'admin', savePhoto],
-    ['DELETE', 'photos/:id', 'admin', deletePhoto],
+    ['PUT', 'photos/:id', 'photos', savePhoto],
+    ['DELETE', 'photos/:id', 'photos', deletePhoto],
   ],
 };

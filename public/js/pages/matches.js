@@ -10,7 +10,7 @@ function namesWith(stats, field) {
 }
 function matchesView() {
   return h`<section>
-    <div class="head"><h2>Kết quả</h2>${data.admin && h`<button class="primary" data-act="edit" data-form="match">Thêm trận</button>`}</div>
+    <div class="head"><h2>Kết quả</h2>${data.can.team && h`<button class="primary" data-act="edit" data-form="match">Thêm trận</button>`}</div>
     ${data.matches.length
       ? h`<div class="card rows">${data.matches.map((m) => {
         const stats = data.stats.filter((s) => s.match_id === m.id);
@@ -21,7 +21,7 @@ function matchesView() {
           <div><div class="num score">${m.goals_for}–${m.goals_against}</div><span class="muted ${r > 0 ? 'win' : r < 0 && 'lose'}">${r > 0 ? 'Thắng' : r < 0 ? 'Thua' : 'Hoà'}</span></div>
           <div><h3>${m.opponent}</h3><p class="muted">${day(m.date)}${stats.length > 0 && `, ${stats.length} người ra sân`}</p>
             ${lines.map(([title, names]) => h`<p class="muted">${title}: ${names}</p>`)}${m.note && h`<p>${m.note}</p>`}</div>
-          ${data.admin && h`<button class="link" data-act="edit" data-form="match" data-id="${m.id}">Sửa</button>`}
+          ${data.can.team && h`<button class="link" data-act="edit" data-form="match" data-id="${m.id}">Sửa</button>`}
         </article>`;
       })}</div>`
       : h`<p class="card empty">Chưa có trận nào.</p>`}

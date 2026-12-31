@@ -1,13 +1,13 @@
 # Kết quả: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:46
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
 
 Các trận đã đá và số liệu của từng người trong trận.
 
 ## Quyền
 
 - **Xem:** ai cũng xem được, kể cả khách.
-- **Thêm, sửa, xoá:** chỉ quản lý.
+- **Thêm, sửa, xoá:** quản lý và người phụ trách Trận đấu và đội hình.
 
 ## Trận đấu
 

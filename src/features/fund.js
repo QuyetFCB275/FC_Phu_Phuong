@@ -45,8 +45,8 @@ export default {
     transactions: member && db.prepare('SELECT * FROM transactions ORDER BY date DESC, rowid DESC'),
   }),
   routes: [
-    ...crud('dues', { save: saveDue }),
-    ...crud('transactions', { save: saveTransaction }),
-    ['PUT', 'dues/:id/players/:playerId', 'admin', setPaid],
+    ...crud('dues', { access: 'fund', save: saveDue }),
+    ...crud('transactions', { access: 'fund', save: saveTransaction }),
+    ['PUT', 'dues/:id/players/:playerId', 'fund', setPaid],
   ],
 };

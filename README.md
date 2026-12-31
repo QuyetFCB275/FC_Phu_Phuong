@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:57
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 14:59
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -48,7 +48,8 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 - **Khách:** mở link nhưng chưa đăng nhập.
 - **Chờ duyệt:** đã đăng nhập, đang đợi quản lý duyệt.
 - **Thành viên:** đã được quản lý duyệt.
-- **Quản lý:** người cập nhật thông tin cho cả đội.
+- **Phụ trách:** thành viên được quản lý giao một hoặc nhiều việc: Quỹ, Trận đấu và đội hình, Ảnh. Ví dụ thủ quỹ chỉ cần được giao Quỹ.
+- **Quản lý:** người làm được mọi việc và phân công cho người khác.
 
 | STT | Việc | Khách | Chờ duyệt | Thành viên | Quản lý |
 |---|---|:---:|:---:|:---:|:---:|
@@ -57,17 +58,19 @@ Mở link từ Zalo hoặc Facebook mà không đăng nhập được thì hãy 
 | 3 | Xem quỹ | ❌ | ❌ | ✅ | ✅ |
 | 4 | Xem ảnh Alumni | ❌ | ❌ | ✅ | ✅ |
 | 5 | Xem số điện thoại của mọi cầu thủ | ❌ | ❌ | ❌ | ✅ |
-| 6 | Thêm, sửa, xoá cầu thủ, đội hình, trận đấu, quỹ | ❌ | ❌ | ❌ | ✅ |
-| 7 | Tạo sự kiện, tải ảnh lên, xoá ảnh | ❌ | ❌ | ❌ | ✅ |
-| 8 | Duyệt thành viên, đổi quyền, xoá tài khoản | ❌ | ❌ | ❌ | ✅ |
-| 9 | Xem nhật ký đăng nhập | ❌ | ❌ | ❌ | ✅ |
-| 10 | Xem mình còn nợ quỹ bao nhiêu, tự sửa số điện thoại của mình | ❌ | ❌ | ✅ | ✅ |
+| 6 | Xem mình còn nợ quỹ bao nhiêu, tự sửa số điện thoại của mình | ❌ | ❌ | ✅ | ✅ |
+| 7 | Cập nhật quỹ | ❌ | ❌ | Phụ trách Quỹ | ✅ |
+| 8 | Cập nhật trận đấu, xếp đội hình | ❌ | ❌ | Phụ trách Trận đấu và đội hình | ✅ |
+| 9 | Tạo sự kiện, tải ảnh lên, xoá ảnh | ❌ | ❌ | Phụ trách Ảnh | ✅ |
+| 10 | Thêm, sửa, xoá cầu thủ | ❌ | ❌ | ❌ | ✅ |
+| 11 | Duyệt thành viên, đổi quyền, giao việc, xoá tài khoản | ❌ | ❌ | ❌ | ✅ |
+| 12 | Xem nhật ký đăng nhập | ❌ | ❌ | ❌ | ✅ |
 
-Việc số 10 cần quản lý gắn tài khoản của bạn với tên cầu thủ trước.
+Việc số 6 cần quản lý gắn tài khoản của bạn với tên cầu thủ trước.
 
-## Dành cho quản lý
+## Dành cho quản lý và người phụ trách
 
-Đăng nhập xong, bạn sẽ thấy thêm các nút để cập nhật ngay trên từng trang.
+Đăng nhập xong, bạn sẽ thấy thêm các nút để cập nhật ngay trên từng trang. Người phụ trách chỉ thấy nút của việc mình được giao.
 
 - **Cầu thủ:** thêm người mới, sửa thông tin, chuyển sang "Đã nghỉ" khi ai đó không đá nữa.
 - **Xếp đội hình:** chạm tên để cho vào hoặc ra sân, kéo số áo để đổi vị trí. Dùng được cho sân 5, sân 7 và sân 11.
@@ -76,6 +79,7 @@ Việc số 10 cần quản lý gắn tài khoản của bạn với tên cầu 
 - **Chi và thu khác:** ghi tiền sân, nước, áo, hoặc tiền tài trợ, tiền thưởng. Số dư tự tính lại.
 - **Ảnh:** tạo sự kiện rồi chọn nhiều ảnh tải lên cùng lúc.
 - **Thành viên:** bấm **Tài khoản**, chọn **Thành viên** để duyệt người mới và chọn họ là cầu thủ nào. Chỉ duyệt người bạn nhận ra.
+- **Giao việc:** cũng ở trang **Thành viên**, bấm **Sửa** rồi chọn việc người đó phụ trách.
 - **Nhật ký đăng nhập:** bấm **Tài khoản**, chọn **Nhật ký đăng nhập** để xem ai đã đăng nhập, lúc nào và bằng thiết bị gì.
 
 ## Thông tin của bạn

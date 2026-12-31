@@ -41,5 +41,5 @@ export default {
     matches: db.prepare('SELECT * FROM matches ORDER BY date DESC, rowid DESC'),
     stats: db.prepare('SELECT * FROM match_stats'),
   }),
-  routes: crud('matches', { save: saveMatch }),
+  routes: crud('matches', { access: 'team', save: saveMatch }),
 };

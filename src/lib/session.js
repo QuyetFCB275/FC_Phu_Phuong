@@ -13,10 +13,11 @@ export async function currentUser(request, env) {
   const signed = session.match(/^(\d+)\.([0-9a-f]{64})$/);
   if (signed) {
     const valid = env.ADMIN_PASSWORD && Number(signed[1]) > now() && (await verify(env.ADMIN_PASSWORD, signed[1], signed[2]));
-    return valid ? { name: 'Quản lý', email: '', role: 'admin' } : null;
+    return valid ? { name: 'Quản lý', email: '', role: 'admin', areas: [] } : null;
   }
   if (!/^[0-9a-f]{64}$/.test(session)) return null;
-  return env.DB.prepare(
-    'SELECT u.id, u.name, u.email, u.role, u.player_id FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires > ?',
+  const user = await env.DB.prepare(
+    'SELECT u.id, u.name, u.email, u.role, u.player_id, u.areas FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires > ?',
   ).bind(await hashToken(session), now()).first();
+  return user && { ...user, areas: JSON.parse(user.areas) };
 }

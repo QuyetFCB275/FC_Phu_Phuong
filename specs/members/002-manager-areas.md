@@ -1,8 +1,8 @@
 # 002. Chia quyền theo việc
 
-> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:54
+> Created: 2026-12-31 14:54 · Updated: 2026-12-31 14:59
 
-**Trạng thái:** Sẵn sàng
+**Trạng thái:** Xong
 
 ## Mục tiêu
 
@@ -27,10 +27,10 @@ Người giữ quỹ, người nhập trận đấu và người đăng ảnh l�
 
 ## Xong khi
 
-- [ ] Người phụ trách một việc ghi được việc đó và không ghi được các việc khác.
-- [ ] Người phụ trách không xem được số điện thoại, danh sách tài khoản và nhật ký.
-- [ ] Người bị chuyển về chờ duyệt thì mất luôn việc phụ trách.
-- [ ] Trên giao diện chỉ hiện nút của việc mình phụ trách.
+- [x] Người phụ trách một việc ghi được việc đó và không ghi được các việc khác.
+- [x] Người phụ trách không xem được số điện thoại, danh sách tài khoản và nhật ký.
+- [x] Người bị chuyển về chờ duyệt thì mất luôn việc phụ trách.
+- [x] Trên giao diện chỉ hiện nút của việc mình phụ trách.
 
 ## Không làm
 

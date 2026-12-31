@@ -9,7 +9,7 @@ const START_Y = { '': 47, GK: 91, DF: 71, MF: 47, FW: 20 };
 let draft = null; // đội hình đang sửa, chưa lưu
 
 function squadView() {
-  if (!data.admin) draft = null;
+  if (!data.can.team) draft = null;
   const spots = draft ?? data.lineup;
   const active = data.players.filter((p) => p.active);
   const resting = data.players.filter((p) => !p.active);
@@ -29,7 +29,7 @@ function squadView() {
         ? h`<p class="muted">Chạm tên để cho vào hoặc ra sân, kéo số áo để đổi vị trí.</p>
           <div class="chips">${active.map((p) => h`<button class="chip" data-act="toggle-spot" data-id="${p.id}" aria-pressed="${spots.some((s) => s.player_id === p.id)}">${label(p)}</button>`)}</div>
           <div class="actions"><button class="primary" data-act="save-lineup">Lưu đội hình</button><button data-act="cancel-lineup">Huỷ</button></div>`
-        : data.admin && active.length > 0 && h`<div><button data-act="edit-lineup">Xếp đội hình</button></div>`}
+        : data.can.team && active.length > 0 && h`<div><button data-act="edit-lineup">Xếp đội hình</button></div>`}
     </section>
     <section>
       <div class="head"><h2>Cầu thủ</h2>${data.admin && h`<button class="primary" data-act="edit" data-form="player">Thêm cầu thủ</button>`}</div>

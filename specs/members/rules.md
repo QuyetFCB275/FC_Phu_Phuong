@@ -1,12 +1,12 @@
 # Thành viên và phân quyền: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:57
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 14:59
 
 Tài khoản Google đã đăng nhập vào web và quyền của từng người.
 
 ## Quyền
 
-- **Xem danh sách, duyệt, đổi quyền, gắn với cầu thủ, xoá:** chỉ quản lý.
+- **Xem danh sách, duyệt, đổi quyền, gắn với cầu thủ, giao việc, xoá:** chỉ quản lý.
 - **Tự sửa số điện thoại của mình:** thành viên và quản lý đã được gắn với cầu thủ.
 
 ## Các mức quyền
@@ -31,6 +31,13 @@ Tài khoản Google đã đăng nhập vào web và quyền của từng ngườ
 - Mỗi cầu thủ chỉ gắn với một tài khoản.
 - Xoá cầu thủ thì tài khoản vẫn còn, chỉ mất liên kết.
 - Người đã gắn thấy phần quỹ mình còn nợ ở đầu trang Quỹ.
+
+## Người phụ trách
+
+- Quản lý giao cho thành viên một hoặc nhiều việc: **Quỹ**, **Trận đấu và đội hình**, **Ảnh**.
+- Người phụ trách thêm, sửa, xoá được mọi thứ trong việc của mình, không làm được việc khác.
+- Thêm, sửa, xoá cầu thủ, xem mọi số điện thoại, quản lý tài khoản và xem nhật ký vẫn chỉ quản lý làm được.
+- Chuyển thành quản lý hoặc về chờ duyệt thì các việc đã giao bị bỏ.
 
 ## Điểm cần biết
 

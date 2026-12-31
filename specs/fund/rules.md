@@ -7,7 +7,7 @@ Các đợt thu, ai đã đóng, khoản chi và khoản thu khác.
 ## Quyền
 
 - **Xem:** thành viên và quản lý.
-- **Thêm, sửa, xoá, đánh dấu đã đóng:** chỉ quản lý.
+- **Thêm, sửa, xoá, đánh dấu đã đóng:** quản lý và người phụ trách Quỹ.
 
 ## Đợt thu
 

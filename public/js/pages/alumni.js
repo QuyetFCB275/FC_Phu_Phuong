@@ -14,7 +14,7 @@ function alumniView(id) {
   const event = data.events.find((e) => e.id === id);
   if (event) return albumView(event);
   return h`<section>
-    <div class="head"><h2>Alumni</h2>${data.admin && h`<button class="primary" data-act="edit" data-form="event">Thêm sự kiện</button>`}</div>
+    <div class="head"><h2>Alumni</h2>${data.can.photos && h`<button class="primary" data-act="edit" data-form="event">Thêm sự kiện</button>`}</div>
     ${data.events.length
       ? h`<div class="albums">${data.events.map((e) => {
         const photos = photosOf(e.id);
@@ -22,7 +22,7 @@ function alumniView(id) {
           <div class="cover">${photos.length ? h`<img src="${photoUrl(photos[0].id, 'thumb')}" alt="" loading="lazy">` : 'Chưa có ảnh'}</div>
           <div><h3>${e.title}</h3><p class="muted">${day(e.date)}, ${photos.length} ảnh</p></div></a>`;
       })}</div>`
-      : h`<p class="card empty">Chưa có sự kiện nào.${data.admin && ' Thêm liên hoan, sinh nhật đội… rồi tải ảnh lên.'}</p>`}
+      : h`<p class="card empty">Chưa có sự kiện nào.${data.can.photos && ' Thêm liên hoan, sinh nhật đội… rồi tải ảnh lên.'}</p>`}
   </section>`;
 }
 function albumView(e) {
@@ -30,7 +30,7 @@ function albumView(e) {
   return h`<section>
     <div><a href="#alumni">← Tất cả sự kiện</a></div>
     <div class="head"><div><h2>${e.title}</h2><p class="muted">${day(e.date)}, ${photos.length} ảnh</p></div>
-      ${data.admin && h`<div class="actions"><button data-act="edit" data-form="event" data-id="${e.id}">Sửa sự kiện</button>
+      ${data.can.photos && h`<div class="actions"><button data-act="edit" data-form="event" data-id="${e.id}">Sửa sự kiện</button>
         <button class="primary" data-act="pick-photos" ${uploading ? 'disabled' : ''}>${uploading ? 'Đang tải ảnh…' : 'Tải ảnh lên'}</button>
         <input type="file" accept="image/*" multiple hidden data-event="${e.id}"></div>`}</div>
     ${e.description && h`<p>${e.description}</p>`}
@@ -86,7 +86,7 @@ function openPhoto(id) {
   const go = (step, title, text) => h`<button data-act="open-photo" data-step="${step}" data-id="${photos[i + step]?.id}" aria-label="${title}" ${photos[i + step] ? '' : 'disabled'}>${text}</button>`;
   viewer.innerHTML = render(h`<img src="${photoUrl(id, 'full')}" alt="Ảnh ${i + 1} trên ${photos.length}">
     <div class="tools">${go(-1, 'Ảnh trước', '←')}<span>${i + 1}/${photos.length}</span>${go(1, 'Ảnh sau', '→')}
-    ${data.admin && h`<button data-act="delete-photo" data-id="${id}">Xoá ảnh</button>`}<button data-act="close-photo">Đóng</button></div>`);
+    ${data.can.photos && h`<button data-act="delete-photo" data-id="${id}">Xoá ảnh</button>`}<button data-act="close-photo">Đóng</button></div>`);
   if (!viewer.open) viewer.showModal();
 }
 viewer.addEventListener('keydown', (e) => {

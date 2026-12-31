@@ -55,6 +55,6 @@ export default {
       save: savePlayer,
       conflict: 'Cầu thủ đã có trong trận đấu hoặc đợt thu nên không xoá được. Hãy chuyển sang "Đã nghỉ".',
     }),
-    ['PUT', 'lineup', 'admin', async ({ db, json }) => { await db.batch(saveLineup(db, await json())); }],
+    ['PUT', 'lineup', 'team', async ({ db, json }) => { await db.batch(saveLineup(db, await json())); }],
   ],
 };

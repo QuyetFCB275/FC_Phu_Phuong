@@ -1,7 +1,8 @@
 // Tài khoản Google của thành viên và quyền của họ.
+import { AREAS } from '../lib/areas.js';
 import { now } from '../lib/crypto.js';
 import { HttpError } from '../lib/http.js';
-import { text } from '../lib/validate.js';
+import { list, text } from '../lib/validate.js';
 
 const ROLES = ['pending', 'member', 'admin'];
 
@@ -12,10 +13,13 @@ export async function touchLastSeen(db, user) {
 }
 
 async function saveUser({ db, params, json }) {
-  const { role, player_id: playerId } = await json();
+  const { role, player_id: playerId, areas = [] } = await json();
   if (!ROLES.includes(role)) throw new HttpError(400, 'Quyền không hợp lệ');
+  if (list(areas, 'Việc phụ trách').some((a) => !AREAS.includes(a))) throw new HttpError(400, 'Việc phụ trách không hợp lệ');
+  // Chỉ thành viên mới cần giao việc: quản lý làm được mọi việc, người chờ duyệt thì không được làm gì.
+  const duties = JSON.stringify(role === 'member' ? AREAS.filter((a) => areas.includes(a)) : []);
   const player = playerId ? text(playerId, 'cầu thủ', 36) : null;
-  const { meta } = await db.prepare('UPDATE users SET role = ?, player_id = ? WHERE id = ?').bind(role, player, params.id).run().catch((e) => {
+  const { meta } = await db.prepare('UPDATE users SET role = ?, player_id = ?, areas = ? WHERE id = ?').bind(role, player, duties, params.id).run().catch((e) => {
     throw /UNIQUE/.test(e.message) ? new HttpError(409, 'Cầu thủ này đã gắn với tài khoản khác') : e;
   });
   if (!meta.changes) throw new HttpError(404, 'Không tìm thấy tài khoản này');

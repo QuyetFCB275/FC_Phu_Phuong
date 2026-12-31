@@ -33,30 +33,30 @@ function fundView() {
     ${debts.length > 0 && h`<section><h2>Ai chưa đóng</h2><div class="card rows debts">
       ${debts.map((d) => h`<div><span>${d.p.name} <span class="muted">${d.count} đợt</span></span><b>${vnd(d.total)}</b></div>`)}</div></section>`}
     <section>
-      <div class="head"><h2>Đợt thu</h2>${data.admin && data.players.some((p) => p.active) && h`<button class="primary" data-act="edit" data-form="due">Tạo đợt thu</button>`}</div>
+      <div class="head"><h2>Đợt thu</h2>${data.can.fund && data.players.some((p) => p.active) && h`<button class="primary" data-act="edit" data-form="due">Tạo đợt thu</button>`}</div>
       ${data.dues.length
         ? h`<div class="card rows">${data.dues.map((d) => {
           const members = data.duePlayers.filter((x) => x.due_id === d.id);
           return h`<details class="due" data-due="${d.id}" ${openDues.has(d.id) ? 'open' : ''}>
             <summary><h3>${d.title}</h3><span>${members.filter((x) => x.paid).length}/${members.length} đã đóng</span></summary>
-            <div class="body"><p class="muted">${day(d.date)}, mỗi người ${vnd(d.amount)}.${data.admin && ' Chạm tên để đánh dấu đã đóng.'}</p>
+            <div class="body"><p class="muted">${day(d.date)}, mỗi người ${vnd(d.amount)}.${data.can.fund && ' Chạm tên để đánh dấu đã đóng.'}</p>
               <div class="chips">${data.players.filter((p) => members.some((x) => x.player_id === p.id)).map((p) => {
                 const paid = members.find((x) => x.player_id === p.id).paid;
-                return h`<button class="chip ${paid && 'paid'}" data-act="pay" data-due="${d.id}" data-id="${p.id}" data-paid="${paid}" ${data.admin ? '' : 'disabled'}>${paid ? '✓ ' : ''}${p.name}</button>`;
+                return h`<button class="chip ${paid && 'paid'}" data-act="pay" data-due="${d.id}" data-id="${p.id}" data-paid="${paid}" ${data.can.fund ? '' : 'disabled'}>${paid ? '✓ ' : ''}${p.name}</button>`;
               })}</div>
-              ${data.admin && h`<div><button data-act="edit" data-form="due" data-id="${d.id}">Sửa đợt thu</button></div>`}</div>
+              ${data.can.fund && h`<div><button data-act="edit" data-form="due" data-id="${d.id}">Sửa đợt thu</button></div>`}</div>
           </details>`;
         })}</div>`
         : h`<p class="card empty">Chưa có đợt thu nào.</p>`}
     </section>
     <section>
-      <div class="head"><h2>Chi và thu khác</h2>${data.admin && h`<button class="primary" data-act="edit" data-form="transaction">Ghi khoản chi/thu</button>`}</div>
+      <div class="head"><h2>Chi và thu khác</h2>${data.can.fund && h`<button class="primary" data-act="edit" data-form="transaction">Ghi khoản chi/thu</button>`}</div>
       ${data.transactions.length
         ? h`<div class="card scroll"><table>
-          <tr><th class="r">STT</th><th>Ngày</th><th>Nội dung</th><th class="r">Số tiền</th>${data.admin && h`<th></th>`}</tr>
+          <tr><th class="r">STT</th><th>Ngày</th><th>Nội dung</th><th class="r">Số tiền</th>${data.can.fund && h`<th></th>`}</tr>
           ${data.transactions.map((t, i) => h`<tr><td class="r">${i + 1}</td><td>${day(t.date)}</td><td>${t.description}</td>
             <td class="r ${t.kind === 'in' ? 'win' : 'lose'}">${t.kind === 'in' ? '+' : '−'}${vnd(t.amount)}</td>
-            ${data.admin && h`<td class="r"><button class="link" data-act="edit" data-form="transaction" data-id="${t.id}">Sửa</button></td>`}</tr>`)}
+            ${data.can.fund && h`<td class="r"><button class="link" data-act="edit" data-form="transaction" data-id="${t.id}">Sửa</button></td>`}</tr>`)}
         </table></div>`
         : h`<p class="card empty">Chưa ghi khoản nào.</p>`}
     </section>`;

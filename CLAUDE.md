@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:57
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 14:59
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -52,7 +52,7 @@ Phần dùng chung ở `src/lib/` và `public/js/lib/`. Xem trước khi viết 
 
 ## Quy ước bắt buộc
 
-- **Phân quyền ở server:** mỗi route khai báo `public`, `member` hoặc `admin`. Dữ liệu nhạy cảm phải bị chặn trong `read()`, ẩn trên giao diện là chưa đủ.
+- **Phân quyền ở server:** mỗi route khai báo `public`, `member`, `admin` hoặc tên một việc phụ trách trong `src/lib/areas.js` (`fund`, `team`, `photos`). Giao diện hiện nút theo `data.can.<việc>`. Dữ liệu nhạy cảm phải bị chặn trong `read()`, ẩn trên giao diện là chưa đủ.
 - **Chống chèn mã:** mọi HTML viết bằng template `h` trong `public/js/lib/html.js`. Không nối chuỗi vào `innerHTML`.
 - **SQL:** luôn dùng `bind()`, không ghép giá trị vào câu lệnh.
 - **Nhiều câu lệnh ghi:** chạy chung trong `db.batch()` để hỏng thì không lưu nửa chừng.
