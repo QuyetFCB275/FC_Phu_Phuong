@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 17:07
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 17:12
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -40,7 +40,7 @@ Hãy dùng một cách đăng nhập duy nhất, vì Google và số điện tho
 ### Quỹ
 
 - Bạn còn nợ bao nhiêu và chưa đóng đợt nào, hiện ngay đầu trang.
-- **Xem từng tháng:** bấm vào tháng để xem tháng đó đã thu, đã chi bao nhiêu và quỹ còn lại bao nhiêu. Bấm **Mọi tháng** để xem tất cả.
+- **Xem từng tháng:** chọn tháng để xem tháng đó đã thu, đã chi bao nhiêu và quỹ còn lại bao nhiêu. Chọn **Mọi tháng** để xem tất cả.
 - Ai đã đóng thì tên màu xanh có dấu ✓, ai chưa đóng thì tên hiện mờ. Bên dưới có danh sách ai còn thiếu bao nhiêu.
 - **Lọc cho nhanh:** chỉ xem người đã đóng, chỉ xem người chưa đóng, hoặc chọn tên một người.
 - Tiền đã chi vào việc gì, ví dụ tiền sân, nước, áo.

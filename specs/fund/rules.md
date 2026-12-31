@@ -1,6 +1,6 @@
 # Quỹ: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 17:07
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 17:12
 
 Các đợt thu, ai đã đóng, khoản chi và khoản thu khác.
 
@@ -30,13 +30,14 @@ Mỗi vai trò được bật riêng từng quyền ở trang Phân quyền:
 ## Xem theo tháng
 
 - Khoản nào thuộc tháng nào là theo **ngày của đợt thu** hoặc ngày của khoản chi/thu, không theo ngày từng người đóng.
-- Mở trang là thấy tháng này. Hàng tháng gồm **Mọi tháng**, tháng này và mọi tháng có đợt thu hoặc khoản chi/thu, mới nhất đứng đầu.
+- Mở trang là thấy tháng này. Ô chọn tháng gồm **Mọi tháng**, tháng này và mọi tháng có đợt thu hoặc khoản chi/thu, mới nhất đứng đầu.
 - Đang xem tháng khác thì đợt thu và khoản chi/thu mới mặc định vào ngày 1 của tháng đó. Lưu xong thì chuyển sang tháng của mục vừa lưu.
 - Tên người chưa đóng hiện mờ, người đã đóng màu xanh có dấu ✓.
 
 ## Bộ lọc
 
-- Ba bộ lọc dùng cùng lúc được: tháng, người, tình trạng (tất cả, đã đóng, chưa đóng).
+- Ba ô chọn nằm chung một hàng, kể cả trên điện thoại, và dùng cùng lúc được: tháng, thành viên, tình trạng (tất cả, đã đóng, chưa đóng).
+- Ba ô tổng nằm chung một hàng ngay dưới bộ lọc.
 - Lọc theo người và tình trạng chỉ đổi phần **Đóng quỹ** và **Ai chưa đóng**. Ba ô tổng và bảng chi/thu chỉ đổi theo tháng.
 - Chọn một người thì hiện thêm người đó đã đóng và còn nợ bao nhiêu trong tháng đang xem.
 - Bộ lọc giữ nguyên khi chuyển trang, và trở về tháng này khi tải lại web.

@@ -10,9 +10,14 @@ const thisMonth = () => today().slice(0, 7);
 const filter = { month: thisMonth(), player: '', paid: '' };
 const STATUSES = [['', 'Tất cả'], ['1', 'Đã đóng'], ['0', 'Chưa đóng']];
 
-function monthTabs() {
-  const tab = (value, title) => h`<button data-act="fund-filter" data-key="month" data-value="${value}" aria-pressed="${filter.month === value}">${title}</button>`;
-  return h`<div class="months" role="group" aria-label="Chọn tháng">${tab('', 'Mọi tháng')}${monthsOf(data, thisMonth()).map((m) => tab(m, m === thisMonth() ? 'Tháng này' : `T${Number(m.slice(5))}/${m.slice(0, 4)}`))}</div>`;
+// Ba bộ lọc nằm chung một hàng.
+function filterBar() {
+  const months = monthsOf(data, thisMonth()).map((m) => [m, m === thisMonth() ? 'Tháng này' : `T${Number(m.slice(5))}/${m.slice(0, 4)}`]);
+  const select = (key, title, options) => h`<label>${title}<select data-filter="${key}">${options.map(([value, text]) => option(value, text, filter[key]))}</select></label>`;
+  return h`<div class="filters">
+    ${select('month', 'Tháng', [['', 'Mọi tháng'], ...months])}
+    ${select('player', 'Thành viên', [['', 'Mọi người'], ...data.players.map((p) => [p.id, label(p)])])}
+    ${select('paid', 'Tình trạng', STATUSES)}</div>`;
 }
 
 function dueCard(due, payments, canEdit) {
@@ -46,16 +51,14 @@ function fundView() {
       ? h`<div><b>Bạn còn nợ</b><b class="lose">${vnd(sum(mine, (d) => d.amount))}</b></div>${mine.map((d) => h`<div><span>${d.title} <span class="muted">${day(d.date)}</span></span><span>${vnd(d.amount)}</span></div>`)}`
       : h`<div><span>Bạn đã đóng đủ các đợt thu.</span></div>`}</div></section>`}
     <section><h2>Quỹ đội${when}</h2>
-    ${monthTabs()}
-    <div class="card figures totals">
-      <div><span class="num">${vnd(total.income)}</span>Đã thu${month && ' trong tháng'}</div>
-      <div><span class="num">${vnd(total.spent)}</span>Đã chi${month && ' trong tháng'}</div>
-      <div><span class="num ${total.balance < 0 && 'lose'}">${vnd(total.balance)}</span>Còn lại${month && ', gồm cả các tháng trước'}</div>
-    </div></section>
+    ${filterBar()}
+    <div class="card scroll figures totals">
+      <div><span class="num">${vnd(total.income)}</span>Đã thu</div>
+      <div><span class="num">${vnd(total.spent)}</span>Đã chi</div>
+      <div><span class="num ${total.balance < 0 && 'lose'}">${vnd(total.balance)}</span>Còn lại</div>
+    </div>${month && h`<p class="muted">Còn lại gồm cả tiền dư các tháng trước.</p>`}</section>
     <section>
       <div class="head"><h2>Đóng quỹ${when}</h2>${canEdit && data.players.some((p) => p.active) && h`<button class="primary" data-act="edit" data-form="due">Tạo đợt thu</button>`}</div>
-      <div class="filters"><div class="chips" role="group" aria-label="Lọc theo tình trạng">${STATUSES.map(([value, title]) => h`<button class="chip" data-act="fund-filter" data-key="paid" data-value="${value}" aria-pressed="${paid === value}">${title} (${inScope.filter((x) => !value || String(x.paid) === value).length})</button>`)}</div>
-        <select name="fund-player" aria-label="Lọc theo người">${option('', 'Mọi người', player)}${data.players.map((p) => option(p.id, label(p), player))}</select></div>
       ${player && inScope.length > 0 && h`<p><b>${playerOf(player).name}</b>: đã đóng ${amount(1)}, còn nợ ${amount(0)}.</p>`}
       ${dues.length
         ? h`${canEdit && h`<p class="muted">Tên mờ là chưa đóng. Chạm tên để đánh dấu đã đóng, chạm lần nữa để bỏ.</p>`}<div class="card rows">${dues.map((d) => dueCard(d, payments, canEdit))}</div>`
@@ -76,18 +79,12 @@ function fundView() {
     </section>`;
 }
 
-// Vẽ lại làm hàng tháng cuộn về đầu, nên kéo tháng đang chọn vào tầm nhìn.
-function showMonth() {
-  const row = $('.months');
-  if (!row) return; // đã chuyển sang trang khác trong lúc chờ lưu
-  const current = $('[aria-pressed=true]', row);
-  row.scrollLeft = current.offsetLeft - (row.clientWidth - current.clientWidth) / 2;
-}
 $('#view').addEventListener('change', (e) => {
-  if (e.target.name !== 'fund-player') return;
-  filter.player = e.target.value;
+  const key = e.target.dataset.filter;
+  if (!key) return;
+  filter[key] = e.target.value;
   show();
-  showMonth();
+  $(`[data-filter=${key}]`).focus();
 });
 
 // Đang xem tháng khác thì mục mới mặc định vào ngày 1 của tháng đó.
@@ -129,16 +126,10 @@ export default {
     },
   },
   actions: {
-    'fund-filter': (el) => {
-      filter[el.dataset.key] = el.dataset.value;
-      show();
-      showMonth();
-    },
     pay: async (el) => {
       el.disabled = true;
       await api('PUT', `dues/${el.dataset.due}/players/${el.dataset.id}`, { paid: el.dataset.paid === '0' });
       await reload();
-      showMonth();
     },
   },
 };

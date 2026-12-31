@@ -95,24 +95,27 @@ tr.off { color: var(--muted); }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 .figures div { padding: 14px 16px; }
 .figures .num { display: block; font-size: 30px; line-height: 1.15; white-space: nowrap; }
-/* Tiền dài hơn số trận, nên trên điện thoại mỗi ô tổng nằm trên một dòng. */
+/* Ba ô tổng luôn chung một hàng, chữ nhỏ lại trên điện thoại. */
+.figures.totals { grid-template-columns: repeat(3, auto); }
 @media (max-width: 500px) {
-  .figures.totals { grid-template-columns: 1fr; }
-  .totals div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; }
-  .totals div + div { border-top: 1px solid var(--line); }
-  .totals .num { font-size: 26px; }
+  .totals div { padding: 12px 5px 12px 8px; font-size: 14px; }
+  .totals .num { font-size: clamp(15px, 4.8vw, 24px); }
 }
 
 .due { display: grid; gap: 12px; padding: 14px 16px 16px; }
 .chip.paid { background: #dcfce7; border-color: #86efac; color: #14532d; }
 button.chip:disabled { opacity: 1; }
 .chip.unpaid, button.chip.unpaid:disabled { opacity: .5; }
-.months { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
-@media (min-width: 721px) { .months { flex-wrap: wrap; } }
-.months button { flex: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); }
-.months [aria-pressed=true] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
-.filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; }
-.filters select { width: auto; max-width: 100%; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* Mũi tên mặc định của trình duyệt quá rộng, che mất chữ khi ba ô chung một hàng trên điện thoại. */
+@media (max-width: 500px) {
+  .filters { gap: 6px; }
+  .filters select {
+    appearance: none; padding: 6px 15px 6px 5px;
+    background: linear-gradient(45deg, #0000 50%, var(--muted) 50%) right 8px center / 5px 5px no-repeat,
+      linear-gradient(-45deg, #0000 50%, var(--muted) 50%) right 3px center / 5px 5px no-repeat, #fff;
+  }
+}
 .debts { display: grid; }
 .debts b { white-space: nowrap; }
 .debts > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; }

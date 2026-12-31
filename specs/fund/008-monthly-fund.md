@@ -1,6 +1,6 @@
 # 008. Quỹ theo tháng
 
-> Created: 2026-12-31 17:07 · Updated: 2026-12-31 17:07
+> Created: 2026-12-31 17:07 · Updated: 2026-12-31 17:12
 
 **Trạng thái:** Xong
 
@@ -10,9 +10,9 @@ Xem được quỹ của từng tháng và biết ngay ai chưa đóng.
 
 ## Hoạt động thế nào
 
-- **Theo tháng:** hàng tháng ở đầu trang, mở ra là tháng này. Tên người chưa đóng hiện mờ.
-- **Bộ lọc:** theo tháng, theo người, theo đã đóng hay chưa đóng. Dùng cùng lúc được.
-- **Ba ô tổng:** đã thu, đã chi và còn lại. Còn lại gồm cả tiền dư các tháng trước.
+- **Theo tháng:** mở trang ra là tháng này. Tên người chưa đóng hiện mờ.
+- **Bộ lọc:** ba ô chọn chung một hàng: tháng, thành viên, tình trạng. Dùng cùng lúc được.
+- **Ba ô tổng:** đã thu, đã chi và còn lại, chung một hàng. Còn lại gồm cả tiền dư các tháng trước.
 
 Quy tắc chi tiết nằm ở `rules.md`.
 
@@ -27,6 +27,7 @@ Quyền giữ như cũ: `fund.view` để xem và lọc, `fund.edit` để tạo
 - [x] Kết hợp được ba bộ lọc.
 - [x] Đã thu và đã chi tính trong tháng, còn lại cộng dồn từ các tháng trước.
 - [x] Chỉ có quyền xem thì không thấy nút sửa và không chạm tên để đổi được.
+- [x] Bộ lọc chung một hàng, ba ô tổng chung một hàng, kể cả trên điện thoại.
 - [x] Trang không tràn ngang ở bề rộng 360 px.
 
 ## Không làm
