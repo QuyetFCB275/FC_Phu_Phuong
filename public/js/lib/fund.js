@@ -5,9 +5,11 @@ import { sum } from './format.js';
 export const monthOf = (item) => item.date.slice(0, 7);
 export const monthName = (month) => `tháng ${Number(month.slice(5))}/${month.slice(0, 4)}`;
 
-// Các tháng có phát sinh và tháng hiện tại, mới nhất đứng đầu.
-export const monthsOf = ({ dues, transactions }, current) =>
-  [...new Set([current, ...[...dues, ...transactions].map(monthOf)])].sort().reverse();
+// Đủ 12 tháng trong năm của tháng current, thêm tháng ngoài năm đó nếu có phát sinh. Xếp từ cũ đến mới.
+export const monthsOf = ({ dues, transactions }, current) => {
+  const year = Array.from({ length: 12 }, (_, i) => `${current.slice(0, 4)}-${String(i + 1).padStart(2, '0')}`);
+  return [...new Set([...year, ...[...dues, ...transactions].map(monthOf)])].sort();
+};
 
 // Đã thu và đã chi chỉ tính trong tháng; còn lại thì cộng dồn từ đầu đến hết tháng đó.
 export function summary({ dues, duePlayers, transactions }, month = '') {
@@ -32,4 +34,13 @@ export function debtsOf(players, payments) {
     const unpaid = payments.filter((x) => x.player_id === p.id && !x.paid);
     return { p, count: unpaid.length, total: sum(unpaid, (x) => x.due.amount) };
   }).filter((d) => d.count).sort((a, b) => b.total - a.total);
+}
+
+// Danh sách để thu tiền của một đợt: mọi người đang đá, thêm người đã nghỉ nhưng có trong đợt.
+// paid: 1 đã đóng, 0 chưa đóng, null là không nằm trong đợt. Chưa có đợt nào (due rỗng) thì ai cũng là chưa đóng.
+export function rosterOf({ players, duePlayers }, due, { player = '', paid = '' } = {}) {
+  const paidOf = new Map(duePlayers.filter((x) => x.due_id === due?.id).map((x) => [x.player_id, x.paid]));
+  return players.filter((p) => p.active || paidOf.has(p.id))
+    .map((p) => ({ p, paid: paidOf.get(p.id) ?? (due ? null : 0) }))
+    .filter((x) => (!player || x.p.id === player) && (!paid || String(x.paid) === paid));
 }

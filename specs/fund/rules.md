@@ -1,6 +1,6 @@
 # Quỹ: quy tắc hiện tại
 
-> Created: 2026-12-31 14:46 · Updated: 2026-12-31 17:12
+> Created: 2026-12-31 14:46 · Updated: 2026-12-31 17:16
 
 Các đợt thu, ai đã đóng, khoản chi và khoản thu khác.
 
@@ -22,7 +22,8 @@ Mỗi vai trò được bật riêng từng quyền ở trang Phân quyền:
 - **Bắt buộc:** tên (tối đa 100 ký tự), ngày, số tiền mỗi người, ít nhất một người phải đóng.
 - Mọi người trong một đợt đóng cùng một số tiền.
 - Khi tạo đợt mới, mọi người đang đá được chọn sẵn.
-- Chạm tên để đánh dấu đã đóng, chạm lần nữa để bỏ.
+- Mỗi đợt hiện danh sách mọi người đang đá, thêm người đã nghỉ nếu họ có trong đợt. Chạm vào ai để đánh dấu người đó đã đóng, chạm lần nữa để bỏ.
+- Người chưa có trong đợt thì ghi "Ngoài đợt thu" và không bị tính là nợ. Chạm vào thì họ được thêm vào đợt và tính là đã đóng. Bỏ đánh dấu thì họ thành người chưa đóng, muốn bỏ hẳn khỏi đợt thì bấm **Sửa**.
 - Khi sửa đợt thu, người đã đóng luôn được giữ lại. Muốn bỏ họ ra thì phải bỏ đánh dấu đã đóng trước.
 
 - **Tên điền sẵn:** tháng chưa có đợt nào thì điền "Quỹ tháng 12/2026", sửa được.
@@ -30,17 +31,20 @@ Mỗi vai trò được bật riêng từng quyền ở trang Phân quyền:
 ## Xem theo tháng
 
 - Khoản nào thuộc tháng nào là theo **ngày của đợt thu** hoặc ngày của khoản chi/thu, không theo ngày từng người đóng.
-- Mở trang là thấy tháng này. Ô chọn tháng gồm **Mọi tháng**, tháng này và mọi tháng có đợt thu hoặc khoản chi/thu, mới nhất đứng đầu.
-- Đang xem tháng khác thì đợt thu và khoản chi/thu mới mặc định vào ngày 1 của tháng đó. Lưu xong thì chuyển sang tháng của mục vừa lưu.
+- Ô chọn tháng gồm **Mọi tháng** và 12 tháng của năm, bắt đầu từ 1/2027 đến 12/2027. Sang năm sau thì tự đổi thành 12 tháng của năm đó. Tháng ngoài năm chỉ hiện khi có đợt thu hoặc khoản chi/thu.
+- Mở trang là thấy tháng hiện tại. Trước 1/2027 thì mở vào 1/2027.
+- Tháng chưa có đợt thu vẫn hiện danh sách cầu thủ, ai cũng mờ. Người giữ quỹ chạm vào một người thì mở biểu mẫu tạo đợt thu, vì phải có số tiền trước.
+- Xem **Mọi tháng** thì các đợt thu gập lại, bấm vào để mở.
+- Đang xem tháng khác tháng hiện tại thì đợt thu và khoản chi/thu mới mặc định vào ngày 1 của tháng đó. Lưu xong thì chuyển sang tháng của mục vừa lưu.
 - Tên người chưa đóng hiện mờ, người đã đóng màu xanh có dấu ✓.
 
 ## Bộ lọc
 
 - Ba ô chọn nằm chung một hàng, kể cả trên điện thoại, và dùng cùng lúc được: tháng, thành viên, tình trạng (tất cả, đã đóng, chưa đóng).
 - Ba ô tổng nằm chung một hàng ngay dưới bộ lọc.
-- Lọc theo người và tình trạng chỉ đổi phần **Đóng quỹ** và **Ai chưa đóng**. Ba ô tổng và bảng chi/thu chỉ đổi theo tháng.
+- Lọc theo người và tình trạng chỉ đổi phần **Đóng quỹ** và **Ai chưa đóng** (phần này chỉ hiện khi xem mọi tháng). Ba ô tổng và bảng chi/thu chỉ đổi theo tháng.
 - Chọn một người thì hiện thêm người đó đã đóng và còn nợ bao nhiêu trong tháng đang xem.
-- Bộ lọc giữ nguyên khi chuyển trang, và trở về tháng này khi tải lại web.
+- Bộ lọc giữ nguyên khi chuyển trang, và trở về tháng mặc định khi tải lại web.
 
 ## Khoản chi và thu khác
 

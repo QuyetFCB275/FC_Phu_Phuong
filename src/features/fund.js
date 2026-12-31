@@ -48,8 +48,13 @@ function saveTransaction(db, id, b) {
 async function setPaid(ctx) {
   const { db, params } = ctx;
   const { paid } = await ctx.json();
-  const update = db.prepare('UPDATE due_players SET paid = ? WHERE due_id = ? AND player_id = ?')
-    .bind(paid ? 1 : 0, params.id, params.playerId);
+  // Người chưa có trong đợt mà đã đóng thì thêm vào đợt. Bỏ đánh dấu thì không thêm, để không ai tự dưng bị ghi nợ.
+  const update = db.prepare(
+    `INSERT INTO due_players (due_id, player_id, paid) SELECT d.id, p.id, ?3 FROM dues d, players p
+     WHERE d.id = ?1 AND p.id = ?2
+       AND (?3 = 1 OR EXISTS (SELECT 1 FROM due_players WHERE due_id = ?1 AND player_id = ?2))
+     ON CONFLICT (due_id, player_id) DO UPDATE SET paid = ?3`,
+  ).bind(params.id, params.playerId, paid ? 1 : 0);
   const results = await db.batch(record(ctx, { ...DUE, id: params.id }, [update]));
   if (!results[1].meta.changes) throw new HttpError(404, 'Không tìm thấy khoản đóng này');
 }

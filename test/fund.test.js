@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { debtsOf, filterPayments, monthName, monthsOf, summary } from '../public/js/lib/fund.js';
-import { admin, call, data, due, loginAs } from './helpers.js';
+import { debtsOf, filterPayments, monthName, monthsOf, rosterOf, summary } from '../public/js/lib/fund.js';
+import { admin, call, data, due, loginAs, player } from './helpers.js';
 
 test('sửa đợt thu không làm mất người đã đóng', async () => {
   await admin('PUT', 'dues/d1', due());
@@ -85,15 +85,19 @@ const FUND = {
 const PLAYERS = [{ id: 'an', active: 1 }, { id: 'binh', active: 1 }, { id: 'cuong', active: 0 }, { id: 'moi', active: 1 }];
 const EMPTY = { dues: [], duePlayers: [], transactions: [] };
 
-test('danh sách tháng: bỏ trùng, mới nhất trước, luôn có tháng hiện tại', () => {
-  assert.deepEqual(monthsOf(FUND, '2026-12'), ['2026-12', '2026-11', '2026-10']);
-  assert.deepEqual(monthsOf(FUND, '2027-02'), ['2027-02', '2026-12', '2026-11', '2026-10']);
-  assert.deepEqual(monthsOf(EMPTY, '2026-12'), ['2026-12']);
+const YEAR_2027 = [
+  '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06',
+  '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12',
+];
+test('danh sách tháng: đủ 12 tháng trong năm, thêm tháng ngoài năm có phát sinh, xếp từ cũ đến mới', () => {
+  assert.deepEqual(monthsOf(EMPTY, '2027-01'), YEAR_2027);
+  assert.deepEqual(monthsOf(EMPTY, '2027-09'), YEAR_2027);
+  assert.deepEqual(monthsOf(FUND, '2027-02'), ['2026-10', '2026-11', '2026-12', ...YEAR_2027]);
   const items = {
-    dues: [{ date: '2026-02-01' }, { date: '2027-01-31' }],
-    transactions: [{ date: '2026-02-28' }, { date: '2025-12-31' }, { date: '2026-11-01' }],
+    dues: [{ date: '2027-02-01' }, { date: '2028-01-31' }],
+    transactions: [{ date: '2027-02-28' }, { date: '2026-12-31' }],
   };
-  assert.deepEqual(monthsOf(items, '2026-12'), ['2027-01', '2026-12', '2026-11', '2026-02', '2025-12'], 'tháng chỉ có khoản chi vẫn hiện');
+  assert.deepEqual(monthsOf(items, '2027-01'), ['2026-12', ...YEAR_2027, '2028-01'], 'tháng chỉ có khoản chi vẫn hiện');
 });
 
 test('tên tháng', () => {
@@ -142,7 +146,7 @@ test('dữ liệu từ server dùng thẳng được cho phần tính theo thán
     ['transactions/t1', transaction({ date: '2026-11-20', amount: 150000 })],
   ]) assert.equal((await admin('PUT', path, body)).status, 200, path);
   const d = await data();
-  assert.deepEqual(monthsOf(d, '2026-12'), ['2026-12', '2026-11']);
+  assert.deepEqual(monthsOf(d, '2027-01'), ['2026-11', '2026-12', ...YEAR_2027]);
   assert.deepEqual(summary(d, '2026-11'), { income: 400000, spent: 150000, balance: 250000 });
   assert.deepEqual(summary(d, '2026-12'), { income: 100000, spent: 0, balance: 350000 });
   assert.deepEqual(summary(d), { income: 500000, spent: 150000, balance: 350000 });
@@ -150,4 +154,50 @@ test('dữ liệu từ server dùng thẳng được cho phần tính theo thán
   assert.deepEqual(found({ paid: '0' }), [['d12', 'p2']]);
   assert.deepEqual(found({ month: '2026-12', paid: '1' }), [['d12', 'p1']]);
   assert.deepEqual(debtsOf(d.players, filterPayments(d, {})).map((x) => [x.p.id, x.total]), [['p2', 100000]]);
+});
+
+test('đánh dấu đã đóng cho người chưa có trong đợt thì thêm họ vào đợt', async () => {
+  await admin('PUT', 'players/p3', player({ name: 'Hùng' }));
+  await admin('PUT', 'dues/d1', due());
+  await admin('PUT', 'dues/d1/players/p1', { paid: true });
+  const pay = async (path, paid) => (await admin('PUT', path, { paid })).status;
+  const members = async () => (await data()).duePlayers.map((x) => [x.due_id, x.player_id, x.paid]).sort();
+
+  // Bỏ đánh dấu cho người ngoài đợt thì không được ghi nợ cho họ.
+  assert.equal(await pay('dues/d1/players/p3', false), 404);
+  assert.deepEqual(await members(), [['d1', 'p1', 1], ['d1', 'p2', 0]]);
+
+  assert.equal(await pay('dues/d1/players/p3', true), 200);
+  assert.deepEqual(await members(), [['d1', 'p1', 1], ['d1', 'p2', 0], ['d1', 'p3', 1]]);
+  const [change] = (await data()).changes.filter((c) => JSON.parse(c.after)?.['Đã đóng']?.includes('Hùng'));
+  assert.deepEqual([change.what, JSON.parse(change.before)['Phải đóng'], JSON.parse(change.after)['Phải đóng']],
+    ['đợt thu', ['Nam', 'Nam'], ['Hùng', 'Nam', 'Nam']]);
+
+  assert.equal(await pay('dues/d1/players/p3', false), 200);
+  assert.deepEqual(await members(), [['d1', 'p1', 1], ['d1', 'p2', 0], ['d1', 'p3', 0]]);
+
+  assert.equal(await pay('dues/khong-co/players/p3', true), 404);
+  assert.equal(await pay('dues/d1/players/khong-co', true), 404);
+  assert.equal((await members()).length, 3);
+});
+
+test('danh sách đóng quỹ gồm cả đội, người ngoài đợt để trống tình trạng', () => {
+  const players = [
+    { id: 'da-dong', active: 1 }, { id: 'chua-dong', active: 1 }, { id: 'ngoai-dot', active: 1 },
+    { id: 'nghi-con-no', active: 0 }, { id: 'nghi-ngoai-dot', active: 0 },
+  ];
+  const duePlayers = [
+    { due_id: 'd1', player_id: 'da-dong', paid: 1 }, { due_id: 'd1', player_id: 'chua-dong', paid: 0 },
+    { due_id: 'd1', player_id: 'nghi-con-no', paid: 0 },
+    { due_id: 'd2', player_id: 'ngoai-dot', paid: 1 }, { due_id: 'd2', player_id: 'nghi-ngoai-dot', paid: 1 },
+  ];
+  const roster = (due, filter) => rosterOf({ players, duePlayers }, due, filter).map((x) => [x.p.id, x.paid]);
+  const d1 = { id: 'd1' };
+  assert.deepEqual(roster(d1), [['da-dong', 1], ['chua-dong', 0], ['ngoai-dot', null], ['nghi-con-no', 0]]);
+  assert.deepEqual(roster(undefined), [['da-dong', 0], ['chua-dong', 0], ['ngoai-dot', 0]]);
+  assert.deepEqual(roster(d1, { player: 'ngoai-dot' }), [['ngoai-dot', null]]);
+  assert.deepEqual(roster(d1, { player: 'nghi-ngoai-dot' }), []);
+  assert.deepEqual(roster(d1, { paid: '1' }), [['da-dong', 1]]);
+  assert.deepEqual(roster(d1, { paid: '0' }), [['chua-dong', 0], ['nghi-con-no', 0]]);
+  assert.deepEqual(roster(d1, { player: 'da-dong', paid: '0' }), []);
 });

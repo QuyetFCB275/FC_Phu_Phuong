@@ -102,10 +102,16 @@ tr.off { color: var(--muted); }
   .totals .num { font-size: clamp(15px, 4.8vw, 24px); }
 }
 
-.due { display: grid; gap: 12px; padding: 14px 16px 16px; }
-.chip.paid { background: #dcfce7; border-color: #86efac; color: #14532d; }
-button.chip:disabled { opacity: 1; }
-.chip.unpaid, button.chip.unpaid:disabled { opacity: .5; }
+.due { padding: 14px 16px 16px; }
+.due summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; cursor: pointer; }
+.due .head { margin: 6px 0 12px; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 6px; }
+.roster button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; text-align: left; }
+.roster span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.roster span:last-child { flex: none; font-size: 14px; }
+.roster .paid { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.roster .paid:disabled { opacity: 1; }
+.roster .unpaid { opacity: .5; }
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 /* Mũi tên mặc định của trình duyệt quá rộng, che mất chữ khi ba ô chung một hàng trên điện thoại. */
 @media (max-width: 500px) {

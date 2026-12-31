@@ -1,6 +1,6 @@
 # ⚽ FC Phú Phương
 
-> Created: 2026-12-31 13:58 · Updated: 2026-12-31 17:12
+> Created: 2026-12-31 13:58 · Updated: 2026-12-31 17:16
 
 ## 👉 Vào web: [fc-phu-phuong.fc-phu-phuong.workers.dev](https://fc-phu-phuong.fc-phu-phuong.workers.dev)
 
@@ -41,7 +41,7 @@ Hãy dùng một cách đăng nhập duy nhất, vì Google và số điện tho
 
 - Bạn còn nợ bao nhiêu và chưa đóng đợt nào, hiện ngay đầu trang.
 - **Xem từng tháng:** chọn tháng để xem tháng đó đã thu, đã chi bao nhiêu và quỹ còn lại bao nhiêu. Chọn **Mọi tháng** để xem tất cả.
-- Ai đã đóng thì tên màu xanh có dấu ✓, ai chưa đóng thì tên hiện mờ. Bên dưới có danh sách ai còn thiếu bao nhiêu.
+- Mỗi tháng có danh sách toàn bộ cầu thủ. Ai đã đóng thì màu xanh có dấu ✓, ai chưa đóng thì hiện mờ.
 - **Lọc cho nhanh:** chỉ xem người đã đóng, chỉ xem người chưa đóng, hoặc chọn tên một người.
 - Tiền đã chi vào việc gì, ví dụ tiền sân, nước, áo.
 
@@ -78,7 +78,7 @@ Web có sẵn sáu vai trò. Bảng này là quyền ban đầu, quản lý có 
 - **Cầu thủ:** thêm người mới, sửa thông tin, chuyển sang "Đã nghỉ" khi ai đó không đá nữa.
 - **Xếp đội hình:** chạm tên để cho vào hoặc ra sân, kéo số áo để đổi vị trí. Dùng được cho sân 5, sân 7 và sân 11.
 - **Sau mỗi trận:** nhập tỉ số, ai ra sân, ai ghi bàn, kiến tạo và nhận thẻ. Bảng thống kê tự tính lại.
-- **Thu quỹ:** mỗi tháng tạo một đợt thu, chọn người phải đóng, rồi chạm tên khi họ đã đóng.
+- **Thu quỹ:** mỗi tháng tạo một đợt thu, chọn người phải đóng, rồi chạm vào tên từng người trong danh sách khi họ đã đóng. Chạm lần nữa để bỏ.
 - **Chi và thu khác:** ghi tiền sân, nước, áo, hoặc tiền tài trợ, tiền thưởng. Số dư tự tính lại.
 - **Ảnh:** tạo sự kiện rồi chọn nhiều ảnh tải lên cùng lúc.
 

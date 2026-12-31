@@ -1,18 +1,20 @@
 import { api } from '../lib/api.js';
 import { dateField, field, moneyField, option } from '../lib/fields.js';
 import { day, digits, sum, today, vnd } from '../lib/format.js';
-import { debtsOf, filterPayments, monthName, monthOf, monthsOf, summary } from '../lib/fund.js';
+import { debtsOf, filterPayments, monthName, monthOf, monthsOf, rosterOf, summary } from '../lib/fund.js';
 import { $, h } from '../lib/html.js';
 import { can, data, label, playerOf, reload, show } from '../lib/store.js';
 
+const FIRST_MONTH = '2027-01'; // đội bắt đầu quản lý quỹ theo tháng từ đây
 const thisMonth = () => today().slice(0, 7);
+const defaultMonth = () => (thisMonth() > FIRST_MONTH ? thisMonth() : FIRST_MONTH);
 // Bộ lọc đang chọn, giữ nguyên khi chuyển trang. month: '' là mọi tháng; paid: '1' đã đóng, '0' chưa đóng, '' tất cả.
-const filter = { month: thisMonth(), player: '', paid: '' };
+const filter = { month: defaultMonth(), player: '', paid: '' };
 const STATUSES = [['', 'Tất cả'], ['1', 'Đã đóng'], ['0', 'Chưa đóng']];
 
 // Ba bộ lọc nằm chung một hàng.
 function filterBar() {
-  const months = monthsOf(data, thisMonth()).map((m) => [m, m === thisMonth() ? 'Tháng này' : `T${Number(m.slice(5))}/${m.slice(0, 4)}`]);
+  const months = monthsOf(data, defaultMonth()).map((m) => [m, `${Number(m.slice(5))}/${m.slice(0, 4)}`]);
   const select = (key, title, options) => h`<label>${title}<select data-filter="${key}">${options.map(([value, text]) => option(value, text, filter[key]))}</select></label>`;
   return h`<div class="filters">
     ${select('month', 'Tháng', [['', 'Mọi tháng'], ...months])}
@@ -20,25 +22,40 @@ function filterBar() {
     ${select('paid', 'Tình trạng', STATUSES)}</div>`;
 }
 
-function dueCard(due, payments, canEdit) {
-  const all = data.duePlayers.filter((x) => x.due_id === due.id);
-  const shown = data.players.flatMap((p) => payments.filter((x) => x.due_id === due.id && x.player_id === p.id).map((x) => ({ p, paid: x.paid })));
-  return h`<div class="due"><div class="head"><div><h3>${due.title}</h3>
-      <p class="muted">${day(due.date)}, mỗi người ${vnd(due.amount)}. ${all.filter((x) => x.paid).length}/${all.length} đã đóng.</p></div>
-      ${canEdit && h`<button data-act="edit" data-form="due" data-id="${due.id}">Sửa</button>`}</div>
-    <div class="chips">${shown.map(({ p, paid }) => h`<button class="chip ${paid ? 'paid' : 'unpaid'}" data-act="pay" data-due="${due.id}" data-id="${p.id}" data-paid="${paid}" ${canEdit ? '' : 'disabled'}>${paid ? '✓ ' : ''}${p.name}</button>`)}</div></div>`;
+// Mỗi người một nút: chạm để đổi đã đóng hay chưa. Chưa có đợt thu thì chạm để tạo đợt trước, vì chưa biết số tiền.
+function roster(rows, due, canEdit) {
+  const STATUS = { 1: '✓ Đã đóng', 0: 'Chưa đóng', null: 'Ngoài đợt thu' };
+  return h`<div class="roster">${rows.map(({ p, paid }) => h`<button class="${paid ? 'paid' : 'unpaid'}" ${canEdit ? '' : 'disabled'}
+    ${due ? h`data-act="pay" data-due="${due.id}" data-id="${p.id}" data-paid="${paid ?? 0}" aria-pressed="${paid === 1}"` : h`data-act="edit" data-form="due"`}><span>${label(p)}</span><span>${STATUS[paid]}</span></button>`)}</div>`;
 }
+
+const openDues = new Set(); // đợt thu đang mở khi xem mọi tháng, để vẽ lại không bị đóng
+function dueCard(due, rows, canEdit) {
+  const all = data.duePlayers.filter((x) => x.due_id === due.id);
+  const paid = all.filter((x) => x.paid).length;
+  return h`<details class="due" data-due="${due.id}" ${filter.month || filter.player || openDues.has(due.id) ? 'open' : ''}>
+    <summary><h3>${due.title}</h3><span>${paid}/${all.length} đã đóng</span></summary>
+    <div class="head"><p class="muted">${day(due.date)}, mỗi người ${vnd(due.amount)}. ${paid < all.length && `Còn thiếu ${vnd((all.length - paid) * due.amount)}.`}</p>
+      ${canEdit && h`<button data-act="edit" data-form="due" data-id="${due.id}">Sửa</button>`}</div>
+    ${roster(rows, due, canEdit)}</details>`;
+}
+$('#view').addEventListener('toggle', (e) => {
+  if (!e.target.dataset.due || filter.month || filter.player) return;
+  if (e.target.open) openDues.add(e.target.dataset.due);
+  else openDues.delete(e.target.dataset.due);
+}, true);
 
 function fundView() {
   const canEdit = can('fund.edit');
   // Người hoặc tháng đang lọc có thể vừa bị xoá.
   if (!playerOf(filter.player)) filter.player = '';
-  if (filter.month && !monthsOf(data, thisMonth()).includes(filter.month)) filter.month = thisMonth();
+  if (filter.month && !monthsOf(data, defaultMonth()).includes(filter.month)) filter.month = defaultMonth();
   const { month, player, paid } = filter;
   const total = summary(data, month);
   const inScope = filterPayments(data, { month, player });
-  const payments = filterPayments(data, filter);
-  const dues = data.dues.filter((d) => payments.some((x) => x.due_id === d.id));
+  const monthDues = data.dues.filter((d) => !month || monthOf(d) === month);
+  const cards = monthDues.map((due) => ({ due, rows: rosterOf(data, due, filter) })).filter((c) => c.rows.length);
+  const waiting = month && !monthDues.length ? rosterOf(data, null, filter) : [];
   const debts = debtsOf(data.players, inScope);
   const amount = (isPaid) => vnd(sum(inScope.filter((x) => x.paid === isPaid), (x) => x.due.amount));
   const transactions = data.transactions.filter((t) => !month || monthOf(t) === month);
@@ -60,11 +77,13 @@ function fundView() {
     <section>
       <div class="head"><h2>Đóng quỹ${when}</h2>${canEdit && data.players.some((p) => p.active) && h`<button class="primary" data-act="edit" data-form="due">Tạo đợt thu</button>`}</div>
       ${player && inScope.length > 0 && h`<p><b>${playerOf(player).name}</b>: đã đóng ${amount(1)}, còn nợ ${amount(0)}.</p>`}
-      ${dues.length
-        ? h`${canEdit && h`<p class="muted">Tên mờ là chưa đóng. Chạm tên để đánh dấu đã đóng, chạm lần nữa để bỏ.</p>`}<div class="card rows">${dues.map((d) => dueCard(d, payments, canEdit))}</div>`
-        : h`<p class="card empty">${inScope.length ? 'Không có ai khớp bộ lọc.' : `Chưa có đợt thu nào${month && ` trong ${monthName(month)}`}.`}</p>`}
+      ${!monthDues.length && h`<p class="muted">Chưa có đợt thu nào${month && ` trong ${monthName(month)}`}.${month && canEdit && ' Chạm vào một người hoặc bấm Tạo đợt thu để nhập số tiền mỗi người.'}</p>`}
+      ${cards.length > 0 && canEdit && h`<p class="muted">Tên mờ là chưa đóng. Chạm vào ai để đánh dấu người đó đã đóng, chạm lần nữa để bỏ.</p>`}
+      ${cards.length > 0 && h`<div class="card rows">${cards.map((c) => dueCard(c.due, c.rows, canEdit))}</div>`}
+      ${waiting.length > 0 && h`<div class="card due">${roster(waiting, null, canEdit)}</div>`}
+      ${(month || monthDues.length > 0) && !cards.length && !waiting.length && h`<p class="card empty">Không có ai khớp bộ lọc.</p>`}
     </section>
-    ${!player && paid !== '1' && debts.length > 0 && h`<section><div class="head"><h2>Ai chưa đóng${when}</h2><span class="muted">Tổng ${amount(0)}</span></div><div class="card rows debts">
+    ${!month && !player && paid !== '1' && debts.length > 0 && h`<section><div class="head"><h2>Ai chưa đóng</h2><span class="muted">Tổng ${amount(0)}</span></div><div class="card rows debts">
       ${debts.map((d) => h`<div><span>${d.p.name} <span class="muted">${d.count} đợt</span></span><b>${vnd(d.total)}</b></div>`)}</div></section>`}
     <section>
       <div class="head"><h2>Chi và thu khác${when}</h2>${canEdit && h`<button class="primary" data-act="edit" data-form="transaction">Ghi khoản chi/thu</button>`}</div>
