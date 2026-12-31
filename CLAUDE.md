@@ -1,6 +1,6 @@
 # FC Phú Phương: hướng dẫn cho agent
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:52
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:56
 
 Web quản lý đội bóng phong trào. Người dùng là thành viên đội, đa số mở bằng điện thoại. Giao diện, câu báo lỗi và chú thích code đều viết bằng tiếng Việt.
 
@@ -13,8 +13,8 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 <!-- Chủ dự án bổ sung ở đây. Khi mâu thuẫn với phần dưới thì phần này được ưu tiên. -->
 
 - README.md chỉ mô tả tính năng cho người dùng, không viết về code hay cách deploy.
-- Sửa lỗi hoặc làm tính năng xong một module, test đã qua, thì tự commit và push lên GitHub, không cần hỏi. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Push xong thì tự deploy theo skill `/deploy`, không cần hỏi. Ngoại lệ duy nhất: migration có xoá dữ liệu (`DROP`, `DELETE`, tạo lại bảng) thì nói rõ ảnh hưởng và chờ chủ dự án đồng ý. Chỉ sửa tài liệu hoặc test thì không cần deploy.
-- Việc có từ hai phần tách được nhau (ví dụ server, giao diện, tài liệu) thì tự chia cho nhiều agent làm song song, không cần hỏi. Mỗi agent chỉ sửa file của phần mình; người điều phối ghép lại, chạy toàn bộ test, commit và deploy.
+- Sửa lỗi hoặc làm tính năng xong một module thì tự làm hết theo thứ tự sau, không cần hỏi: chạy toàn bộ test, deploy theo skill `/deploy`, kiểm tra bản online, rồi cuối cùng mới cập nhật tài liệu, commit và push. Trước khi push phải kiểm tra không có mật khẩu hay khoá bí mật. Ngoại lệ duy nhất: migration có xoá dữ liệu (`DROP`, `DELETE`, tạo lại bảng) thì nói rõ ảnh hưởng và chờ chủ dự án đồng ý. Chỉ sửa tài liệu hoặc test thì không cần deploy.
+- Việc có từ hai phần tách được nhau (ví dụ server và giao diện) thì tự chia cho nhiều agent làm song song, không cần hỏi. Mỗi agent chỉ sửa file của phần mình; người điều phối ghép lại, chạy toàn bộ test, deploy, rồi mới giao phần tài liệu, commit và push.
 
 ## Lệnh
 
@@ -25,7 +25,7 @@ Web quản lý đội bóng phong trào. Người dùng là thành viên đội,
 | 3 | `node --test test/fund.test.js` | Chạy test của một tính năng |
 | 4 | `npm run db:local` | Áp dụng migration mới vào database trên máy |
 
-Đưa lên mạng: tự làm sau mỗi lần push có đổi web, theo skill `/deploy`.
+Đưa lên mạng: tự làm khi web có thay đổi và toàn bộ test đã qua, trước khi commit, theo skill `/deploy`.
 
 ## Code nằm ở đâu
 

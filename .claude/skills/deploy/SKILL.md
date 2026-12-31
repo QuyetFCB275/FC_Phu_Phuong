@@ -1,15 +1,15 @@
 ---
 name: deploy
-description: Đưa web FC Phú Phương lên Cloudflare và kiểm tra bản online. Dùng sau mỗi lần push có đổi web, hoặc khi người dùng gõ /deploy.
+description: Đưa web FC Phú Phương lên Cloudflare và kiểm tra bản online. Dùng khi web có thay đổi và test đã qua, trước khi cập nhật tài liệu và commit, hoặc khi người dùng gõ /deploy.
 ---
 
 # Đưa lên mạng
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:56
 
 Dừng lại và báo người dùng ngay khi một bước thất bại.
 
-1. **Kiểm tra trước:** chạy `git status --short` và `npm test`. Còn thay đổi chưa commit thì nói rõ và hỏi có đưa lên không. Test hỏng thì dừng.
+1. **Kiểm tra trước:** chạy `git status --short` và `npm test`. Thay đổi chưa commit là bình thường, vì commit làm sau khi deploy, nhưng phải là việc vừa làm xong. Có thay đổi lạ thì hỏi trước. Test hỏng thì dừng.
 2. **Xem migration sắp chạy:** `npx wrangler d1 migrations list DB --remote`. Migration có `DROP`, `DELETE` hoặc tạo lại bảng thì nói rõ ảnh hưởng và chờ người dùng đồng ý.
 3. **Ghi lại số liệu trước:** gọi `GET /api/data` online, đếm số cầu thủ và số trận.
 4. **Cập nhật database:** `npm run db:remote` (bỏ qua nếu không có migration mới).

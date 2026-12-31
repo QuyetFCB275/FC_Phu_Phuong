@@ -6,7 +6,7 @@ argument-hint: "[số spec, ví dụ 001 002; để trống là mọi spec Sẵn
 
 # Làm tính năng theo spec
 
-> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:31
+> Created: 2026-12-31 14:37 · Updated: 2026-12-31 16:56
 
 Tham số: $ARGUMENTS
 
@@ -34,11 +34,12 @@ Tham số: $ARGUMENTS
 4. Có migration mới thì chạy `npm run db:local`. Nếu migration đụng vào bảng cũ, thử với database đã có dữ liệu.
 5. Có quyền, route hay dữ liệu đọc mới thì thêm vào các bảng trong `test/access-matrix.test.js`.
 6. Có thay đổi giao diện thì mở http://localhost:8787, thử thao tác chính và xem ở bề rộng 360 px. Xem cả bằng tài khoản thiếu quyền. Xong thì xoá dữ liệu thử.
-7. Cập nhật `rules.md` của mọi module bị ảnh hưởng cho khớp với web mới, và README.md nếu người dùng thấy khác. Đánh dấu các dòng "Xong khi", đổi trạng thái spec thành **Xong** và sửa dòng Updated.
-8. Commit riêng cho spec đó rồi push lên GitHub.
+7. Deploy theo skill `/deploy` và kiểm tra bản online.
+8. Cập nhật `rules.md` của mọi module bị ảnh hưởng cho khớp với web mới, và README.md nếu người dùng thấy khác. Đánh dấu các dòng "Xong khi", đổi trạng thái spec thành **Xong** và sửa dòng Updated.
+9. Commit riêng cho spec đó rồi push lên GitHub.
 
 Spec nào bị kẹt thì ghi lý do, bỏ thay đổi dở dang của riêng spec đó và làm spec tiếp theo.
 
 ## Báo cáo
 
-Bảng gồm: STT, spec, kết quả, cách đã kiểm tra. Sau bảng, nêu những gì tự quyết định và những gì chưa kiểm tra được. Push xong thì deploy theo skill `/deploy` và ghi Version ID vào báo cáo.
+Bảng gồm: STT, spec, kết quả, cách đã kiểm tra. Sau bảng, nêu những gì tự quyết định và những gì chưa kiểm tra được. Ghi Version ID của bản đã deploy vào báo cáo.
